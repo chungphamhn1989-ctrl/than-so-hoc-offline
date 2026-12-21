@@ -1,0 +1,2893 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Ứng dụng tra cứu Thần số học Pythagoras chuẩn tiếng Việt, hoạt động offline 100% trên Windows 11, Android và iOS.">
+  <meta name="theme-color" content="#2C3E50">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Thần Số Học">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <title>Tra Cứu Thần Số Học Pythagoras Offline</title>
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --bg-subtle: #F1EFE9;
+      --card: #FFFFFF;
+      --ink: #2C3E50;
+      --ink-soft: #435568;
+      --ink-muted: #647486;
+      --gold: #B8860B;
+      --gold-dark: #8F6706;
+      --gold-soft: #FBF6E9;
+      --gold-border: #E5D4A1;
+      --border: #E5E1D6;
+      --border-strong: #D3CEC0;
+      --vowel-bg: #FBF5E4;
+      --vowel-border: #DEC478;
+      --vowel-ink: #7A5804;
+      --cons-bg: #EEF2F6;
+      --cons-border: #CBD5E1;
+      --cons-ink: #33485C;
+      --error: #A63232;
+      --error-bg: #FDF2F2;
+      --error-border: #ECC5C5;
+      --ok: #1F6351;
+      --ok-bg: #EAF5F1;
+      --ok-border: #BCE0D4;
+      --shadow-sm: 0 1px 2px rgba(44, 62, 80, 0.05), 0 4px 12px rgba(44, 62, 80, 0.04);
+      --shadow-md: 0 2px 6px rgba(44, 62, 80, 0.06), 0 12px 28px rgba(44, 62, 80, 0.07);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+    }
+
+    /* Top App Header */
+    .app-header {
+      background: linear-gradient(180deg, #2C3E50 0%, #243444 100%);
+      color: #F8F7F4;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 26px;
+      margin-top: calc(-1 * env(safe-area-inset-top));
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(217, 178, 76, 0.45);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.18rem, 2.8vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+
+    .brand-text p {
+      margin: 3px 0 0;
+      font-size: 0.86rem;
+      color: #D6DFE8;
+      letter-spacing: 0.01em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #F4EFE1;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      flex-shrink: 0;
+    }
+
+    .status-pill.is-offline .status-dot {
+      background: #E2B649;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: -14px auto 0;
+      padding: 0 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Surface Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 20px 48px;
+        gap: 22px;
+      }
+
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-title svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .card-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 16px; /* >=16px prevents iOS Safari auto-zoom */
+      line-height: 1.3;
+      color: var(--ink);
+      background: #FCFBF9;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .text-input::placeholder {
+      color: #8A96A3;
+    }
+
+    .text-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.12);
+    }
+
+    .text-input.is-invalid {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .normalized-preview {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      min-height: 34px;
+    }
+
+    .normalized-preview strong {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    /* Toggle Switch for Y rule */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .toggle-row:hover {
+      border-color: var(--gold);
+    }
+
+    .toggle-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .toggle-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .toggle-desc {
+      font-size: 0.79rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: #BFC7CF;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--gold);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(20px);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.35);
+    }
+
+    /* Separate Day / Month / Year Inputs */
+    .dob-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .dob-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dob-sublabel {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .dob-input {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    @media (min-width: 768px) {
+      .form-top-row {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+    }
+
+    /* Error / Info Messages */
+    .alert {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .alert.is-visible {
+      display: flex;
+    }
+
+    .alert-error {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    .alert-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Buttons (min-height 44px) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      min-width: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease, color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.35);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      flex: 1 1 200px;
+    }
+
+    .btn-primary:hover {
+      background: #21303E;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border-color: var(--gold-border);
+    }
+
+    .btn-gold:hover {
+      background: #F5EBD0;
+      border-color: var(--gold);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+      border-color: transparent;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .sample-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+
+    /* Results Wrapper */
+    .results-section {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .results-section.is-visible {
+      display: flex;
+    }
+
+    /* Profile Summary Card */
+    .summary-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF7EF 100%);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .summary-name {
+      margin: 0;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .summary-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .meta-tag strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .meta-mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    /* 6 Core Indicator Cards */
+    .indicators-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .indicators-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      break-inside: avoid;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-card.is-master {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
+      border-color: var(--gold);
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-label-group {
+      min-width: 0;
+    }
+
+    .stat-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      margin-bottom: 2px;
+    }
+
+    .stat-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-title {
+      margin: 3px 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .num-badge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .num-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(184, 134, 11, 0.35);
+    }
+
+    .stat-card.is-master .num-badge {
+      background: linear-gradient(145deg, #B8860B 0%, #8E6506 100%);
+      border-color: #E7C973;
+      color: #FFFFFF;
+    }
+
+    .master-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .keyword-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .stat-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--bg-subtle);
+      padding-top: 10px;
+    }
+
+    .stat-row strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .stat-row.is-year-note {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--ink);
+      font-size: 0.87rem;
+    }
+
+    /* Birth Chart 3x3 Layout */
+    .chart-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .chart-layout {
+        grid-template-columns: 330px 1fr;
+        gap: 24px;
+      }
+    }
+
+    .svg-frame {
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      break-inside: avoid;
+    }
+
+    .birth-svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
+    .chart-caption {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .chart-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sub-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .sub-panel h3 {
+      margin: 0 0 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .arrow-item {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--gold-border);
+      margin-bottom: 8px;
+    }
+
+    .arrow-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .arrow-item-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 3px;
+    }
+
+    .arrow-item-desc {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .missing-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .missing-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1.5px dashed var(--border-strong);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .missing-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .missing-list strong {
+      color: var(--ink);
+    }
+
+    .empty-note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Collapsible Calculation Breakdown */
+    .breakdown-details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .breakdown-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      background: #FFFFFF;
+      transition: background-color 0.16s ease;
+    }
+
+    .breakdown-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .breakdown-summary:hover {
+      background: var(--bg);
+    }
+
+    .summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .breakdown-details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .breakdown-content {
+      padding: 0 18px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .breakdown-content {
+        padding: 0 24px 24px;
+      }
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .legend-pill.vowel {
+      background: var(--vowel-bg);
+      border: 1px solid var(--vowel-border);
+      color: var(--vowel-ink);
+    }
+
+    .legend-pill.consonant {
+      background: var(--cons-bg);
+      border: 1px solid var(--cons-border);
+      color: var(--cons-ink);
+    }
+
+    .legend-pill.y-note {
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-dark);
+    }
+
+    .word-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .word-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .word-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .word-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+    }
+
+    .word-totals {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .word-totals strong {
+      color: var(--ink);
+    }
+
+    .letter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .letter-tile {
+      min-width: 44px;
+      padding: 6px 5px;
+      border-radius: 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid transparent;
+    }
+
+    .letter-tile.is-vowel {
+      background: var(--vowel-bg);
+      border-color: var(--vowel-border);
+      color: var(--vowel-ink);
+    }
+
+    .letter-tile.is-consonant {
+      background: var(--cons-bg);
+      border-color: var(--cons-border);
+      color: var(--cons-ink);
+    }
+
+    .letter-tile.is-y {
+      box-shadow: inset 0 0 0 1.5px var(--gold);
+    }
+
+    .lt-char {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .lt-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .lt-kind {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      opacity: 0.9;
+    }
+
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .formula-table th,
+    .formula-table td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .formula-table th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      background: var(--bg);
+    }
+
+    .formula-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .formula-expr {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      word-break: break-word;
+    }
+
+    .formula-result {
+      font-weight: 800;
+      color: var(--gold-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pyth-ref {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pyth-grid {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 360px;
+      font-size: 0.82rem;
+    }
+
+    .pyth-grid th,
+    .pyth-grid td {
+      border: 1px solid var(--border);
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    .pyth-grid th {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .pyth-grid td {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      background: #FCFBF9;
+      color: var(--ink);
+    }
+
+    /* History Card */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FCFBF9;
+      overflow: hidden;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .history-item:hover {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+    }
+
+    .history-open-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .history-info {
+      min-width: 0;
+    }
+
+    .history-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-pill {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-del-btn {
+      width: 46px;
+      min-height: 44px;
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--border);
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .history-del-btn:hover {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .history-empty {
+      margin: 0;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Footer */
+    .app-footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px calc(28px + env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      line-height: 1.55;
+    }
+
+    .footer-version {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: #7D8B99;
+    }
+
+    /* Print A4 Stylesheet */
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #1F2933 !important;
+        padding: 0 !important;
+        font-size: 10.5pt;
+        line-height: 1.42;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .app-header {
+        background: #2C3E50 !important;
+        margin: 0 0 10px 0 !important;
+        padding: 12px 16px !important;
+        border-radius: 8px;
+      }
+
+      .container {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 12px !important;
+      }
+
+      .card,
+      .stat-card,
+      .breakdown-details {
+        box-shadow: none !important;
+        border: 1px solid #CFCAC0 !important;
+        break-inside: avoid;
+      }
+
+      .card {
+        padding: 14px !important;
+      }
+
+      .indicators-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      .stat-card {
+        padding: 12px !important;
+        gap: 8px !important;
+      }
+
+      .num-badge {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.25rem !important;
+      }
+
+      .chart-layout {
+        grid-template-columns: 230px 1fr !important;
+        gap: 14px !important;
+      }
+
+      .breakdown-details {
+        break-inside: auto;
+      }
+
+      .app-footer {
+        padding: 10px 0 0 !important;
+        margin-top: 10px !important;
+        font-size: 8.5pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="#D9B24C" stroke-width="2.5"></circle>
+            <circle cx="32" cy="32" r="22" stroke="#B8860B" stroke-width="1"></circle>
+            <polygon points="32,10 51,43 13,43" stroke="#F8F7F4" stroke-width="2.2" fill="none"></polygon>
+            <circle cx="32" cy="32" r="6" fill="#2C3E50" stroke="#E7C973" stroke-width="1.8"></circle>
+            <circle cx="32" cy="32" r="2.1" fill="#F8F7F4"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Tra Cứu Thần Số Học Pythagoras</h1>
+          <p>Phiên bản V1.0 · Chuẩn tiếng Việt · Chạy Offline 100%</p>
+        </div>
+      </div>
+      <div id="networkStatus" class="status-pill no-print" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="networkStatusText">Sẵn sàng offline</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input Form Card -->
+    <section class="card no-print" aria-labelledby="formHeading">
+      <div class="card-header">
+        <div>
+          <h2 id="formHeading" class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            Nhập thông tin tra cứu
+          </h2>
+          <p class="card-subtitle">Nhập họ tên khai sinh đầy đủ và ngày tháng năm sinh dương lịch (1900–2100).</p>
+        </div>
+      </div>
+
+      <form id="numerologyForm" class="form-grid" novalidate>
+        <div class="form-top-row">
+          <div class="field">
+            <label for="fullNameInput" class="field-label">Họ và tên khai sinh</label>
+            <input
+              id="fullNameInput"
+              name="fullName"
+              type="text"
+              class="text-input"
+              placeholder="Ví dụ: Nguyễn Đức Anh"
+              autocomplete="name"
+              spellcheck="false"
+              required
+            >
+            <div class="normalized-preview" aria-live="polite">
+              <span>Chuẩn hóa:</span>
+              <strong id="normalizedPreview">—</strong>
+            </div>
+
+            <label class="toggle-row" for="yAlwaysVowelToggle">
+              <div class="toggle-copy">
+                <span class="toggle-title">Luôn tính chữ Y là nguyên âm</span>
+                <span class="toggle-desc" id="yRuleDesc">Mặc định: Y là phụ âm khi đứng ngay trước A, E, I, O, U (vd: NGUYEN); là nguyên âm ở trường hợp còn lại (vd: VY, THUY).</span>
+              </div>
+              <span class="switch">
+                <input id="yAlwaysVowelToggle" type="checkbox" aria-describedby="yRuleDesc">
+                <span class="switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Ngày sinh dương lịch</span>
+            <div class="dob-grid" role="group" aria-label="Ngày tháng năm sinh">
+              <div class="dob-col">
+                <label for="dayInput" class="dob-sublabel">Ngày (DD)</label>
+                <input
+                  id="dayInput"
+                  name="day"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="2"
+                  placeholder="14"
+                  class="text-input dob-input"
+                  required
+                >
+              </div>
+              <div class="dob-col">
+                <label for="monthInput" class="dob-sublabel">Tháng (MM)</label>
+                <input
+                  id="monthInput"
+                  name="month"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="2"
+                  placeholder="05"
+                  class="text-input dob-input"
+                  required
+                >
+              </div>
+              <div class="dob-col">
+                <label for="yearInput" class="dob-sublabel">Năm (YYYY)</label>
+                <input
+                  id="yearInput"
+                  name="year"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="4"
+                  placeholder="1990"
+                  class="text-input dob-input"
+                  required
+                >
+              </div>
+            </div>
+            <span class="field-hint">Tự động kiểm tra ngày hợp lệ theo lịch dương, hỗ trợ năm nhuận (vd: 29/02/2000).</span>
+
+            <div class="sample-chips" aria-label="Dữ liệu mẫu">
+              <span>Thử nhanh:</span>
+              <button type="button" class="chip-btn" data-sample="1">Nguyễn Đức Anh · 14/05/1990</button>
+              <button type="button" class="chip-btn" data-sample="2">Đặng Thúy Vy · 29/02/2000</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="formError" class="alert alert-error" role="alert" aria-live="assertive">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="formErrorText"></span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Tra cứu ngay
+          </button>
+          <button type="button" class="btn btn-secondary" id="clearFormBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4h8v2"></path>
+              <path d="M19 6l-1 14H6L5 6"></path>
+            </svg>
+            Xóa nhập liệu
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="results-section" aria-live="polite">
+      <!-- Summary Card -->
+      <section class="card summary-card" aria-label="Tóm tắt hồ sơ tra cứu">
+        <div class="summary-top">
+          <div>
+            <h2 id="resDisplayName" class="summary-name"></h2>
+            <div class="summary-meta">
+              <span class="meta-tag">Chuẩn hóa: <strong id="resNormalized" class="meta-mono"></strong></span>
+              <span class="meta-tag">Ngày sinh: <strong id="resDob"></strong></span>
+              <span class="meta-tag">Chế độ Y: <strong id="resYMode"></strong></span>
+              <span class="meta-tag">Năm tra cứu: <strong id="resCurrentYear"></strong></span>
+            </div>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-gold btn-sm" id="copySummaryBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Sao chép tóm tắt
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="printBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              In / Xuất PDF
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Core Indicators -->
+      <section aria-labelledby="indicatorsHeading">
+        <h2 id="indicatorsHeading" class="card-title" style="margin: 0 0 12px 2px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          6 Chỉ số cốt lõi
+        </h2>
+        <div id="indicatorsGrid" class="indicators-grid"></div>
+      </section>
+
+      <!-- Birth Chart 3x3 SVG -->
+      <section class="card" aria-labelledby="chartHeading">
+        <div class="card-header">
+          <div>
+            <h2 id="chartHeading" class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="3" y1="15" x2="21" y2="15"></line>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <line x1="15" y1="3" x2="15" y2="21"></line>
+              </svg>
+              Biểu đồ ngày sinh Pythagoras (3×3)
+            </h2>
+            <p class="card-subtitle">Xếp theo lưới chuẩn 3-6-9 / 2-5-8 / 1-4-7 từ các chữ số 1–9 trong ngày sinh (bỏ số 0).</p>
+          </div>
+        </div>
+        <div class="chart-layout">
+          <div class="svg-frame">
+            <div id="birthChartSvgWrap" style="width:100%;display:flex;justify-content:center;"></div>
+            <div id="birthChartDigits" class="chart-caption"></div>
+          </div>
+          <div class="chart-details">
+            <div class="sub-panel">
+              <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="19" x2="19" y2="5"></line>
+                  <polyline points="9 5 19 5 19 15"></polyline>
+                </svg>
+                Các mũi tên đầy đủ (<span id="arrowsCount">0</span>)
+              </h3>
+              <div id="arrowsList"></div>
+            </div>
+            <div class="sub-panel">
+              <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B7C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                Các con số còn thiếu (<span id="missingCount">0</span>)
+              </h3>
+              <div id="missingContent"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Detailed Calculation -->
+      <details id="breakdownDetails" class="breakdown-details">
+        <summary class="breakdown-summary">
+          <span class="summary-left">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="8" y1="10" x2="10" y2="10"></line>
+              <line x1="14" y1="10" x2="16" y2="10"></line>
+              <line x1="8" y1="14" x2="10" y2="14"></line>
+              <line x1="14" y1="14" x2="16" y2="14"></line>
+              <line x1="8" y1="18" x2="16" y2="18"></line>
+            </svg>
+            Xem cách tính chi tiết
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="breakdown-content">
+          <div class="legend-row">
+            <span class="legend-pill vowel">Nguyên âm (A, E, I, O, U)</span>
+            <span class="legend-pill consonant">Phụ âm</span>
+            <span class="legend-pill y-note">Viền vàng: Chữ Y theo quy ước đang bật</span>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px;font-size:0.95rem;color:var(--ink);">1. Quy đổi từng chữ cái trong họ tên</h3>
+            <div id="wordBreakdownWrap" class="word-blocks"></div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px;font-size:0.95rem;color:var(--ink);">2. Các bước cộng &amp; rút gọn 6 chỉ số</h3>
+            <div style="overflow-x:auto;">
+              <table class="formula-table">
+                <thead>
+                  <tr>
+                    <th style="width:165px;">Chỉ số</th>
+                    <th>Các bước tính</th>
+                    <th style="width:72px;text-align:right;">Kết quả</th>
+                  </tr>
+                </thead>
+                <tbody id="formulaTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px;font-size:0.95rem;color:var(--ink);">3. Bảng quy đổi Pythagoras tham chiếu</h3>
+            <div class="pyth-ref">
+              <table class="pyth-grid">
+                <thead>
+                  <tr>
+                    <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td></tr>
+                  <tr><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td></tr>
+                  <tr><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Local History Card -->
+    <section class="card no-print" aria-labelledby="historyHeading">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <h2 id="historyHeading" class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Lịch sử tra cứu cục bộ (<span id="historyCount">0</span>)
+          </h2>
+          <p class="card-subtitle">Lưu riêng trên trình duyệt này (localStorage), chạm để mở lại nhanh.</p>
+        </div>
+        <button type="button" id="clearHistoryBtn" class="btn btn-danger-ghost" hidden>
+          Xóa toàn bộ
+        </button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <p id="historyEmpty" class="history-empty">Chưa có lượt tra cứu nào được lưu. Khi bạn tra cứu, hồ sơ sẽ tự động hiển thị tại đây.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>Nội dung mang tính tham khảo, gợi mở tự hiểu bản thân — không phải khoa học dự đoán tương lai. Toàn bộ dữ liệu chỉ xử lý offline trên thiết bị của bạn.</div>
+    <div class="footer-version">Tra Cứu Thần Số Học Pythagoras Offline · V1.0 · Hoạt động không cần Internet</div>
+  </footer>
+
+  <div id="toast" class="alert-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. BẢNG QUY ĐỔI & THUẬT TOÁN THẦN SỐ HỌC PYTHAGORAS CHUẨN TIẾNG VIỆT
+         ===================================================================== */
+
+      const BASE_VOWELS = new Set(['A', 'E', 'I', 'O', 'U']);
+
+      const PYTHAGORAS_GROUPS = {
+        1: ['A', 'J', 'S'],
+        2: ['B', 'K', 'T'],
+        3: ['C', 'L', 'U'],
+        4: ['D', 'M', 'V'],
+        5: ['E', 'N', 'W'],
+        6: ['F', 'O', 'X'],
+        7: ['G', 'P', 'Y'],
+        8: ['H', 'Q', 'Z'],
+        9: ['I', 'R']
+      };
+
+      const PYTHAGORAS_MAP = {};
+      Object.keys(PYTHAGORAS_GROUPS).forEach(function (numKey) {
+        const val = Number(numKey);
+        PYTHAGORAS_GROUPS[numKey].forEach(function (letter) {
+          PYTHAGORAS_MAP[letter] = val;
+        });
+      });
+
+      const MASTER_NUMBERS = new Set([11, 22, 33]);
+
+      /**
+       * Chuẩn hóa họ tên tiếng Việt:
+       * toUpperCase -> NFD -> xóa dấu tổ hợp -> đổi Đ thành D -> giữ A-Z và khoảng trắng đơn.
+       */
+      function normalizeVietnameseName(str) {
+        if (typeof str !== 'string') return '';
+        return str
+          .toUpperCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/Đ/g, 'D')
+          .replace(/[^A-Z\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      /**
+       * Xác định ký tự tại vị trí index trong một từ có phải nguyên âm hay không.
+       * - Nguyên âm cố định: A, E, I, O, U.
+       * - Chữ Y:
+       *   + Nếu yAlwaysVowel = true: luôn là nguyên âm.
+       *   + Mặc định (false): là phụ âm khi đứng ngay trước nguyên âm cố định (vd: NGUYEN, YEN, THUYEN);
+       *     là nguyên âm ở các trường hợp còn lại (vd: VY, MY, LY, QUY, HUY, THUY).
+       */
+      function isVowelInWord(word, index, yAlwaysVowel) {
+        const ch = word[index];
+        if (BASE_VOWELS.has(ch)) return true;
+        if (ch === 'Y') {
+          if (yAlwaysVowel) return true;
+          const next = word[index + 1];
+          if (next && BASE_VOWELS.has(next)) return false;
+          return true;
+        }
+        return false;
+      }
+
+      /**
+       * Tổng các chữ số của một số nguyên không âm.
+       */
+      function sumDigits(n) {
+        let total = 0;
+        let x = Math.abs(Math.trunc(Number(n) || 0));
+        while (x > 0) {
+          total += x % 10;
+          x = Math.floor(x / 10);
+        }
+        return total;
+      }
+
+      /**
+       * Rút gọn tổng chữ số về 1-9; nếu keepMaster = true thì dừng khi gặp 11, 22, 33.
+       */
+      function reduceNum(n, keepMaster) {
+        const preserveMaster = Boolean(keepMaster);
+        let cur = Math.abs(Math.trunc(Number(n) || 0));
+        if (cur === 0) return 0;
+        while (cur > 9) {
+          if (preserveMaster && MASTER_NUMBERS.has(cur)) return cur;
+          cur = sumDigits(cur);
+        }
+        return cur;
+      }
+
+      /**
+       * Trả về chuỗi các bước rút gọn, ví dụ: [19, 10, 1] hoặc [11].
+       */
+      function getReduceSteps(n, keepMaster) {
+        const preserveMaster = Boolean(keepMaster);
+        let cur = Math.abs(Math.trunc(Number(n) || 0));
+        const steps = [cur];
+        while (cur > 9) {
+          if (preserveMaster && MASTER_NUMBERS.has(cur)) break;
+          cur = sumDigits(cur);
+          steps.push(cur);
+        }
+        return steps;
+      }
+
+      function formatSteps(steps) {
+        return steps.join(' → ');
+      }
+
+      /**
+       * Kiểm tra hợp lệ ngày / tháng / năm dương lịch thực tế (1900 - 2100).
+       */
+      function validateDate(dayStr, monthStr, yearStr) {
+        const dRaw = String(dayStr == null ? '' : dayStr).trim();
+        const mRaw = String(monthStr == null ? '' : monthStr).trim();
+        const yRaw = String(yearStr == null ? '' : yearStr).trim();
+
+        if (!dRaw || !mRaw || !yRaw) {
+          return { valid: false, error: 'Vui lòng nhập đầy đủ cả 3 ô Ngày, Tháng và Năm sinh.' };
+        }
+        if (!/^\d+$/.test(dRaw) || !/^\d+$/.test(mRaw) || !/^\d+$/.test(yRaw)) {
+          return { valid: false, error: 'Ngày, tháng, năm sinh chỉ được chứa chữ số.' };
+        }
+
+        const day = Number(dRaw);
+        const month = Number(mRaw);
+        const year = Number(yRaw);
+
+        if (year < 1900 || year > 2100) {
+          return { valid: false, error: 'Năm sinh cần nằm trong khoảng từ 1900 đến 2100.' };
+        }
+        if (month < 1 || month > 12) {
+          return { valid: false, error: 'Tháng sinh không hợp lệ (cần từ 1 đến 12).' };
+        }
+        if (day < 1 || day > 31) {
+          return { valid: false, error: 'Ngày sinh không hợp lệ (cần từ 1 đến 31).' };
+        }
+
+        const probe = new Date(year, month - 1, day);
+        if (
+          probe.getFullYear() !== year ||
+          probe.getMonth() !== month - 1 ||
+          probe.getDate() !== day
+        ) {
+          const padM = String(month).padStart(2, '0');
+          const padD = String(day).padStart(2, '0');
+          return {
+            valid: false,
+            error: 'Ngày ' + padD + '/' + padM + '/' + year + ' không tồn tại trên lịch dương (vui lòng kiểm tra số ngày trong tháng hoặc năm nhuận).'
+          };
+        }
+
+        return { valid: true, day: day, month: month, year: year, error: '' };
+      }
+
+      const ARROW_DEFINITIONS = [
+        { id: '1-2-3', digits: [1, 2, 3], name: 'Mũi tên Kế hoạch', desc: 'Bạn có tư duy sắp xếp công việc theo trình tự, dễ hình dung bức tranh tổng thể trước khi bắt tay thực hiện. Nên cân bằng giữa việc lập kế hoạch và hành động linh hoạt.' },
+        { id: '4-5-6', digits: [4, 5, 6], name: 'Mũi tên Ý chí', desc: 'Nội lực bền bỉ, có khả năng duy trì động lực và tập trung theo đuổi mục tiêu dài hạn. Khi gặp áp lực, hãy dành thời gian nghỉ ngơi để giữ sự sáng suốt.' },
+        { id: '7-8-9', digits: [7, 8, 9], name: 'Mũi tên Hoạt động', desc: 'Ưa trải nghiệm thực tế, năng động và thường học nhanh nhất qua va chạm cuộc sống. Hãy chọn lọc ưu tiên để nguồn năng lượng không bị dàn trải.' },
+        { id: '1-4-7', digits: [1, 4, 7], name: 'Mũi tên Thực tế', desc: 'Thiên về tư duy cụ thể, thích kiểm chứng bằng dữ liệu và kết quả hữu hình. Rèn thêm sự cởi mở với ý tưởng mới sẽ giúp bạn phát huy toàn diện.' },
+        { id: '2-5-8', digits: [2, 5, 8], name: 'Mũi tên Cân bằng cảm xúc', desc: 'Có nền tảng trực giác và sự điều tiết cảm xúc khá tốt, dễ lắng nghe và thấu hiểu người khác. Chú ý giữ ranh giới lành mạnh để không ôm đồm việc người khác.' },
+        { id: '3-6-9', digits: [3, 6, 9], name: 'Mũi tên Trí tuệ', desc: 'Tư duy nhạy bén, khả năng phân tích và ghi nhớ tốt, có hứng thú với học hỏi và sáng tạo. Nên chuyển hóa suy nghĩ thành hành động cụ thể đều đặn.' },
+        { id: '1-5-9', digits: [1, 5, 9], name: 'Mũi tên Quyết tâm', desc: 'Sẵn sàng kiên trì vượt trở ngại khi đã xác định rõ lý do và mục tiêu. Kết hợp sự kiên định với lắng nghe góp ý sẽ giúp quyết định chính xác hơn.' },
+        { id: '3-5-7', digits: [3, 5, 7], name: 'Mũi tên Nhạy bén', desc: 'Thường có sự quan sát tinh tế, dễ rút ra bài học từ trải nghiệm và cảm nhận tốt không khí xung quanh. Giữ thói quen kiểm chứng thực tế giúp bạn tự tin hơn.' }
+      ];
+
+      /**
+       * Xây dựng biểu đồ ngày sinh 3x3 từ chuỗi ddmmyyyy (bỏ số 0).
+       */
+      function buildBirthChart(day, month, year) {
+        const dd = String(day).padStart(2, '0');
+        const mm = String(month).padStart(2, '0');
+        const yyyy = String(year);
+        const rawString = dd + mm + yyyy;
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+
+        for (let i = 0; i < rawString.length; i++) {
+          const ch = rawString[i];
+          if (ch >= '1' && ch <= '9') {
+            counts[Number(ch)] += 1;
+          }
+        }
+
+        const completedArrows = ARROW_DEFINITIONS.filter(function (arrow) {
+          return arrow.digits.every(function (d) { return counts[d] > 0; });
+        });
+
+        const missingNumbers = [];
+        for (let d = 1; d <= 9; d++) {
+          if (counts[d] === 0) missingNumbers.push(d);
+        }
+
+        return {
+          rawString: rawString,
+          formattedDob: dd + '/' + mm + '/' + yyyy,
+          counts: counts,
+          completedArrows: completedArrows,
+          missingNumbers: missingNumbers
+        };
+      }
+
+      /**
+       * Hàm tính toàn bộ 6 chỉ số cốt lõi và biểu đồ ngày sinh 3x3.
+       */
+      function calculateNumerology(rawName, day, month, year, yAlwaysVowel, currentYear) {
+        const normalizedName = normalizeVietnameseName(rawName);
+        const useYAsVowel = Boolean(yAlwaysVowel);
+        const activeYear = Number.isInteger(currentYear) ? currentYear : new Date().getFullYear();
+        const words = normalizedName ? normalizedName.split(' ').filter(Boolean) : [];
+
+        const wordBreakdown = words.map(function (word) {
+          const letters = [];
+          let rawTotal = 0;
+          let rawVowels = 0;
+          let rawConsonants = 0;
+
+          for (let i = 0; i < word.length; i++) {
+            const ch = word[i];
+            const val = PYTHAGORAS_MAP[ch] || 0;
+            const vowel = isVowelInWord(word, i, useYAsVowel);
+            letters.push({
+              char: ch,
+              value: val,
+              isVowel: vowel,
+              isY: ch === 'Y'
+            });
+            rawTotal += val;
+            if (vowel) {
+              rawVowels += val;
+            } else {
+              rawConsonants += val;
+            }
+          }
+
+          return {
+            word: word,
+            letters: letters,
+            rawTotal: rawTotal,
+            rawVowels: rawVowels,
+            rawConsonants: rawConsonants,
+            reducedTotal: reduceNum(rawTotal, true),
+            reducedVowels: reduceNum(rawVowels, true),
+            reducedConsonants: reduceNum(rawConsonants, true)
+          };
+        });
+
+        // 1. Đường đời (Chủ đạo): reduceNum(reduceNum(ngày) + reduceNum(tháng) + reduceNum(năm), true)
+        const lpDay = reduceNum(day, false);
+        const lpMonth = reduceNum(month, false);
+        const lpYear = reduceNum(year, false);
+        const lpSum = lpDay + lpMonth + lpYear;
+        const lifePathSteps = getReduceSteps(lpSum, true);
+        const lifePath = lifePathSteps[lifePathSteps.length - 1];
+
+        // 2. Sứ mệnh: rút gọn từng từ rồi cộng tổng và rút gọn (keepMaster = true)
+        const destinyParts = wordBreakdown.map(function (w) { return w.reducedTotal; });
+        const destinySum = destinyParts.reduce(function (acc, v) { return acc + v; }, 0);
+        const destinySteps = getReduceSteps(destinySum, true);
+        const destiny = destinySteps[destinySteps.length - 1];
+
+        // 3. Linh hồn: cộng nguyên âm từng từ rồi rút gọn, cộng tổng và rút gọn (keepMaster = true)
+        const soulParts = wordBreakdown.map(function (w) { return w.reducedVowels; });
+        const soulSum = soulParts.reduce(function (acc, v) { return acc + v; }, 0);
+        const soulSteps = getReduceSteps(soulSum, true);
+        const soul = soulSteps[soulSteps.length - 1];
+
+        // 4. Nhân cách: cộng phụ âm từng từ rồi rút gọn, cộng tổng và rút gọn (keepMaster = true)
+        const personalityParts = wordBreakdown.map(function (w) { return w.reducedConsonants; });
+        const personalitySum = personalityParts.reduce(function (acc, v) { return acc + v; }, 0);
+        const personalitySteps = getReduceSteps(personalitySum, true);
+        const personality = personalitySteps[personalitySteps.length - 1];
+
+        // 5. Thái độ: reduceNum(ngày + tháng, false)
+        const attitudeSum = day + month;
+        const attitudeSteps = getReduceSteps(attitudeSum, false);
+        const attitude = attitudeSteps[attitudeSteps.length - 1];
+
+        // 6. Năm cá nhân: reduceNum(reduceNum(ngày) + reduceNum(tháng) + reduceNum(năm hiện tại), false)
+        const pyYearReduced = reduceNum(activeYear, false);
+        const pySum = lpDay + lpMonth + pyYearReduced;
+        const personalYearSteps = getReduceSteps(pySum, false);
+        const personalYear = personalYearSteps[personalYearSteps.length - 1];
+
+        const birthChart = buildBirthChart(day, month, year);
+
+        return {
+          rawName: String(rawName).trim(),
+          normalizedName: normalizedName,
+          day: day,
+          month: month,
+          year: year,
+          yAlwaysVowel: useYAsVowel,
+          currentYear: activeYear,
+          wordBreakdown: wordBreakdown,
+          indicators: {
+            lifePath: lifePath,
+            destiny: destiny,
+            soul: soul,
+            personality: personality,
+            attitude: attitude,
+            personalYear: personalYear
+          },
+          steps: {
+            lifePath: {
+              dayReduced: lpDay,
+              monthReduced: lpMonth,
+              yearReduced: lpYear,
+              sum: lpSum,
+              chain: lifePathSteps,
+              text: '(' + day + ' → ' + lpDay + ') + (' + month + ' → ' + lpMonth + ') + (' + year + ' → ' + lpYear + ') = ' + formatSteps(lifePathSteps)
+            },
+            destiny: {
+              parts: destinyParts,
+              sum: destinySum,
+              chain: destinySteps,
+              text: wordBreakdown.map(function (w) { return w.word + '(' + w.rawTotal + '→' + w.reducedTotal + ')'; }).join(' + ') + ' = ' + formatSteps(destinySteps)
+            },
+            soul: {
+              parts: soulParts,
+              sum: soulSum,
+              chain: soulSteps,
+              text: wordBreakdown.map(function (w) { return w.word + '(' + w.rawVowels + '→' + w.reducedVowels + ')'; }).join(' + ') + ' = ' + formatSteps(soulSteps)
+            },
+            personality: {
+              parts: personalityParts,
+              sum: personalitySum,
+              chain: personalitySteps,
+              text: wordBreakdown.map(function (w) { return w.word + '(' + w.rawConsonants + '→' + w.reducedConsonants + ')'; }).join(' + ') + ' = ' + formatSteps(personalitySteps)
+            },
+            attitude: {
+              sum: attitudeSum,
+              chain: attitudeSteps,
+              text: day + ' + ' + month + ' = ' + formatSteps(attitudeSteps)
+            },
+            personalYear: {
+              dayReduced: lpDay,
+              monthReduced: lpMonth,
+              yearReduced: pyYearReduced,
+              sum: pySum,
+              chain: personalYearSteps,
+              text: '(' + day + ' → ' + lpDay + ') + (' + month + ' → ' + lpMonth + ') + (' + activeYear + ' → ' + pyYearReduced + ') = ' + formatSteps(personalYearSteps)
+            }
+          },
+          birthChart: birthChart
+        };
+      }
+
+      /* =====================================================================
+         2. KHO DỮ LIỆU GIẢI NGHĨA ĐẦY ĐỦ 12 CON SỐ (1–9, 11, 22, 33)
+            Văn phong khách quan, tích cực, không mê tín hay gieo nỗi sợ.
+         ===================================================================== */
+
+      const INDICATOR_META = [
+        { key: 'lifePath', label: 'Đường đời (Chủ đạo)', kicker: 'Hành trình phát triển' },
+        { key: 'destiny', label: 'Sứ mệnh', kicker: 'Vai trò & năng lực' },
+        { key: 'soul', label: 'Linh hồn', kicker: 'Động lực bên trong' },
+        { key: 'personality', label: 'Nhân cách', kicker: 'Ấn tượng bên ngoài' },
+        { key: 'attitude', label: 'Thái độ', kicker: 'Phản ứng ban đầu' },
+        { key: 'personalYear', label: 'Năm cá nhân', kicker: 'Nhịp phát triển năm nay' }
+      ];
+
+      const NUMEROLOGY_DATA = {
+        '1': {
+          title: 'Người Tiên Phong & Độc Lập',
+          keywords: ['Chủ động', 'Độc lập', 'Tự tin', 'Khởi xướng'],
+          strengths: 'Bạn có tinh thần tự chủ rõ nét, dám đứng ra nhận trách nhiệm và sẵn sàng mở đường trong những việc mới. Khả năng ra quyết định nhanh và tập trung vào mục tiêu giúp bạn tạo động lực rõ ràng cho bản thân lẫn tập thể.',
+          challenges: 'Khi quá tự tin vào góc nhìn cá nhân, bạn dễ làm việc đơn độc hoặc thiếu kiên nhẫn với tiến độ của người khác. Đôi lúc sự thẳng thắn quá mức khiến người xung quanh cảm thấy bị áp lực.',
+          advice: 'Hãy luyện tập lắng nghe chủ động và phân công công việc dựa trên thế mạnh của từng người. Dành thời gian rà soát dữ liệu trước các quyết định lớn sẽ giúp sự quyết đoán của bạn trở nên bền vững hơn.',
+          personalYear: 'Năm thích hợp để khởi động dự án mới, học một kỹ năng nền tảng hoặc thiết lập thói quen sống tự chủ hơn. Hãy ưu tiên một đến hai mục tiêu trọng tâm thay vì ôm đồm.'
+        },
+        '2': {
+          title: 'Người Kết Nối & Điều Hòa',
+          keywords: ['Đồng cảm', 'Hợp tác', 'Kiên nhẫn', 'Tinh tế'],
+          strengths: 'Bạn sở hữu khả năng quan sát tinh tế, biết lắng nghe và tạo cảm giác an toàn cho người đối diện. Trong làm việc nhóm, bạn là cầu nối giúp giảm căng thẳng, duy trì sự hài hòa và gắn kết các góc nhìn khác biệt.',
+          challenges: 'Sự nhạy cảm cao đôi khi khiến bạn ngần ngại nói ra nhu cầu thật sự của mình hoặc mất nhiều thời gian khi phải lựa chọn. Bạn cũng dễ bị ảnh hưởng bởi tâm trạng chung của môi trường xung quanh.',
+          advice: 'Tập diễn đạt ý kiến rõ ràng, nhẹ nhàng và dứt khoát hơn trong những vấn đề quan trọng. Xây dựng ranh giới cá nhân hợp lý sẽ giúp bạn vừa giữ được sự tử tế vừa bảo vệ năng lượng của mình.',
+          personalYear: 'Năm thuận lợi để nuôi dưỡng các mối quan hệ hợp tác, hoàn thiện kế hoạch đang dang dở và trau dồi sự kiên nhẫn. Những bước tiến chậm rãi nhưng chắc chắn sẽ mang lại hiệu quả dài hạn.'
+        },
+        '3': {
+          title: 'Người Sáng Tạo & Truyền Cảm Hứng',
+          keywords: ['Biểu đạt', 'Lạc quan', 'Sáng tạo', 'Giao tiếp'],
+          strengths: 'Bạn giàu năng lượng biểu đạt, có tư duy linh hoạt và dễ mang lại không khí tích cực trong giao tiếp. Khả năng kể chuyện, trình bày ý tưởng hoặc sáng tạo nội dung là lợi thế nổi bật của bạn trong học tập và công việc.',
+          challenges: 'Khi có quá nhiều hứng thú cùng lúc, bạn dễ phân tán sự tập trung hoặc bỏ dở giữa chừng khi công việc bước vào giai đoạn tỉ mỉ. Cảm xúc vui buồn cũng có thể tác động nhanh đến hiệu suất làm việc.',
+          advice: 'Sử dụng danh sách ưu tiên ngắn gọn mỗi ngày để theo đuổi từng ý tưởng đến lúc hoàn thành. Khi kết hợp óc sáng tạo với kỷ luật thời gian, giá trị của bạn sẽ được ghi nhận rõ rệt hơn.',
+          personalYear: 'Năm gợi mở sự mở rộng giao lưu, học cách trình bày quan điểm cá nhân và thử nghiệm ý tưởng sáng tạo. Hãy giữ lịch trình cân đối để không tiêu hao năng lượng vào quá nhiều hoạt động.'
+        },
+        '4': {
+          title: 'Người Kiến Thiết & Bền Bỉ',
+          keywords: ['Kỷ luật', 'Thực tế', 'Tổ chức', 'Đáng tin'],
+          strengths: 'Bạn làm việc có hệ thống, coi trọng tính chính xác và luôn tìm giải pháp chắc chắn thay vì chạy theo hào nhoáng ngắn hạn. Sự kiên trì và tinh thần trách nhiệm khiến người khác rất yên tâm khi giao việc cho bạn.',
+          challenges: 'Xu hướng ưu tiên sự an toàn có thể khiến bạn hơi dè dặt trước những thay đổi đột ngột. Đôi lúc bạn đặt tiêu chuẩn quá cao cho bản thân và dễ rơi vào cảm giác mệt mỏi vì tự tạo áp lực.',
+          advice: 'Giữ vững nền tảng kỷ luật nhưng chừa ra một khoảng linh hoạt cho các phương án thử nghiệm nhỏ. Lên lịch nghỉ ngơi định kỳ và ghi nhận từng bước tiến nhỏ sẽ giúp bạn giữ phong độ dài lâu.',
+          personalYear: 'Năm tập trung củng cố nền móng: sắp xếp tài chính, quy trình làm việc, sức khỏe và kỹ năng chuyên môn. Kiên nhẫn hoàn thiện từng chi tiết sẽ tạo bàn đạp vững vàng cho chặng tiếp theo.'
+        },
+        '5': {
+          title: 'Người Linh Hoạt & Khám Phá',
+          keywords: ['Thích nghi', 'Tự do', 'Trải nghiệm', 'Nhanh nhạy'],
+          strengths: 'Bạn thích nghi nhanh với hoàn cảnh mới, giàu óc tò mò và có khả năng nhìn thấy cơ hội khi người khác còn e ngại. Nguồn năng lượng năng động giúp bạn dễ kết nối đa lĩnh vực và học hỏi nhanh từ thực tế.',
+          challenges: 'Cảm giác bị gò bó dễ khiến bạn muốn thay đổi hướng đi quá sớm trước khi gặt hái thành quả. Việc ưa đa dạng cũng có thể dẫn đến thói quen trì hoãn các nhiệm vụ lặp lại nhưng cần thiết.',
+          advice: 'Tự thiết kế lộ trình học hỏi và trải nghiệm có chủ đích thay vì thay đổi theo cảm hứng nhất thời. Khi rèn thêm khả năng cam kết với một mục tiêu cốt lõi, sự linh hoạt của bạn sẽ phát huy tối đa.',
+          personalYear: 'Năm mang tinh thần đổi mới, dịch chuyển và mở rộng góc nhìn qua các trải nghiệm mới mẻ. Đây là lúc tốt để nâng cấp kỹ năng thích ứng, đồng thời kiểm soát kỹ kế hoạch tài chính và thời gian.'
+        },
+        '6': {
+          title: 'Người Chăm Lo & Trách Nhiệm',
+          keywords: ['Trách nhiệm', 'Yêu thương', 'Cân bằng', 'Thẩm mỹ'],
+          strengths: 'Bạn có tinh thần vì cộng đồng và gia đình, luôn sẵn lòng hỗ trợ khi người thân cần. Khả năng cảm nhận sự hài hòa, thẩm mỹ và tinh thần xây dựng giúp bạn dễ tạo nên môi trường sống và làm việc ấm áp, đáng tin cậy.',
+          challenges: 'Vì muốn mọi thứ chu toàn cho người khác, bạn dễ ôm đồm quá sức hoặc khó buông bỏ kỳ vọng cá nhân. Đôi khi bạn quên chăm sóc nhu cầu nghỉ ngơi và mong muốn riêng của bản thân.',
+          advice: 'Học cách hỗ trợ người khác bằng sự lắng nghe và gợi ý thay vì làm thay toàn bộ. Đặt ưu tiên chăm sóc sức khỏe thể chất lẫn tinh thần của chính mình là nền tảng để bạn giúp đỡ bền vững hơn.',
+          personalYear: 'Năm nổi bật về chủ đề gia đình, trách nhiệm cá nhân và chăm chút không gian sống hoặc đội nhóm. Dành thời gian củng cố sự gắn kết với người thân sẽ mang lại cảm giác bình an rõ nét.'
+        },
+        '7': {
+          title: 'Người Phân Tích & Chiêm Nghiệm',
+          keywords: ['Tư duy sâu', 'Học hỏi', 'Quan sát', 'Độc lập'],
+          strengths: 'Bạn có óc phân tích sắc bén, thích tìm hiểu bản chất vấn đề thay vì chỉ dừng ở bề mặt. Khả năng tự học và làm việc tập trung giúp bạn tích lũy chiều sâu chuyên môn vững chắc theo thời gian.',
+          challenges: 'Việc suy nghĩ quá nhiều hoặc giữ cảm xúc kín đáo có thể khiến người khác khó hiểu suy nghĩ thật của bạn. Đôi khi sự cầu toàn về kiến thức khiến bạn chần chừ chia sẻ ý tưởng ra ngoài.',
+          advice: 'Tập chia sẻ dần những điều mình đang học theo cách ngắn gọn, dễ hiểu và đón nhận phản hồi thực tế. Cân bằng thời gian ở một mình với các cuộc trò chuyện tin cậy sẽ giúp tư duy thêm sáng rõ.',
+          personalYear: 'Năm phù hợp cho việc học chuyên sâu, tự đánh giá lại định hướng cá nhân và trau dồi trí tuệ. Không cần vội vàng mở rộng bề nổi; sự rõ ràng bên trong sẽ dẫn lối tốt cho năm sau.'
+        },
+        '8': {
+          title: 'Người Điều Hành & Thực Thi',
+          keywords: ['Quản trị', 'Mục tiêu', 'Hiệu quả', 'Bản lĩnh'],
+          strengths: 'Bạn có tư duy chiến lược thực tế, nhạy bén với nguồn lực và khả năng tổ chức công việc theo hiệu quả đo lường được. Tinh thần cầu tiến giúp bạn dám đặt mục tiêu lớn và kiên trì theo đuổi kết quả cụ thể.',
+          challenges: 'Khi tập trung cao độ vào thành tích hoặc hiệu suất, bạn có thể vô tình trở nên cứng rắn hoặc ít chú ý đến cảm xúc của người đồng hành. Sự cân bằng giữa công việc và đời sống cá nhân cũng dễ bị lệch.',
+          advice: 'Gắn mục tiêu hiệu quả với sự minh bạch, công bằng và tôn trọng đội ngũ. Lập kế hoạch tài chính rõ ràng và dành khoảng nghỉ đều đặn giúp bạn duy trì bản lĩnh một cách bền bỉ.',
+          personalYear: 'Năm thuận lợi để đánh giá hiệu quả công việc, quản lý tài chính chặt chẽ và rèn năng lực lãnh đạo thực tế. Những nỗ lực tích lũy trước đó có cơ hội được nhìn nhận rõ ràng hơn.'
+        },
+        '9': {
+          title: 'Người Nhân Văn & Lan Tỏa',
+          keywords: ['Bao dung', 'Cống hiến', 'Tầm nhìn', 'Sâu sắc'],
+          strengths: 'Bạn có tấm lòng rộng mở, dễ cảm thông với nhiều hoàn cảnh khác nhau và hướng đến những giá trị mang tính lâu dài cho cộng đồng. Khả năng nhìn xa giúp bạn đặt lợi ích chung hài hòa với mục tiêu cá nhân.',
+          challenges: 'Đôi khi bạn đặt lý tưởng quá cao nên dễ thất vọng khi thực tế diễn ra chậm hơn mong đợi. Việc khó buông bỏ những chuyện đã qua cũng có thể làm bạn mệt mỏi về mặt tinh thần.',
+          advice: 'Chia nhỏ lý tưởng thành những việc làm thiết thực ngay trong tầm tay mỗi ngày. Học cách khép lại nhẹ nhàng những chương cũ và giữ ranh giới tỉnh táo khi cho đi sẽ giúp bạn luôn vững vàng.',
+          personalYear: 'Năm của sự tổng kết, sàng lọc và hoàn tất những dự án, cam kết hoặc thói quen không còn phù hợp. Giải phóng bớt gánh nặng cũ sẽ tạo không gian thông thoáng cho chu kỳ mới.'
+        },
+        '11': {
+          title: 'Số Master 11 — Người Truyền Cảm Hứng & Nhạy Bén',
+          keywords: ['Trực giác', 'Cảm hứng', 'Nhạy bén', 'Kết nối'],
+          strengths: 'Mang năng lượng khuếch đại từ nền tảng số 2, bạn kết hợp khả năng quan sát tinh tế với góc nhìn giàu cảm hứng. Bạn thường nhận ra sớm các xu hướng hoặc tâm tư của tập thể và dễ truyền động lực tích cực bằng sự chân thành.',
+          challenges: 'Cường độ cảm nhận cao khiến bạn dễ căng thẳng thần kinh, tự áp lực hoặc dao động khi môi trường xung quanh thiếu ổn định. Khi chưa tìm được nhịp sống vững, bạn có thể tạm lùi về năng lượng tìm kiếm sự an toàn.',
+          advice: 'Neo giữ các ý tưởng lớn bằng thói quen sinh hoạt đều đặn, vận động thể chất và ghi chép rõ ràng. Chia sẻ cảm hứng thông qua hành động cụ thể sẽ giúp tầm nhìn của bạn dễ chạm tới người khác hơn.',
+          personalYear: ''
+        },
+        '22': {
+          title: 'Số Master 22 — Người Kiến Tạo Tầm Nhìn Lớn',
+          keywords: ['Kiến tạo', 'Hệ thống', 'Tầm nhìn', 'Thực tiễn'],
+          strengths: 'Dựa trên nền tảng kỷ luật vững chắc của số 4, bạn có tiềm năng biến các ý tưởng dài hạn thành mô hình, dự án hoặc quy trình thực tế có ích cho nhiều người. Tư duy hệ thống và sức bền là điểm tựa nổi bật của bạn.',
+          challenges: 'Trách nhiệm tự đặt ra thường rất lớn nên dễ tạo cảm giác nặng nề hoặc muốn kiểm soát mọi khâu nhỏ nhất. Nếu chưa tin tưởng vào tiến trình từng bước, bạn dễ rơi vào trạng thái quá tải.',
+          advice: 'Chia tầm nhìn lớn thành các cột mốc ngắn hạn rõ ràng và xây dựng đội ngũ hỗ trợ đáng tin cậy. Đừng quên ăn mừng những bước tiến nhỏ để duy trì năng lượng dài hạn một cách nhẹ nhàng.',
+          personalYear: ''
+        },
+        '33': {
+          title: 'Số Master 33 — Người Dẫn Dắt & Nâng Đỡ',
+          keywords: ['Phụng sự', 'Sáng tạo', 'Hướng dẫn', 'Từ tâm'],
+          strengths: 'Kết hợp sức sáng tạo biểu đạt của số 3 và tinh thần trách nhiệm của số 6, bạn có khả năng hướng dẫn, giảng dạy và nâng đỡ người khác bằng sự ấm áp, kiên nhẫn. Bạn tạo ảnh hưởng tốt nhất khi làm gương bằng hành động.',
+          challenges: 'Bạn dễ bị cuốn vào việc lo lắng cho vấn đề của nhiều người cùng lúc và quên giới hạn sức lực của bản thân. Đôi khi kỳ vọng mọi người đều đồng thuận có thể khiến bạn thất vọng không cần thiết.',
+          advice: 'Tập trung chia sẻ kiến thức và tạo công cụ giúp người khác tự chủ hơn thay vì gánh thay trách nhiệm. Duy trì sự cân bằng giữa thời gian cống hiến và chăm sóc bản thân là chìa khóa bền vững nhất.',
+          personalYear: ''
+        }
+      };
+
+      const MISSING_DIGIT_DATA = {
+        1: 'Rèn thêm sự chủ động đưa ra ý kiến riêng và bắt đầu bằng những quyết định nhỏ mỗi ngày.',
+        2: 'Luyện kỹ năng lắng nghe kiên nhẫn và quan tâm tinh tế đến cảm xúc của người đồng hành.',
+        3: 'Tập diễn đạt suy nghĩ ngắn gọn, rõ ràng và cho phép bản thân thử nghiệm thêm ý tưởng sáng tạo.',
+        4: 'Xây dựng thói quen ghi chép, lập danh sách việc cần làm và giữ nhịp sinh hoạt có cấu trúc.',
+        5: 'Mở lòng với những thay đổi tích cực nhỏ để tăng tính linh hoạt và khả năng thích ứng.',
+        6: 'Cân bằng thời gian chăm lo cho gia đình, không gian sống và trách nhiệm cá nhân.',
+        7: 'Dành khoảng lặng định kỳ để đọc sâu, tổng kết bài học từ trải nghiệm thực tế.',
+        8: 'Thực hành quản lý tài chính cá nhân có kế hoạch và đo lường hiệu quả các mục tiêu đề ra.',
+        9: 'Rèn tư duy nhìn rộng vấn đề, sẵn sàng sẻ chia và buông nhẹ những chi tiết đã qua.'
+      };
+
+      /* =====================================================================
+         3. HIỂN THỊ SVG BIỂU ĐỒ NGÀY SINH 3x3
+         ===================================================================== */
+
+      const CELL_POSITIONS = {
+        3: { row: 0, col: 0 }, 6: { row: 0, col: 1 }, 9: { row: 0, col: 2 },
+        2: { row: 1, col: 0 }, 5: { row: 1, col: 1 }, 8: { row: 1, col: 2 },
+        1: { row: 2, col: 0 }, 4: { row: 2, col: 1 }, 7: { row: 2, col: 2 }
+      };
+
+      function renderBirthChartSvg(birthChart) {
+        const size = 300;
+        const pad = 22;
+        const cell = (size - pad * 2) / 3;
+
+        function centerOf(digit) {
+          const pos = CELL_POSITIONS[digit];
+          return {
+            x: pad + pos.col * cell + cell / 2,
+            y: pad + pos.row * cell + cell / 2
+          };
+        }
+
+        const parts = [];
+        // Inline SVG omits the external namespace attribute so the file stays strictly zero-URL
+        parts.push('<svg class="birth-svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="Biểu đồ ngày sinh Pythagoras 3 nhân 3">');
+        parts.push('<defs>');
+        parts.push('<marker id="arrowTip" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">');
+        parts.push('<path d="M 1 1 L 9 5 L 1 9 z" fill="#B8860B"></path>');
+        parts.push('</marker>');
+        parts.push('</defs>');
+
+        // Outer soft frame
+        parts.push('<rect x="' + pad + '" y="' + pad + '" width="' + (cell * 3) + '" height="' + (cell * 3) + '" rx="12" fill="#FFFFFF" stroke="#D8D2C5" stroke-width="1.5"></rect>');
+
+        // Grid divider lines
+        for (let i = 1; i <= 2; i++) {
+          const gx = pad + i * cell;
+          const gy = pad + i * cell;
+          parts.push('<line x1="' + gx + '" y1="' + pad + '" x2="' + gx + '" y2="' + (pad + cell * 3) + '" stroke="#E2DDD0" stroke-width="1.5"></line>');
+          parts.push('<line x1="' + pad + '" y1="' + gy + '" x2="' + (pad + cell * 3) + '" y2="' + gy + '" stroke="#E2DDD0" stroke-width="1.5"></line>');
+        }
+
+        // Draw highlighted lines for completed arrows behind the text badges
+        birthChart.completedArrows.forEach(function (arrow) {
+          const p1 = centerOf(arrow.digits[0]);
+          const p3 = centerOf(arrow.digits[2]);
+          const dx = p3.x - p1.x;
+          const dy = p3.y - p1.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const shrink = 14;
+          const x1 = p1.x - (dx / len) * 6;
+          const y1 = p1.y - (dy / len) * 6;
+          const x2 = p3.x + (dx / len) * shrink;
+          const y2 = p3.y + (dy / len) * shrink;
+
+          parts.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(184,134,11,0.22)" stroke-width="10" stroke-linecap="round"></line>');
+          parts.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#B8860B" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrowTip)"></line>');
+        });
+
+        // Draw cells 1..9 in exact 3-6-9 / 2-5-8 / 1-4-7 positions
+        for (let d = 1; d <= 9; d++) {
+          const c = centerOf(d);
+          const count = birthChart.counts[d];
+          const pos = CELL_POSITIONS[d];
+          const cellX = pad + pos.col * cell;
+          const cellY = pad + pos.row * cell;
+
+          // Subtle corner label showing slot number
+          parts.push('<text x="' + (cellX + 9) + '" y="' + (cellY + 17) + '" font-size="10.5" font-weight="600" fill="#9AA5B1" font-family="system-ui, -apple-system, sans-serif">' + d + '</text>');
+
+          if (count > 0) {
+            const repeated = String(d).repeat(Math.min(count, 5));
+            const fontSize = count >= 4 ? 17 : (count === 3 ? 20 : (count === 2 ? 23 : 26));
+            parts.push('<circle cx="' + c.x + '" cy="' + (c.y + 3) + '" r="28" fill="#FBF6E9" stroke="#E0C579" stroke-width="1.4"></circle>');
+            parts.push('<text x="' + c.x + '" y="' + (c.y + 10) + '" text-anchor="middle" font-size="' + fontSize + '" font-weight="800" fill="#2C3E50" font-family="system-ui, -apple-system, sans-serif">' + repeated + '</text>');
+            if (count > 1) {
+              parts.push('<rect x="' + (cellX + cell - 25) + '" y="' + (cellY + 6) + '" width="19" height="16" rx="8" fill="#2C3E50"></rect>');
+              parts.push('<text x="' + (cellX + cell - 15.5) + '" y="' + (cellY + 17.5) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif">×' + count + '</text>');
+            }
+          } else {
+            parts.push('<text x="' + c.x + '" y="' + (c.y + 9) + '" text-anchor="middle" font-size="20" font-weight="600" fill="#D5D0C3" font-family="system-ui, -apple-system, sans-serif">·</text>');
+          }
+        }
+
+        parts.push('</svg>');
+        return parts.join('');
+      }
+
+      /* =====================================================================
+         4. QUẢN LÝ LỊCH SỬ CỤC BỘ (localStorage)
+         ===================================================================== */
+
+      const HISTORY_KEY = 'than_so_hoc_pythagoras_history_v1';
+      const MAX_HISTORY = 50;
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(HISTORY_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, MAX_HISTORY)));
+        } catch (err) {
+          // Bỏ qua lỗi hạn mức hoặc chế độ ẩn danh
+        }
+      }
+
+      function addHistoryEntry(result) {
+        const list = loadHistory();
+        const sig = [
+          result.normalizedName,
+          result.birthChart.formattedDob,
+          result.yAlwaysVowel ? '1' : '0'
+        ].join('|');
+
+        const filtered = list.filter(function (item) {
+          return item.sig !== sig;
+        });
+
+        const entry = {
+          id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          sig: sig,
+          rawName: result.rawName,
+          normalizedName: result.normalizedName,
+          day: result.day,
+          month: result.month,
+          year: result.year,
+          dob: result.birthChart.formattedDob,
+          yAlwaysVowel: result.yAlwaysVowel,
+          lifePath: result.indicators.lifePath,
+          destiny: result.indicators.destiny,
+          timestamp: new Date().toISOString()
+        };
+
+        filtered.unshift(entry);
+        saveHistory(filtered);
+        renderHistory();
+      }
+
+      function removeHistoryEntry(id) {
+        const filtered = loadHistory().filter(function (item) { return item.id !== id; });
+        saveHistory(filtered);
+        renderHistory();
+      }
+
+      function clearAllHistory() {
+        saveHistory([]);
+        renderHistory();
+      }
+
+      /* =====================================================================
+         5. TIỆN ÍCH DOM & RENDER GIAO DIỆN
+         ===================================================================== */
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const els = {
+        form: document.getElementById('numerologyForm'),
+        fullName: document.getElementById('fullNameInput'),
+        normalizedPreview: document.getElementById('normalizedPreview'),
+        yToggle: document.getElementById('yAlwaysVowelToggle'),
+        day: document.getElementById('dayInput'),
+        month: document.getElementById('monthInput'),
+        year: document.getElementById('yearInput'),
+        formError: document.getElementById('formError'),
+        formErrorText: document.getElementById('formErrorText'),
+        clearFormBtn: document.getElementById('clearFormBtn'),
+        resultsSection: document.getElementById('resultsSection'),
+        resDisplayName: document.getElementById('resDisplayName'),
+        resNormalized: document.getElementById('resNormalized'),
+        resDob: document.getElementById('resDob'),
+        resYMode: document.getElementById('resYMode'),
+        resCurrentYear: document.getElementById('resCurrentYear'),
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        printBtn: document.getElementById('printBtn'),
+        indicatorsGrid: document.getElementById('indicatorsGrid'),
+        birthChartSvgWrap: document.getElementById('birthChartSvgWrap'),
+        birthChartDigits: document.getElementById('birthChartDigits'),
+        arrowsCount: document.getElementById('arrowsCount'),
+        arrowsList: document.getElementById('arrowsList'),
+        missingCount: document.getElementById('missingCount'),
+        missingContent: document.getElementById('missingContent'),
+        wordBreakdownWrap: document.getElementById('wordBreakdownWrap'),
+        formulaTableBody: document.getElementById('formulaTableBody'),
+        historyList: document.getElementById('historyList'),
+        historyCount: document.getElementById('historyCount'),
+        historyEmpty: document.getElementById('historyEmpty'),
+        clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+        toast: document.getElementById('toast'),
+        networkStatus: document.getElementById('networkStatus'),
+        networkStatusText: document.getElementById('networkStatusText')
+      };
+
+      let lastResult = null;
+      let toastTimer = null;
+
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove('is-show');
+        }, 2400);
+      }
+
+      function showError(msg, focusEl) {
+        els.formErrorText.textContent = msg;
+        els.formError.classList.add('is-visible');
+        if (focusEl && typeof focusEl.focus === 'function') {
+          focusEl.classList.add('is-invalid');
+          focusEl.focus();
+        }
+      }
+
+      function clearErrors() {
+        els.formError.classList.remove('is-visible');
+        els.formErrorText.textContent = '';
+        [els.fullName, els.day, els.month, els.year].forEach(function (input) {
+          input.classList.remove('is-invalid');
+        });
+      }
+
+      function updateNormalizedPreview() {
+        const norm = normalizeVietnameseName(els.fullName.value);
+        els.normalizedPreview.textContent = norm || '—';
+      }
+
+      function renderResult(result) {
+        lastResult = result;
+        els.resultsSection.classList.add('is-visible');
+
+        // Summary Header
+        els.resDisplayName.textContent = result.rawName;
+        els.resNormalized.textContent = result.normalizedName;
+        els.resDob.textContent = result.birthChart.formattedDob;
+        els.resYMode.textContent = result.yAlwaysVowel ? 'Luôn là nguyên âm' : 'Mặc định (phụ âm trước A/E/I/O/U)';
+        els.resCurrentYear.textContent = String(result.currentYear);
+
+        // 6 Core Indicator Cards
+        const cardsHtml = INDICATOR_META.map(function (meta) {
+          const val = result.indicators[meta.key];
+          const data = NUMEROLOGY_DATA[String(val)];
+          const isMaster = MASTER_NUMBERS.has(val);
+          const headingLabel = meta.key === 'personalYear'
+            ? meta.label + ' ' + result.currentYear
+            : meta.label;
+
+          const keywordsHtml = data.keywords.map(function (kw) {
+            return '<span class="keyword-chip">' + escapeHtml(kw) + '</span>';
+          }).join('');
+
+          const yearHighlight = meta.key === 'personalYear' && data.personalYear
+            ? '<div class="stat-row is-year-note"><strong>Trọng tâm năm ' + result.currentYear + ':</strong> ' + escapeHtml(data.personalYear) + '</div>'
+            : '';
+
+          return [
+            '<article class="stat-card' + (isMaster ? ' is-master' : '') + '">',
+            '  <div class="stat-head">',
+            '    <div class="stat-label-group">',
+            '      <div class="stat-kicker">' + escapeHtml(meta.kicker) + '</div>',
+            '      <h3 class="stat-name">' + escapeHtml(headingLabel) + '</h3>',
+            '      <p class="stat-title">' + escapeHtml(data.title) + '</p>',
+            '    </div>',
+            '    <div class="num-badge-wrap">',
+            '      <div class="num-badge" aria-label="Số ' + val + '">' + val + '</div>',
+            isMaster ? '      <span class="master-pill">Số Master</span>' : '',
+            '    </div>',
+            '  </div>',
+            '  <div class="keyword-list">' + keywordsHtml + '</div>',
+            '  <div class="stat-body">',
+            yearHighlight,
+            '    <div class="stat-row"><strong>Điểm mạnh:</strong> ' + escapeHtml(data.strengths) + '</div>',
+            '    <div class="stat-row"><strong>Cần rèn luyện:</strong> ' + escapeHtml(data.challenges) + '</div>',
+            '    <div class="stat-row"><strong>Gợi ý ứng dụng:</strong> ' + escapeHtml(data.advice) + '</div>',
+            '  </div>',
+            '</article>'
+          ].join('');
+        }).join('');
+
+        els.indicatorsGrid.innerHTML = cardsHtml;
+
+        // Birth Chart 3x3 SVG
+        els.birthChartSvgWrap.innerHTML = renderBirthChartSvg(result.birthChart);
+        const nonZeroDigits = result.birthChart.rawString.split('').filter(function (d) { return d !== '0'; }).join(' · ');
+        els.birthChartDigits.textContent = 'Chuỗi chữ số (bỏ 0): ' + (nonZeroDigits || '—');
+
+        // Completed Arrows
+        els.arrowsCount.textContent = String(result.birthChart.completedArrows.length);
+        if (result.birthChart.completedArrows.length > 0) {
+          els.arrowsList.innerHTML = result.birthChart.completedArrows.map(function (arrow) {
+            return [
+              '<div class="arrow-item">',
+              '  <div class="arrow-item-title">' + escapeHtml(arrow.name) + ' (' + arrow.id + ')</div>',
+              '  <p class="arrow-item-desc">' + escapeHtml(arrow.desc) + '</p>',
+              '</div>'
+            ].join('');
+          }).join('');
+        } else {
+          els.arrowsList.innerHTML = '<p class="empty-note">Biểu đồ ngày sinh này không có mũi tên đầy đủ nào nối liền 3 ô. Điều này hoàn toàn bình thường — bạn vẫn có thể phát triển cân bằng từng nhóm kỹ năng qua thói quen thực tế.</p>';
+        }
+
+        // Missing Numbers
+        const missing = result.birthChart.missingNumbers;
+        els.missingCount.textContent = String(missing.length);
+        if (missing.length > 0) {
+          const badges = '<div class="missing-badges">' + missing.map(function (d) {
+            return '<span class="missing-badge" aria-label="Thiếu số ' + d + '">' + d + '</span>';
+          }).join('') + '</div>';
+          const items = '<ul class="missing-list">' + missing.map(function (d) {
+            return '<li><strong>Số ' + d + ':</strong> ' + escapeHtml(MISSING_DIGIT_DATA[d]) + '</li>';
+          }).join('') + '</ul>';
+          els.missingContent.innerHTML = badges + items;
+        } else {
+          els.missingContent.innerHTML = '<p class="empty-note">Biểu đồ của bạn hiện diện đầy đủ cả 9 chữ số từ 1 đến 9.</p>';
+        }
+
+        // Detailed Breakdown: Words
+        els.wordBreakdownWrap.innerHTML = result.wordBreakdown.map(function (wb) {
+          const tiles = wb.letters.map(function (lt) {
+            const cls = [
+              'letter-tile',
+              lt.isVowel ? 'is-vowel' : 'is-consonant',
+              lt.isY ? 'is-y' : ''
+            ].filter(Boolean).join(' ');
+            const kindLabel = lt.isVowel ? 'N.âm' : 'P.âm';
+            return [
+              '<div class="' + cls + '" title="' + lt.char + ' = ' + lt.value + ' (' + (lt.isVowel ? 'Nguyên âm' : 'Phụ âm') + ')">',
+              '  <span class="lt-char">' + lt.char + '</span>',
+              '  <span class="lt-val">' + lt.value + '</span>',
+              '  <span class="lt-kind">' + kindLabel + '</span>',
+              '</div>'
+            ].join('');
+          }).join('');
+
+          return [
+            '<div class="word-box">',
+            '  <div class="word-box-head">',
+            '    <span class="word-name">' + escapeHtml(wb.word) + '</span>',
+            '    <span class="word-totals">Tổng: <strong>' + wb.rawTotal + '→' + wb.reducedTotal + '</strong> · Nguyên âm: <strong>' + wb.rawVowels + '→' + wb.reducedVowels + '</strong> · Phụ âm: <strong>' + wb.rawConsonants + '→' + wb.reducedConsonants + '</strong></span>',
+            '  </div>',
+            '  <div class="letter-grid">' + tiles + '</div>',
+            '</div>'
+          ].join('');
+        }).join('');
+
+        // Detailed Breakdown: Formulas
+        const formulaRows = [
+          { name: 'Đường đời (Chủ đạo)', expr: result.steps.lifePath.text, val: result.indicators.lifePath },
+          { name: 'Sứ mệnh', expr: result.steps.destiny.text, val: result.indicators.destiny },
+          { name: 'Linh hồn (Nguyên âm)', expr: result.steps.soul.text, val: result.indicators.soul },
+          { name: 'Nhân cách (Phụ âm)', expr: result.steps.personality.text, val: result.indicators.personality },
+          { name: 'Thái độ', expr: result.steps.attitude.text, val: result.indicators.attitude },
+          { name: 'Năm cá nhân ' + result.currentYear, expr: result.steps.personalYear.text, val: result.indicators.personalYear }
+        ];
+
+        els.formulaTableBody.innerHTML = formulaRows.map(function (row) {
+          return [
+            '<tr>',
+            '  <td><strong>' + escapeHtml(row.name) + '</strong></td>',
+            '  <td class="formula-expr">' + escapeHtml(row.expr) + '</td>',
+            '  <td class="formula-result" style="text-align:right;">' + row.val + '</td>',
+            '</tr>'
+          ].join('');
+        }).join('');
+      }
+
+      function renderHistory() {
+        const list = loadHistory();
+        els.historyCount.textContent = String(list.length);
+        els.clearHistoryBtn.hidden = list.length === 0;
+        els.historyEmpty.hidden = list.length > 0;
+
+        if (list.length === 0) {
+          els.historyList.innerHTML = '';
+          return;
+        }
+
+        els.historyList.innerHTML = list.map(function (item) {
+          const yLabel = item.yAlwaysVowel ? 'Y = nguyên âm' : 'Y mặc định';
+          return [
+            '<li class="history-item">',
+            '  <button type="button" class="history-open-btn" data-open-id="' + escapeHtml(item.id) + '">',
+            '    <div class="history-info">',
+            '      <div class="history-name">' + escapeHtml(item.rawName) + '</div>',
+            '      <div class="history-sub">' + escapeHtml(item.dob) + ' · ' + escapeHtml(item.normalizedName) + ' · ' + yLabel + '</div>',
+            '    </div>',
+            '    <span class="history-pill" title="Đường đời / Sứ mệnh">ĐĐ ' + item.lifePath + ' · SM ' + item.destiny + '</span>',
+            '  </button>',
+            '  <button type="button" class="history-del-btn" data-del-id="' + escapeHtml(item.id) + '" aria-label="Xóa hồ sơ ' + escapeHtml(item.rawName) + '" title="Xóa mục này">',
+            '    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+            '      <line x1="18" y1="6" x2="6" y2="18"></line>',
+            '      <line x1="6" y1="6" x2="18" y2="18"></line>',
+            '    </svg>',
+            '  </button>',
+            '</li>'
+          ].join('');
+        }).join('');
+      }
+
+      function executeCalculation(options) {
+        const opts = options || {};
+        clearErrors();
+
+        const rawName = els.fullName.value.trim();
+        const normalized = normalizeVietnameseName(rawName);
+        if (!rawName || !normalized) {
+          showError('Vui lòng nhập họ và tên khai sinh hợp lệ (chứa ít nhất một chữ cái tiếng Việt hoặc Latin).', els.fullName);
+          return false;
+        }
+
+        const dateCheck = validateDate(els.day.value, els.month.value, els.year.value);
+        if (!dateCheck.valid) {
+          let focusField = els.day;
+          if (dateCheck.error.indexOf('Năm') !== -1) focusField = els.year;
+          else if (dateCheck.error.indexOf('Tháng') !== -1) focusField = els.month;
+          showError(dateCheck.error, focusField);
+          return false;
+        }
+
+        const result = calculateNumerology(
+          rawName,
+          dateCheck.day,
+          dateCheck.month,
+          dateCheck.year,
+          els.yToggle.checked
+        );
+
+        renderResult(result);
+        if (opts.save !== false) {
+          addHistoryEntry(result);
+        }
+        if (opts.scroll) {
+          els.resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return true;
+      }
+
+      /* =====================================================================
+         6. SỰ KIỆN TƯƠNG TÁC
+         ===================================================================== */
+
+      els.fullName.addEventListener('input', function () {
+        els.fullName.classList.remove('is-invalid');
+        updateNormalizedPreview();
+      });
+
+      // Only allow digits in DOB inputs and gently advance focus
+      [
+        { el: els.day, max: 2, next: els.month },
+        { el: els.month, max: 2, next: els.year },
+        { el: els.year, max: 4, next: null }
+      ].forEach(function (cfg) {
+        cfg.el.addEventListener('input', function () {
+          cfg.el.classList.remove('is-invalid');
+          const digitsOnly = cfg.el.value.replace(/\D+/g, '').slice(0, cfg.max);
+          if (cfg.el.value !== digitsOnly) cfg.el.value = digitsOnly;
+          if (cfg.next && digitsOnly.length === cfg.max) {
+            cfg.next.focus();
+          }
+        });
+      });
+
+      // Instant recalculation when toggling the Y rule
+      els.yToggle.addEventListener('change', function () {
+        if (lastResult) {
+          executeCalculation({ save: false, scroll: false });
+          showToast(els.yToggle.checked ? 'Đã bật: luôn tính chữ Y là nguyên âm' : 'Đã chuyển về quy ước chữ Y mặc định');
+        }
+      });
+
+      els.form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        executeCalculation({ save: true, scroll: true });
+      });
+
+      els.clearFormBtn.addEventListener('click', function () {
+        clearErrors();
+        els.fullName.value = '';
+        els.day.value = '';
+        els.month.value = '';
+        els.year.value = '';
+        els.yToggle.checked = false;
+        updateNormalizedPreview();
+        lastResult = null;
+        els.resultsSection.classList.remove('is-visible');
+        els.fullName.focus();
+      });
+
+      // Quick sample buttons
+      const SAMPLES = {
+        '1': { name: 'Nguyễn Đức Anh', day: '14', month: '05', year: '1990', y: false },
+        '2': { name: 'Đặng Thúy Vy', day: '29', month: '02', year: '2000', y: false }
+      };
+      document.querySelectorAll('[data-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const s = SAMPLES[btn.getAttribute('data-sample')];
+          if (!s) return;
+          els.fullName.value = s.name;
+          els.day.value = s.day;
+          els.month.value = s.month;
+          els.year.value = s.year;
+          els.yToggle.checked = s.y;
+          updateNormalizedPreview();
+          executeCalculation({ save: true, scroll: true });
+        });
+      });
+
+      // History interactions (delegated)
+      els.historyList.addEventListener('click', function (e) {
+        const openBtn = e.target.closest('[data-open-id]');
+        if (openBtn) {
+          const id = openBtn.getAttribute('data-open-id');
+          const entry = loadHistory().find(function (item) { return item.id === id; });
+          if (entry) {
+            els.fullName.value = entry.rawName;
+            els.day.value = String(entry.day).padStart(2, '0');
+            els.month.value = String(entry.month).padStart(2, '0');
+            els.year.value = String(entry.year);
+            els.yToggle.checked = Boolean(entry.yAlwaysVowel);
+            updateNormalizedPreview();
+            executeCalculation({ save: false, scroll: true });
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-id]');
+        if (delBtn) {
+          removeHistoryEntry(delBtn.getAttribute('data-del-id'));
+          showToast('Đã xóa mục khỏi lịch sử');
+        }
+      });
+
+      let confirmClearTimer = null;
+      els.clearHistoryBtn.addEventListener('click', function () {
+        if (els.clearHistoryBtn.getAttribute('data-confirm') === '1') {
+          clearTimeout(confirmClearTimer);
+          els.clearHistoryBtn.removeAttribute('data-confirm');
+          els.clearHistoryBtn.textContent = 'Xóa toàn bộ';
+          clearAllHistory();
+          showToast('Đã xóa toàn bộ lịch sử tra cứu');
+          return;
+        }
+        els.clearHistoryBtn.setAttribute('data-confirm', '1');
+        els.clearHistoryBtn.textContent = 'Nhấn lần nữa để xóa';
+        confirmClearTimer = setTimeout(function () {
+          els.clearHistoryBtn.removeAttribute('data-confirm');
+          els.clearHistoryBtn.textContent = 'Xóa toàn bộ';
+        }, 3500);
+      });
+
+      // Copy summary
+      els.copySummaryBtn.addEventListener('click', function () {
+        if (!lastResult) return;
+        const lines = [
+          'KẾT QUẢ THẦN SỐ HỌC PYTHAGORAS',
+          'Họ tên: ' + lastResult.rawName + ' (' + lastResult.normalizedName + ')',
+          'Ngày sinh: ' + lastResult.birthChart.formattedDob,
+          'Chế độ chữ Y: ' + (lastResult.yAlwaysVowel ? 'Luôn tính là nguyên âm' : 'Mặc định'),
+          '—',
+          'Đường đời (Chủ đạo): ' + lastResult.indicators.lifePath,
+          'Sứ mệnh: ' + lastResult.indicators.destiny,
+          'Linh hồn: ' + lastResult.indicators.soul,
+          'Nhân cách: ' + lastResult.indicators.personality,
+          'Thái độ: ' + lastResult.indicators.attitude,
+          'Năm cá nhân ' + lastResult.currentYear + ': ' + lastResult.indicators.personalYear,
+          'Mũi tên đầy đủ: ' + (lastResult.birthChart.completedArrows.length ? lastResult.birthChart.completedArrows.map(function (a) { return a.name + ' (' + a.id + ')'; }).join(', ') : 'Không có'),
+          'Số còn thiếu: ' + (lastResult.birthChart.missingNumbers.length ? lastResult.birthChart.missingNumbers.join(', ') : 'Không có')
+        ];
+        const text = lines.join('\n');
+
+        function fallbackCopy() {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Đã sao chép tóm tắt kết quả');
+          } catch (err) {
+            showToast('Không thể sao chép tự động trên trình duyệt này');
+          }
+          document.body.removeChild(ta);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Đã sao chép tóm tắt kết quả');
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      // Print / Export PDF
+      els.printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      // Network status pill
+      function updateNetworkPill() {
+        const isOnline = navigator.onLine !== false;
+        if (isOnline) {
+          els.networkStatus.classList.remove('is-offline');
+          els.networkStatusText.textContent = 'Sẵn sàng offline';
+        } else {
+          els.networkStatus.classList.add('is-offline');
+          els.networkStatusText.textContent = 'Đang chạy offline';
+        }
+      }
+
+      window.addEventListener('online', updateNetworkPill);
+      window.addEventListener('offline', updateNetworkPill);
+      updateNetworkPill();
+      renderHistory();
+
+      // Expose pure engine for automated verification
+      window.NumerologyEngine = {
+        PYTHAGORAS_MAP: PYTHAGORAS_MAP,
+        ARROW_DEFINITIONS: ARROW_DEFINITIONS,
+        NUMEROLOGY_DATA: NUMEROLOGY_DATA,
+        INDICATOR_META: INDICATOR_META,
+        MISSING_DIGIT_DATA: MISSING_DIGIT_DATA,
+        normalizeVietnameseName: normalizeVietnameseName,
+        isVowelInWord: isVowelInWord,
+        reduceNum: reduceNum,
+        validateDate: validateDate,
+        buildBirthChart: buildBirthChart,
+        calculateNumerology: calculateNumerology
+      };
+
+      // Safe Service Worker Registration (only over https: or localhost)
+      if (
+        'serviceWorker' in navigator &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {
+            // Silently ignore registration errors when not served over PWA origin
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
