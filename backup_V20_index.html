@@ -1,0 +1,3565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Bản Đồ Thần Số Học Pythagoras V2.0 chuẩn tiếng Việt: Tam giác vàng, 16 chỉ số, 4 chặng vận trình, chu kỳ năm/tháng/ngày, 3 biểu đồ 3x3, tương hợp, số nhà và mục tiêu SMART. Offline 100%.">
+  <meta name="theme-color" content="#2C3E50">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Thần Số Học">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <title>Bản Đồ Thần Số Học Pythagoras Offline V2.0</title>
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --bg-subtle: #F1EFE9;
+      --card: #FFFFFF;
+      --ink: #2C3E50;
+      --ink-soft: #435568;
+      --ink-muted: #647486;
+      --gold: #B8860B;
+      --gold-dark: #8F6706;
+      --gold-soft: #FBF6E9;
+      --gold-border: #E5D4A1;
+      --teal: #1F6B6B;
+      --teal-soft: #EAF5F5;
+      --teal-border: #B3D7D7;
+      --border: #E5E1D6;
+      --border-strong: #D3CEC0;
+      --vowel-bg: #FBF5E4;
+      --vowel-border: #DEC478;
+      --vowel-ink: #7A5804;
+      --cons-bg: #EEF2F6;
+      --cons-border: #CBD5E1;
+      --cons-ink: #33485C;
+      --error: #A63232;
+      --error-bg: #FDF2F2;
+      --error-border: #ECC5C5;
+      --ok: #1F6351;
+      --ok-bg: #EAF5F1;
+      --ok-border: #BCE0D4;
+      --shadow-sm: 0 1px 2px rgba(44, 62, 80, 0.05), 0 4px 12px rgba(44, 62, 80, 0.04);
+      --shadow-md: 0 2px 6px rgba(44, 62, 80, 0.06), 0 12px 28px rgba(44, 62, 80, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(180deg, #2C3E50 0%, #202F3D 100%);
+      color: #F8F7F4;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 26px;
+      margin-top: calc(-1 * env(safe-area-inset-top));
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(217, 178, 76, 0.5);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.18rem, 2.8vw, 1.58rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+      color: #FFFFFF;
+    }
+
+    .brand-text p {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: #D6DFE8;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #F4EFE1;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    .status-pill.is-offline .status-dot { background: #E2B649; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .consultant-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(184, 134, 11, 0.18);
+      border: 1px solid rgba(231, 201, 115, 0.65);
+      color: #FDF7E6;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .consultant-badge:hover {
+      background: rgba(184, 134, 11, 0.30);
+      border-color: #E7C973;
+    }
+
+    .consultant-badge:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(231, 201, 115, 0.45);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1040px;
+      margin: -14px auto 0;
+      padding: 0 14px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 20px 52px; gap: 20px; }
+      .card { padding: 24px; }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-title svg { color: var(--gold); flex-shrink: 0; }
+    .card-subtitle { margin: 3px 0 0; font-size: 0.87rem; color: var(--ink-muted); }
+
+    .section-heading {
+      margin: 0 0 12px 2px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading svg { color: var(--gold); flex-shrink: 0; }
+
+    /* Form Controls */
+    .form-grid { display: grid; gap: 15px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.91rem; font-weight: 600; color: var(--ink); }
+    .field-hint { font-size: 0.81rem; color: var(--ink-muted); }
+
+    .text-input, .text-area, .select-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.35;
+      color: var(--ink);
+      background: #FCFBF9;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .text-area { min-height: 76px; resize: vertical; }
+    .text-input::placeholder, .text-area::placeholder { color: #8A96A3; }
+
+    .text-input:focus, .text-area:focus, .select-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.12);
+    }
+
+    .text-input.is-invalid { border-color: var(--error); background: var(--error-bg); }
+
+    .normalized-preview {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      min-height: 34px;
+    }
+
+    .normalized-preview strong {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .toggle-row:hover { border-color: var(--gold); }
+    .toggle-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toggle-title { font-size: 0.91rem; font-weight: 600; color: var(--ink); }
+    .toggle-desc { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.38; }
+
+    .switch { position: relative; width: 50px; height: 30px; flex-shrink: 0; }
+    .switch input {
+      opacity: 0; width: 100%; height: 100%; position: absolute; inset: 0; margin: 0; cursor: pointer; z-index: 2;
+    }
+    .switch-track {
+      position: absolute; inset: 0; background: #BFC7CF; border-radius: 999px; transition: background-color 0.2s ease;
+    }
+    .switch-track::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+      background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: transform 0.2s ease;
+    }
+    .switch input:checked + .switch-track { background: var(--gold); }
+    .switch input:checked + .switch-track::after { transform: translateX(20px); }
+    .switch input:focus-visible + .switch-track { box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.35); }
+
+    .dob-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .dob-col { display: flex; flex-direction: column; gap: 4px; }
+    .dob-sublabel { font-size: 0.77rem; font-weight: 600; color: var(--ink-muted); }
+    .dob-input { text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: 0.04em; }
+
+    @media (min-width: 768px) {
+      .form-top-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+    }
+
+    /* Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease, color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active { transform: scale(0.985); }
+    .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.35); }
+
+    .btn-primary { background: var(--ink); color: #FFFFFF; flex: 1 1 200px; }
+    .btn-primary:hover { background: #1E2C38; }
+
+    .btn-secondary { background: #FFFFFF; color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg); border-color: var(--ink-muted); }
+
+    .btn-gold { background: var(--gold-soft); color: var(--gold-dark); border-color: var(--gold-border); }
+    .btn-gold:hover { background: #F5EBD0; border-color: var(--gold); }
+
+    .btn-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .btn-teal:hover { background: #D9EFEF; }
+
+    .btn-danger-ghost {
+      background: transparent; color: var(--error); border-color: transparent;
+      min-height: 44px; min-width: 44px; padding: 8px 10px; font-size: 0.85rem;
+    }
+    .btn-danger-ghost:hover { background: var(--error-bg); border-color: var(--error-border); }
+    .btn-sm { min-height: 44px; padding: 8px 13px; font-size: 0.87rem; }
+
+    .sample-chips {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 0.81rem; color: var(--ink-muted);
+    }
+
+    .chip-btn {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 6px 11px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border-strong); color: var(--ink-soft);
+      font-family: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--gold); background: var(--gold-soft); color: var(--ink); }
+
+    /* Alerts & Toast */
+    .alert {
+      display: none; align-items: flex-start; gap: 10px; padding: 11px 14px;
+      border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500;
+    }
+    .alert.is-visible { display: flex; }
+    .alert-error { background: var(--error-bg); color: var(--error); border: 1px solid var(--error-border); }
+
+    .alert-toast {
+      position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120; max-width: calc(100vw - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .alert-toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Results Wrapper */
+    .results-section { display: none; flex-direction: column; gap: 18px; }
+    .results-section.is-visible { display: flex; }
+
+    /* Summary Card */
+    .summary-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF7EF 100%);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .summary-name { margin: 0; font-size: clamp(1.24rem, 3vw, 1.65rem); font-weight: 700; color: var(--ink); letter-spacing: -0.015em; }
+    .summary-meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 7px 10px; font-size: 0.85rem; color: var(--ink-soft); }
+    .meta-tag {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px;
+      background: #FFFFFF; border: 1px solid var(--border); font-weight: 500;
+    }
+    .meta-tag strong { color: var(--ink); font-weight: 700; }
+    .meta-mono { font-family: var(--font-mono); letter-spacing: 0.04em; }
+
+    /* Sticky 5-Tab Bar */
+    .tab-bar {
+      position: sticky;
+      top: env(safe-area-inset-top);
+      z-index: 40;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tab-btn:hover { background: var(--bg); color: var(--ink); }
+    .tab-btn.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .tab-panel { display: none; flex-direction: column; gap: 18px; }
+    .tab-panel.is-active { display: flex; }
+
+    .print-only-title { display: none; }
+
+    /* Golden Triangle Card */
+    .triangle-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .triangle-layout { grid-template-columns: 350px 1fr; gap: 24px; }
+    }
+    .svg-frame {
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      break-inside: avoid;
+    }
+    .svg-frame svg { width: 100%; height: auto; display: block; }
+    .chart-caption { font-size: 0.78rem; color: var(--ink-muted); text-align: center; font-family: var(--font-mono); }
+
+    .triangle-legend { display: flex; flex-direction: column; gap: 10px; }
+    .tri-item {
+      padding: 10px 13px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 11px;
+    }
+    .tri-badge {
+      min-width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #FFFFFF;
+      font-weight: 800; font-size: 1.05rem; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .tri-badge.gold { background: var(--gold); }
+    .tri-item h4 { margin: 0; font-size: 0.93rem; color: var(--ink); }
+    .tri-item p { margin: 2px 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (min-width: 920px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Core Indicator Cards */
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 17px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      break-inside: avoid;
+    }
+    .stat-card.is-master {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
+      border-color: var(--gold);
+    }
+
+    .stat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .stat-label-group { min-width: 0; }
+    .stat-kicker {
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.055em;
+      color: var(--gold-dark); margin-bottom: 2px;
+    }
+    .stat-name { margin: 0; font-size: 1.04rem; font-weight: 700; color: var(--ink); }
+    .stat-title { margin: 2px 0 0; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+
+    .num-badge-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .num-badge {
+      width: 54px; height: 54px; border-radius: 50%; background: var(--ink); color: #FFFFFF;
+      font-size: 1.55rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      display: grid; place-items: center; border: 2px solid rgba(184, 134, 11, 0.35);
+    }
+    .stat-card.is-master .num-badge {
+      background: linear-gradient(145deg, #B8860B 0%, #8E6506 100%);
+      border-color: #E7C973;
+    }
+    .master-pill {
+      font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--gold-dark); background: var(--gold-soft); border: 1px solid var(--gold-border);
+      padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .keyword-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .keyword-chip {
+      font-size: 0.77rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--ink-soft);
+    }
+    .stat-body {
+      display: flex; flex-direction: column; gap: 7px; font-size: 0.88rem; color: var(--ink-soft);
+      border-top: 1px solid var(--bg-subtle); padding-top: 9px;
+    }
+    .stat-row strong { color: var(--ink); }
+    .stat-row.is-year-note {
+      background: var(--gold-soft); border: 1px solid var(--gold-border);
+      border-radius: 8px; padding: 8px 10px; color: var(--ink); font-size: 0.85rem;
+    }
+
+    /* Extended Mini Indicator Cards */
+    .ext-card {
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      break-inside: avoid;
+    }
+    .ext-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ext-title { margin: 0; font-size: 0.94rem; font-weight: 700; color: var(--ink); }
+    .ext-val {
+      min-width: 38px; height: 34px; padding: 0 9px; border-radius: 9px;
+      background: var(--ink); color: #FFFFFF; font-weight: 800; font-size: 1rem;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .ext-val.gold { background: var(--gold); }
+    .ext-val.teal { background: var(--teal); }
+    .ext-desc { margin: 0; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.48; }
+
+    /* Highlight Banner (Karmic Lesson / Debt / Repeated) */
+    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+    .info-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold-dark);
+    }
+    .info-pill.slate { background: var(--cons-bg); border-color: var(--cons-border); color: var(--cons-ink); }
+    .info-pill.teal { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal); }
+
+    /* Pinnacles & Stages */
+    .stage-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      break-inside: avoid;
+    }
+    .stage-card.is-current {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #FFFBF0 0%, #FFFFFF 100%);
+      box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.14);
+    }
+    .stage-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .stage-age { font-size: 0.78rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stage-name { margin: 2px 0 0; font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+    .stage-nums { display: flex; gap: 6px; flex-shrink: 0; }
+    .stage-num-pill {
+      padding: 4px 9px; border-radius: 8px; font-size: 0.8rem; font-weight: 800;
+      background: var(--ink); color: #FFFFFF; white-space: nowrap;
+    }
+    .stage-num-pill.chal { background: var(--bg-subtle); color: var(--ink); border: 1px solid var(--border-strong); }
+    .stage-desc { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+
+    /* Cycles */
+    .cycle-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 11px; }
+    .cycle-card {
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px;
+      background: #FCFBF9; display: flex; flex-direction: column; gap: 6px; break-inside: avoid;
+    }
+    .cycle-card.is-now {
+      border-color: var(--gold); background: var(--gold-soft);
+    }
+    .cycle-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cycle-label { font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+    .cycle-num {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #FFFFFF;
+      font-weight: 800; font-size: 1rem; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .cycle-card.is-now .cycle-num { background: var(--gold); }
+    .cycle-body { font-size: 0.81rem; color: var(--ink-soft); line-height: 1.44; }
+    .cycle-body strong { color: var(--ink); }
+
+    /* Segmented switcher for 3 charts */
+    .seg-bar { display: inline-flex; flex-wrap: wrap; gap: 6px; background: var(--bg); padding: 5px; border-radius: 10px; border: 1px solid var(--border); }
+    .seg-btn {
+      min-height: 44px; padding: 7px 13px; border: none; border-radius: 7px; background: transparent;
+      font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+    }
+    .seg-btn.is-active { background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    .chart-layout { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+    @media (min-width: 768px) { .chart-layout { grid-template-columns: 330px 1fr; gap: 22px; } }
+    .chart-details { display: flex; flex-direction: column; gap: 12px; }
+
+    .sub-panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px; }
+    .sub-panel h3 { margin: 0 0 8px; font-size: 0.93rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+
+    .arrow-item {
+      padding: 8px 11px; border-radius: 8px; background: #FFFFFF; border: 1px solid var(--gold-border); margin-bottom: 7px;
+    }
+    .arrow-item:last-child { margin-bottom: 0; }
+    .arrow-item.is-new { border-color: var(--teal-border); background: var(--teal-soft); }
+    .arrow-item-title { font-size: 0.88rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 2px; }
+    .arrow-item.is-new .arrow-item-title { color: var(--teal); }
+    .arrow-item-desc { font-size: 0.84rem; color: var(--ink-soft); margin: 0; }
+
+    .missing-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .missing-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+      border-radius: 8px; background: #FFFFFF; border: 1.5px dashed var(--border-strong);
+      font-weight: 700; font-size: 0.92rem; color: var(--ink-soft);
+    }
+    .missing-badge.filled { border-style: solid; border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+    .missing-list { margin: 0; padding-left: 18px; font-size: 0.84rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 5px; }
+    .empty-note { margin: 0; font-size: 0.86rem; color: var(--ink-muted); }
+
+    /* Compatibility & House */
+    .compat-result {
+      margin-top: 12px; padding: 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-border); background: var(--gold-soft);
+    }
+    .compat-result.tier-natural { background: var(--ok-bg); border-color: var(--ok-border); }
+    .compat-result.tier-growth { background: var(--cons-bg); border-color: var(--cons-border); }
+    .compat-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: var(--ink); color: #FFFFFF; margin-bottom: 6px;
+    }
+    .compat-result.tier-natural .compat-badge { background: var(--ok); }
+    .compat-result.tier-growth .compat-badge { background: var(--ink-soft); }
+
+    .num-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+    .num-pick-btn {
+      min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: #FFFFFF; font-family: inherit; font-weight: 700; font-size: 0.95rem; color: var(--ink);
+      cursor: pointer;
+    }
+    .num-pick-btn:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .num-pick-btn.is-active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    /* Career & SMART */
+    .steps-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .step-item {
+      display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px;
+      border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border);
+    }
+    .step-idx {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #FFFFFF;
+      font-weight: 800; font-size: 0.85rem; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .step-text { font-size: 0.89rem; color: var(--ink); }
+
+    .smart-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .smart-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .smart-tag {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; color: var(--ink);
+    }
+    .smart-letter {
+      width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: #FFFFFF;
+      font-size: 0.8rem; font-weight: 800; display: grid; place-items: center;
+    }
+
+    /* Breakdown Tab */
+    .legend-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; color: var(--ink-soft); }
+    .legend-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; font-weight: 600; }
+    .legend-pill.vowel { background: var(--vowel-bg); border: 1px solid var(--vowel-border); color: var(--vowel-ink); }
+    .legend-pill.consonant { background: var(--cons-bg); border: 1px solid var(--cons-border); color: var(--cons-ink); }
+    .legend-pill.y-note { background: #FFFFFF; border: 1.5px solid var(--gold); color: var(--gold-dark); }
+
+    .word-blocks { display: flex; flex-direction: column; gap: 11px; }
+    .word-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; break-inside: avoid; }
+    .word-box-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; font-size: 0.86rem; }
+    .word-name { font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; color: var(--ink); letter-spacing: 0.06em; }
+    .word-totals { font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .letter-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .letter-tile {
+      min-width: 42px; padding: 5px 4px; border-radius: 8px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1px solid transparent;
+    }
+    .letter-tile.is-vowel { background: var(--vowel-bg); border-color: var(--vowel-border); color: var(--vowel-ink); }
+    .letter-tile.is-consonant { background: var(--cons-bg); border-color: var(--cons-border); color: var(--cons-ink); }
+    .letter-tile.is-y { box-shadow: inset 0 0 0 1.5px var(--gold); }
+    .lt-char { font-size: 0.93rem; font-weight: 800; line-height: 1.1; }
+    .lt-val { font-size: 0.76rem; font-weight: 700; font-family: var(--font-mono); }
+    .lt-kind { font-size: 0.64rem; font-weight: 700; text-transform: uppercase; opacity: 0.9; }
+
+    .formula-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .formula-table th, .formula-table td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .formula-table th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); font-weight: 700; background: var(--bg); }
+    .formula-table tr:last-child td { border-bottom: none; }
+    .formula-expr { font-family: var(--font-mono); font-size: 0.81rem; color: var(--ink-soft); word-break: break-word; }
+    .formula-result { font-weight: 800; color: var(--gold-dark); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+
+    .pyth-ref { overflow-x: auto; }
+    .pyth-grid { width: 100%; border-collapse: collapse; min-width: 360px; font-size: 0.82rem; }
+    .pyth-grid th, .pyth-grid td { border: 1px solid var(--border); text-align: center; padding: 6px 4px; }
+    .pyth-grid th { background: var(--ink); color: #FFFFFF; font-weight: 700; }
+    .pyth-grid td { font-family: var(--font-mono); font-weight: 600; background: #FCFBF9; color: var(--ink); }
+
+    /* History */
+    .history-list { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .history-item {
+      display: flex; align-items: stretch; gap: 8px; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); background: #FCFBF9; overflow: hidden;
+    }
+    .history-item:hover { border-color: var(--gold-border); background: var(--gold-soft); }
+    .history-open-btn {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 52px; padding: 10px 13px; background: transparent; border: none; text-align: left;
+      font-family: inherit; color: var(--ink); cursor: pointer; min-width: 0;
+    }
+    .history-info { min-width: 0; }
+    .history-name { font-size: 0.94rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-sub { font-size: 0.79rem; color: var(--ink-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-pill {
+      flex-shrink: 0; padding: 4px 9px; border-radius: 999px; background: var(--ink); color: #FFFFFF;
+      font-size: 0.76rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+    .history-del-btn {
+      width: 46px; min-height: 44px; background: transparent; border: none; border-left: 1px solid var(--border);
+      color: var(--ink-muted); cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .history-del-btn:hover { background: var(--error-bg); color: var(--error); }
+    .history-empty {
+      margin: 0; padding: 15px; text-align: center; font-size: 0.88rem; color: var(--ink-muted);
+      background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm);
+    }
+
+    /* Consultant Contact Card */
+    .consultant-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FBF6E9 100%);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      break-inside: avoid;
+    }
+    .consultant-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .consultant-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+    }
+    .consultant-name {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .consultant-phone {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .consultant-phone a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .consultant-phone a:hover { text-decoration: underline; }
+    .footer-consultant {
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .app-footer {
+      max-width: 1040px; margin: 0 auto;
+      padding: 18px 16px calc(28px + env(safe-area-inset-bottom));
+      text-align: center; font-size: 0.82rem; color: var(--ink-muted); border-top: 1px solid var(--border); line-height: 1.55;
+    }
+    .footer-version { margin-top: 4px; font-size: 0.76rem; color: #7D8B99; }
+
+    /* Print A4 — expand all tabs cleanly into one dossier */
+    @page { size: A4; margin: 11mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #FFFFFF !important; color: #1F2933 !important; padding: 0 !important; font-size: 9.8pt; line-height: 1.38; }
+      .no-print { display: none !important; }
+      .app-header { background: #2C3E50 !important; margin: 0 0 10px 0 !important; padding: 11px 16px !important; border-radius: 8px; }
+      .consultant-badge { background: rgba(184, 134, 11, 0.25) !important; border-color: #E7C973 !important; color: #FFFFFF !important; min-height: 0 !important; padding: 4px 10px !important; font-size: 8.5pt !important; }
+      .consultant-card { padding: 10px 14px !important; border: 1px solid #C8B273 !important; }
+      .container { max-width: none !important; margin: 0 !important; padding: 0 !important; gap: 10px !important; }
+      .tab-panel { display: flex !important; gap: 10px !important; margin-top: 10px; }
+      .print-only-title {
+        display: block !important; font-size: 12.5pt; font-weight: 800; color: #2C3E50;
+        border-bottom: 2px solid #B8860B; padding-bottom: 4px; margin: 10px 0 4px; page-break-after: avoid;
+      }
+      .card, .stat-card, .ext-card, .stage-card, .cycle-card { box-shadow: none !important; border: 1px solid #CFCAC0 !important; break-inside: avoid; }
+      .card { padding: 12px !important; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .app-footer { padding: 10px 0 0 !important; margin-top: 10px !important; font-size: 8.5pt; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="#D9B24C" stroke-width="2.5"></circle>
+            <circle cx="32" cy="32" r="22" stroke="#B8860B" stroke-width="1"></circle>
+            <polygon points="32,10 51,43 13,43" stroke="#F8F7F4" stroke-width="2.2" fill="none"></polygon>
+            <circle cx="32" cy="32" r="6" fill="#2C3E50" stroke="#E7C973" stroke-width="1.8"></circle>
+            <circle cx="32" cy="32" r="2.1" fill="#F8F7F4"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Bản Đồ Thần Số Học Pythagoras</h1>
+          <p>Phiên bản V2.0 · Bản Đồ Cuộc Đời Toàn Diện · Chạy Offline 100%</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="tel:0375150507" class="consultant-badge" aria-label="Gọi Tư Vấn Viên Hoàng Thị Hồng số 0375150507">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Tư Vấn Viên: <strong>HOÀNG THỊ HỒNG</strong> · 0375150507</span>
+        </a>
+        <div id="networkStatus" class="status-pill no-print" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="networkStatusText">Sẵn sàng offline</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input Card -->
+    <section class="card no-print" aria-labelledby="formHeading">
+      <div class="card-header">
+        <div>
+          <h2 id="formHeading" class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            Lập bản đồ cuộc đời
+          </h2>
+          <p class="card-subtitle">Nhập họ tên khai sinh đầy đủ và ngày sinh dương lịch (1900–2100) để phân tích trọn bộ 16 chỉ số, vận trình, 3 biểu đồ và kế hoạch SMART.</p>
+        </div>
+      </div>
+
+      <form id="numerologyForm" class="form-grid" novalidate>
+        <div class="form-top-row">
+          <div class="field">
+            <label for="fullNameInput" class="field-label">Họ và tên khai sinh</label>
+            <input id="fullNameInput" name="fullName" type="text" class="text-input" placeholder="Ví dụ: Nguyễn Tiến Túc" autocomplete="name" spellcheck="false" required>
+            <div class="normalized-preview" aria-live="polite">
+              <span>Chuẩn hóa:</span>
+              <strong id="normalizedPreview">—</strong>
+            </div>
+            <label class="toggle-row" for="yAlwaysVowelToggle">
+              <div class="toggle-copy">
+                <span class="toggle-title">Luôn tính chữ Y là nguyên âm</span>
+                <span class="toggle-desc" id="yRuleDesc">Mặc định: Y là phụ âm khi đứng trước A, E, I, O, U (vd: NGUYEN); là nguyên âm ở trường hợp còn lại (vd: VY, THUY).</span>
+              </div>
+              <span class="switch">
+                <input id="yAlwaysVowelToggle" type="checkbox" aria-describedby="yRuleDesc">
+                <span class="switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Ngày sinh dương lịch</span>
+            <div class="dob-grid" role="group" aria-label="Ngày tháng năm sinh">
+              <div class="dob-col">
+                <label for="dayInput" class="dob-sublabel">Ngày (DD)</label>
+                <input id="dayInput" name="day" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="29" class="text-input dob-input" required>
+              </div>
+              <div class="dob-col">
+                <label for="monthInput" class="dob-sublabel">Tháng (MM)</label>
+                <input id="monthInput" name="month" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="01" class="text-input dob-input" required>
+              </div>
+              <div class="dob-col">
+                <label for="yearInput" class="dob-sublabel">Năm (YYYY)</label>
+                <input id="yearInput" name="year" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1982" class="text-input dob-input" required>
+              </div>
+            </div>
+            <span class="field-hint">Kiểm tra chính xác lịch dương và năm nhuận (vd: 29/02/2000).</span>
+
+            <div class="sample-chips" aria-label="Dữ liệu mẫu">
+              <span>Thử nhanh:</span>
+              <button type="button" class="chip-btn" data-sample="tuc">Nguyễn Tiến Túc · 29/01/1982</button>
+              <button type="button" class="chip-btn" data-sample="anh">Nguyễn Đức Anh · 14/05/1990</button>
+              <button type="button" class="chip-btn" data-sample="vy">Đặng Thúy Vy · 29/02/2000</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="formError" class="alert alert-error" role="alert" aria-live="assertive">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="formErrorText"></span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Xem bản đồ cuộc đời
+          </button>
+          <button type="button" class="btn btn-secondary" id="clearFormBtn">Xóa nhập liệu</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="results-section" aria-live="polite">
+      <!-- Profile Summary Card -->
+      <section class="card summary-card" aria-label="Tóm tắt hồ sơ tra cứu">
+        <div class="summary-top">
+          <div>
+            <h2 id="resDisplayName" class="summary-name"></h2>
+            <div class="summary-meta">
+              <span class="meta-tag">Chuẩn hóa: <strong id="resNormalized" class="meta-mono"></strong></span>
+              <span class="meta-tag">Ngày sinh: <strong id="resDob"></strong></span>
+              <span class="meta-tag">Chế độ Y: <strong id="resYMode"></strong></span>
+              <span class="meta-tag">Mốc tra cứu: <strong id="resCurrentDate"></strong></span>
+            </div>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-gold btn-sm" id="copySummaryBtn">Sao chép tóm tắt</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="printBtn">In / Xuất PDF A4</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky 5-Tab Bar -->
+      <nav class="tab-bar no-print" role="tablist" aria-label="Các phần bản đồ cuộc đời">
+        <button type="button" role="tab" class="tab-btn is-active" data-tab="core" aria-selected="true">1. Giải Mã Cốt Lõi</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="cycles" aria-selected="false">2. Vận Trình &amp; Chu Kỳ</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="charts" aria-selected="false">3. Biểu Đồ &amp; Tương Hợp</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="smart" aria-selected="false">4. Nghề Nghiệp &amp; SMART</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="calc" aria-selected="false">5. Cách Tính</button>
+      </nav>
+
+      <!-- TAB 1: Giải Mã Cốt Lõi -->
+      <div id="tab-core" class="tab-panel is-active" role="tabpanel">
+        <div class="print-only-title">PHẦN 1 — TAM GIÁC VÀNG &amp; 16 CHỈ SỐ CỐT LÕI</div>
+
+        <section class="card" aria-labelledby="triangleHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="triangleHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 3 22 20 2 20"></polygon>
+                </svg>
+                Tam Giác Vàng Cuộc Đời
+              </h2>
+              <p class="card-subtitle">Liên kết giữa con đường bạn đi (Đường đời), việc bạn tạo giá trị (Sứ mệnh), động lực bên trong (Linh hồn) và cầu nối hòa hợp.</p>
+            </div>
+          </div>
+          <div class="triangle-layout">
+            <div class="svg-frame">
+              <div id="triangleSvgWrap" style="width:100%;"></div>
+            </div>
+            <div id="triangleLegend" class="triangle-legend"></div>
+          </div>
+        </section>
+
+        <div>
+          <h2 class="section-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            6 Chỉ số cốt lõi
+          </h2>
+          <div id="indicatorsGrid" class="grid-2"></div>
+        </div>
+
+        <section class="card" aria-labelledby="extendedHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="extendedHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 8v4l2.5 2.5"></path>
+                </svg>
+                10 Chỉ số chuyên sâu mở rộng
+              </h2>
+              <p class="card-subtitle">Bổ sung chiều sâu về năng lực bẩm sinh, giai đoạn trung niên, cách tư duy, tiềm thức và bài học hoàn thiện bản thân.</p>
+            </div>
+          </div>
+          <div id="extendedGrid" class="grid-2"></div>
+          <div id="specialLessonsWrap" style="margin-top:14px;"></div>
+        </section>
+      </div>
+
+      <!-- TAB 2: Vận Trình & Chu Kỳ -->
+      <div id="tab-cycles" class="tab-panel" role="tabpanel">
+        <div class="print-only-title">PHẦN 2 — VẬN TRÌNH 4 CHẶNG &amp; CHU KỲ NĂM / THÁNG / NGÀY</div>
+
+        <section class="card" aria-labelledby="pyramidHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="pyramidHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 22 21 2 21"></polygon>
+                  <line x1="7" y1="11.5" x2="17" y2="11.5"></line>
+                </svg>
+                Kim Tự Tháp 4 Chặng Vận Trình &amp; 4 Thử Thách
+              </h2>
+              <p class="card-subtitle">Định hình bài học trọng tâm qua 4 giai đoạn cuộc đời cùng dấu ấn <strong>Năm Gieo Hạt</strong>.</p>
+            </div>
+            <div id="seedYearBadge"></div>
+          </div>
+          <div class="svg-frame" style="margin-bottom:16px;">
+            <div id="pyramidSvgWrap" style="width:100%;max-width:600px;"></div>
+          </div>
+          <div id="stagesGrid" class="grid-2"></div>
+        </section>
+
+        <section class="card" aria-labelledby="py5Heading">
+          <div class="card-header">
+            <div>
+              <h2 id="py5Heading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Chu kỳ 5 Năm Cá Nhân liên tiếp
+              </h2>
+              <p class="card-subtitle">Nhịp phát triển công việc, học hỏi và định hướng tài chính qua 5 năm tới (năm hiện tại được đánh dấu vàng).</p>
+            </div>
+          </div>
+          <div id="personalYearsWrap" class="cycle-strip"></div>
+        </section>
+
+        <section class="card" aria-labelledby="pm6Heading">
+          <div class="card-header">
+            <div>
+              <h2 id="pm6Heading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 3"></path>
+                </svg>
+                Chu kỳ 6 Tháng Cá Nhân kế tiếp
+              </h2>
+              <p class="card-subtitle">Gợi ý chủ đề trọng tâm và điểm cần lưu ý cho từng tháng dương lịch kể từ mốc hiện tại.</p>
+            </div>
+          </div>
+          <div id="personalMonthsWrap" class="grid-3"></div>
+        </section>
+
+        <section class="card" aria-labelledby="pdHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="pdHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                Ngày Cá Nhân (hôm nay &amp; tra cứu bất kỳ)
+              </h2>
+              <p class="card-subtitle">Gợi ý nhịp hành động nhẹ nhàng cho hôm nay, 2 ngày kế tiếp hoặc bất kỳ ngày nào bạn muốn xem.</p>
+            </div>
+          </div>
+          <div id="personalDaysWrap" class="grid-3" style="margin-bottom:14px;"></div>
+
+          <div class="sub-panel no-print">
+            <h3>Tra cứu nhanh một ngày bất kỳ</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
+              <div class="dob-grid" style="max-width:320px;flex:1 1 240px;">
+                <div class="dob-col">
+                  <label for="pdDay" class="dob-sublabel">Ngày</label>
+                  <input id="pdDay" type="text" inputmode="numeric" maxlength="2" class="text-input dob-input" placeholder="22">
+                </div>
+                <div class="dob-col">
+                  <label for="pdMonth" class="dob-sublabel">Tháng</label>
+                  <input id="pdMonth" type="text" inputmode="numeric" maxlength="2" class="text-input dob-input" placeholder="12">
+                </div>
+                <div class="dob-col">
+                  <label for="pdYear" class="dob-sublabel">Năm</label>
+                  <input id="pdYear" type="text" inputmode="numeric" maxlength="4" class="text-input dob-input" placeholder="2026">
+                </div>
+              </div>
+              <button type="button" id="checkPdBtn" class="btn btn-gold btn-sm">Xem ngày này</button>
+            </div>
+            <div id="customPdResult" style="margin-top:10px;"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: Bộ 3 Biểu Đồ & Tương Hợp -->
+      <div id="tab-charts" class="tab-panel" role="tabpanel">
+        <div class="print-only-title">PHẦN 3 — BỘ 3 BIỂU ĐỒ 3×3, TƯƠNG HỢP &amp; PHONG CÁCH SỐNG</div>
+
+        <section class="card" aria-labelledby="chartsHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="chartsHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="3" y1="15" x2="21" y2="15"></line>
+                  <line x1="9" y1="3" x2="9" y2="21"></line>
+                  <line x1="15" y1="3" x2="15" y2="21"></line>
+                </svg>
+                Bộ 3 Biểu Đồ Pythagoras (3×3)
+              </h2>
+              <p class="card-subtitle">Chuyển qua lại giữa Biểu đồ Ngày sinh, Biểu đồ Họ tên và Biểu đồ Tổng hợp (2 màu thể hiện chữ số tên bù đắp cho ngày sinh).</p>
+            </div>
+            <div class="seg-bar no-print" role="tablist" aria-label="Chọn biểu đồ 3x3">
+              <button type="button" class="seg-btn is-active" data-chart-mode="birth">Ngày sinh</button>
+              <button type="button" class="seg-btn" data-chart-mode="name">Họ tên</button>
+              <button type="button" class="seg-btn" data-chart-mode="combined">Tổng hợp (2 màu)</button>
+            </div>
+          </div>
+
+          <div class="chart-layout">
+            <div class="svg-frame">
+              <div id="chartSvgWrap" style="width:100%;display:flex;justify-content:center;"></div>
+              <div id="chartCaption" class="chart-caption"></div>
+            </div>
+            <div class="chart-details">
+              <div class="sub-panel">
+                <h3>Các mũi tên đầy đủ (<span id="arrowsCount">0</span>)</h3>
+                <div id="arrowsList"></div>
+              </div>
+              <div class="sub-panel">
+                <h3 id="missingPanelTitle">Các con số còn thiếu (<span id="missingCount">0</span>)</h3>
+                <div id="missingContent"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compatibility Checker -->
+        <section class="card" aria-labelledby="compatHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="compatHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Tương Hợp Cặp Đôi &amp; Đối Tác
+              </h2>
+              <p class="card-subtitle">Tham khảo sự hòa hợp giữa Đường đời của bạn và người thân, đồng nghiệp hoặc đối tác để giao tiếp thấu hiểu hơn.</p>
+            </div>
+          </div>
+
+          <div id="compatOverview" class="grid-3" style="margin-bottom:16px;"></div>
+
+          <div class="sub-panel no-print">
+            <h3>So sánh nhanh với một con số Đường đời khác</h3>
+            <div id="partnerNumPicker" class="num-picker" style="margin-bottom:12px;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
+              <div class="dob-grid" style="max-width:320px;flex:1 1 240px;">
+                <div class="dob-col">
+                  <label for="ptDay" class="dob-sublabel">Ngày sinh họ</label>
+                  <input id="ptDay" type="text" inputmode="numeric" maxlength="2" class="text-input dob-input" placeholder="15">
+                </div>
+                <div class="dob-col">
+                  <label for="ptMonth" class="dob-sublabel">Tháng</label>
+                  <input id="ptMonth" type="text" inputmode="numeric" maxlength="2" class="text-input dob-input" placeholder="08">
+                </div>
+                <div class="dob-col">
+                  <label for="ptYear" class="dob-sublabel">Năm</label>
+                  <input id="ptYear" type="text" inputmode="numeric" maxlength="4" class="text-input dob-input" placeholder="1985">
+                </div>
+              </div>
+              <button type="button" id="checkPartnerDobBtn" class="btn btn-teal btn-sm">Tính Đường đời đối phương</button>
+            </div>
+            <div id="compatCompareResult"></div>
+          </div>
+        </section>
+
+        <!-- Lifestyle & House Number -->
+        <section class="card" aria-labelledby="lifestyleHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="lifestyleHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5 12 3l9 7.5"></path>
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+                Phong Cách Sống, Màu Sắc &amp; Năng Lượng Ngôi Nhà
+              </h2>
+              <p class="card-subtitle">Gợi ý môi trường sống, chăm sóc sức khỏe thói quen và tra cứu năng lượng số nhà tham khảo.</p>
+            </div>
+          </div>
+          <div id="lifestyleContent" class="grid-2" style="margin-bottom:14px;"></div>
+
+          <div class="sub-panel no-print">
+            <h3>Tra cứu năng lượng số nhà / số phòng</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <input id="houseInput" type="text" class="text-input" placeholder="Ví dụ: 29B, 142, P508..." style="max-width:260px;">
+              <button type="button" id="checkHouseBtn" class="btn btn-gold btn-sm">Phân tích số nhà</button>
+            </div>
+            <div id="houseResult" style="margin-top:10px;"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 4: Nghề Nghiệp & SMART -->
+      <div id="tab-smart" class="tab-panel" role="tabpanel">
+        <div class="print-only-title">PHẦN 4 — ĐỊNH HƯỚNG NGHỀ NGHIỆP, 5 BƯỚC HÀNH ĐỘNG &amp; MỤC TIÊU SMART</div>
+
+        <section class="card" aria-labelledby="careerHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="careerHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                </svg>
+                Định hướng nghề nghiệp &amp; 5 bước hành động chuyển hóa
+              </h2>
+              <p class="card-subtitle">Tổng hợp theo sự kết hợp giữa Đường đời và Sứ mệnh của bạn.</p>
+            </div>
+          </div>
+          <div id="careerOverview" class="grid-2" style="margin-bottom:16px;"></div>
+          <h3 style="margin:0 0 10px;font-size:0.95rem;color:var(--ink);">5 bước hành động gợi ý để phát huy thế mạnh</h3>
+          <ul id="actionStepsList" class="steps-list"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="smartHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="smartHeading" class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                Xưởng kế hoạch mục tiêu SMART 90 ngày
+              </h2>
+              <p class="card-subtitle">Lưu riêng offline trên thiết bị này theo từng hồ sơ tra cứu để bạn theo dõi tiến độ thực tế.</p>
+            </div>
+          </div>
+
+          <form id="smartForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="smartGoal" class="smart-tag"><span class="smart-letter">S</span> Cụ thể (Specific) — Mục tiêu chính 90 ngày tới</label>
+              <input id="smartGoal" type="text" class="text-input" placeholder="Ví dụ: Hoàn thành thói quen đọc sách chuyên môn và ghi chú 30 phút mỗi tối">
+            </div>
+            <div class="smart-grid two">
+              <div class="field">
+                <label for="smartMeasure" class="smart-tag"><span class="smart-letter">M</span> Đo lường (Measurable)</label>
+                <input id="smartMeasure" type="text" class="text-input" placeholder="Ví dụ: Đọc xong 6 cuốn sách, hoàn thành 75/90 ngày">
+              </div>
+              <div class="field">
+                <label for="smartAchieve" class="smart-tag"><span class="smart-letter">A</span> Khả thi (Achievable)</label>
+                <input id="smartAchieve" type="text" class="text-input" placeholder="Ví dụ: Chia thành 2 khung 15 phút sáng & tối">
+              </div>
+              <div class="field">
+                <label for="smartRelevant" class="smart-tag"><span class="smart-letter">R</span> Liên quan &amp; Động lực (Relevant)</label>
+                <input id="smartRelevant" type="text" class="text-input" placeholder="Ví dụ: Rèn chiều sâu chuyên môn, phát triển sự nghiệp">
+              </div>
+              <div class="field">
+                <label for="smartTime" class="smart-tag"><span class="smart-letter">T</span> Thời hạn (Time-bound)</label>
+                <input id="smartTime" type="text" class="text-input" placeholder="Ví dụ: Kết thúc trước ngày 22/03/2027">
+              </div>
+              <div class="field">
+                <label for="smartResHave" class="field-label">Nguồn lực CÓ SẴN</label>
+                <textarea id="smartResHave" class="text-area" placeholder="Thời gian rảnh buổi tối, sách, cộng đồng bạn bè tích cực..."></textarea>
+              </div>
+              <div class="field">
+                <label for="smartResNeed" class="field-label">Nguồn lực CẦN BỔ SUNG</label>
+                <textarea id="smartResNeed" class="text-area" placeholder="Lịch nhắc cố định, người đồng hành góp ý định kỳ..."></textarea>
+              </div>
+            </div>
+            <div class="btn-row no-print">
+              <button type="submit" class="btn btn-primary" style="flex:0 1 auto;">Lưu kế hoạch SMART</button>
+              <button type="button" id="clearSmartBtn" class="btn btn-secondary">Xóa kế hoạch này</button>
+            </div>
+            <div id="smartSavedNote" class="field-hint" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+
+      <!-- TAB 5: Cách Tính & Chi Tiết -->
+      <div id="tab-calc" class="tab-panel" role="tabpanel">
+        <div class="print-only-title">PHẦN 5 — CÁCH TÍNH CHI TIẾT &amp; BẢNG PYTHAGORAS</div>
+
+        <section class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">1. Quy đổi từng chữ cái trong họ tên</h2>
+          <div class="legend-row" style="margin-bottom:12px;">
+            <span class="legend-pill vowel">Nguyên âm (A, E, I, O, U)</span>
+            <span class="legend-pill consonant">Phụ âm</span>
+            <span class="legend-pill y-note">Viền vàng: Chữ Y theo quy ước đang bật</span>
+          </div>
+          <div id="wordBreakdownWrap" class="word-blocks"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">2. Công thức &amp; từng bước cộng toàn bộ chỉ số</h2>
+          <div style="overflow-x:auto;">
+            <table class="formula-table">
+              <thead>
+                <tr>
+                  <th style="width:190px;">Chỉ số</th>
+                  <th>Các bước tính chi tiết</th>
+                  <th style="width:74px;text-align:right;">Kết quả</th>
+                </tr>
+              </thead>
+              <tbody id="formulaTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">3. Bảng quy đổi Pythagoras tham chiếu</h2>
+          <div class="pyth-ref">
+            <table class="pyth-grid">
+              <thead>
+                <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td></tr>
+                <tr><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td></tr>
+                <tr><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Local History Card -->
+    <section class="card no-print" aria-labelledby="historyHeading">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <h2 id="historyHeading" class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Lịch sử tra cứu cục bộ (<span id="historyCount">0</span>)
+          </h2>
+          <p class="card-subtitle">Lưu riêng trên thiết bị này (localStorage), chạm để mở lại toàn bộ bản đồ.</p>
+        </div>
+        <button type="button" id="clearHistoryBtn" class="btn btn-danger-ghost" hidden>Xóa toàn bộ</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <p id="historyEmpty" class="history-empty">Chưa có lượt tra cứu nào được lưu. Khi bạn tra cứu, hồ sơ sẽ tự động hiển thị tại đây.</p>
+    </section>
+    <!-- Consultant Contact Card -->
+    <section class="card consultant-card" aria-label="Thông tin Tư Vấn Viên">
+      <div class="consultant-info">
+        <span class="consultant-kicker">Đồng hành &amp; Giải đáp chuyên sâu</span>
+        <h2 class="consultant-name">Tư Vấn Viên: HOÀNG THỊ HỒNG</h2>
+        <p class="consultant-phone">Điện thoại / Zalo: <a href="tel:0375150507">0375150507</a></p>
+      </div>
+      <div class="btn-row no-print">
+        <a href="tel:0375150507" class="btn btn-gold btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Gọi ngay: 0375150507
+        </a>
+        <button type="button" id="copyPhoneBtn" class="btn btn-secondary btn-sm">Sao chép SĐT</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>Nội dung mang tính tham khảo, gợi mở tự hiểu bản thân — không phải khoa học dự đoán tương lai. Toàn bộ dữ liệu chỉ xử lý offline trên thiết bị của bạn.</div>
+    <div class="footer-consultant">Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507</div>
+    <div class="footer-version">Bản Đồ Thần Số Học Pythagoras Offline · V2.0 · Zero-CDN · Hoạt động không cần Internet</div>
+  </footer>
+
+  <div id="toast" class="alert-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. BẢNG QUY ĐỔI & ĐỘNG CƠ THẦN SỐ HỌC PYTHAGORAS V2.0
+         ===================================================================== */
+
+      const BASE_VOWELS = new Set(['A', 'E', 'I', 'O', 'U']);
+
+      const PYTHAGORAS_GROUPS = {
+        1: ['A', 'J', 'S'],
+        2: ['B', 'K', 'T'],
+        3: ['C', 'L', 'U'],
+        4: ['D', 'M', 'V'],
+        5: ['E', 'N', 'W'],
+        6: ['F', 'O', 'X'],
+        7: ['G', 'P', 'Y'],
+        8: ['H', 'Q', 'Z'],
+        9: ['I', 'R']
+      };
+
+      const PYTHAGORAS_MAP = {};
+      Object.keys(PYTHAGORAS_GROUPS).forEach(function (numKey) {
+        const val = Number(numKey);
+        PYTHAGORAS_GROUPS[numKey].forEach(function (letter) {
+          PYTHAGORAS_MAP[letter] = val;
+        });
+      });
+
+      const MASTER_NUMBERS = new Set([11, 22, 33]);
+      const SPECIAL_DEBT_CODES = new Set([13, 14, 16, 19]);
+      const ALL_CORE_NUMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33];
+
+      function normalizeVietnameseName(str) {
+        if (typeof str !== 'string') return '';
+        return str
+          .toUpperCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/Đ/g, 'D')
+          .replace(/[^A-Z\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function isVowelInWord(word, index, yAlwaysVowel) {
+        const ch = word[index];
+        if (BASE_VOWELS.has(ch)) return true;
+        if (ch === 'Y') {
+          if (yAlwaysVowel) return true;
+          const next = word[index + 1];
+          if (next && BASE_VOWELS.has(next)) return false;
+          return true;
+        }
+        return false;
+      }
+
+      function sumDigits(n) {
+        let total = 0;
+        let x = Math.abs(Math.trunc(Number(n) || 0));
+        while (x > 0) {
+          total += x % 10;
+          x = Math.floor(x / 10);
+        }
+        return total;
+      }
+
+      function reduceNum(n, keepMaster) {
+        const preserveMaster = Boolean(keepMaster);
+        let cur = Math.abs(Math.trunc(Number(n) || 0));
+        if (cur === 0) return 0;
+        while (cur > 9) {
+          if (preserveMaster && MASTER_NUMBERS.has(cur)) return cur;
+          cur = sumDigits(cur);
+        }
+        return cur;
+      }
+
+      function getReduceSteps(n, keepMaster) {
+        const preserveMaster = Boolean(keepMaster);
+        let cur = Math.abs(Math.trunc(Number(n) || 0));
+        const steps = [cur];
+        while (cur > 9) {
+          if (preserveMaster && MASTER_NUMBERS.has(cur)) break;
+          cur = sumDigits(cur);
+          steps.push(cur);
+        }
+        return steps;
+      }
+
+      function formatSteps(steps) {
+        return steps.join(' → ');
+      }
+
+      function validateDate(dayStr, monthStr, yearStr) {
+        const dRaw = String(dayStr == null ? '' : dayStr).trim();
+        const mRaw = String(monthStr == null ? '' : monthStr).trim();
+        const yRaw = String(yearStr == null ? '' : yearStr).trim();
+
+        if (!dRaw || !mRaw || !yRaw) {
+          return { valid: false, error: 'Vui lòng nhập đầy đủ cả 3 ô Ngày, Tháng và Năm sinh.' };
+        }
+        if (!/^\d+$/.test(dRaw) || !/^\d+$/.test(mRaw) || !/^\d+$/.test(yRaw)) {
+          return { valid: false, error: 'Ngày, tháng, năm sinh chỉ được chứa chữ số.' };
+        }
+
+        const day = Number(dRaw);
+        const month = Number(mRaw);
+        const year = Number(yRaw);
+
+        if (year < 1900 || year > 2100) {
+          return { valid: false, error: 'Năm sinh cần nằm trong khoảng từ 1900 đến 2100.' };
+        }
+        if (month < 1 || month > 12) {
+          return { valid: false, error: 'Tháng sinh không hợp lệ (cần từ 1 đến 12).' };
+        }
+        if (day < 1 || day > 31) {
+          return { valid: false, error: 'Ngày sinh không hợp lệ (cần từ 1 đến 31).' };
+        }
+
+        const probe = new Date(year, month - 1, day);
+        if (probe.getFullYear() !== year || probe.getMonth() !== month - 1 || probe.getDate() !== day) {
+          const padM = String(month).padStart(2, '0');
+          const padD = String(day).padStart(2, '0');
+          return {
+            valid: false,
+            error: 'Ngày ' + padD + '/' + padM + '/' + year + ' không tồn tại trên lịch dương (vui lòng kiểm tra số ngày trong tháng hoặc năm nhuận).'
+          };
+        }
+
+        return { valid: true, day: day, month: month, year: year, error: '' };
+      }
+
+      const ARROW_DEFINITIONS = [
+        { id: '1-2-3', digits: [1, 2, 3], name: 'Mũi tên Kế hoạch', desc: 'Tư duy sắp xếp công việc theo trình tự rõ ràng, dễ hình dung bức tranh tổng thể trước khi hành động.' },
+        { id: '4-5-6', digits: [4, 5, 6], name: 'Mũi tên Ý chí', desc: 'Nội lực bền bỉ, có khả năng duy trì động lực và theo đuổi mục tiêu dài hạn qua nhiều thử thách.' },
+        { id: '7-8-9', digits: [7, 8, 9], name: 'Mũi tên Hoạt động', desc: 'Ưa trải nghiệm thực tế, năng động và học hỏi nhanh nhất thông qua hành động trực tiếp.' },
+        { id: '1-4-7', digits: [1, 4, 7], name: 'Mũi tên Thực tế', desc: 'Tư duy cụ thể, thích kiểm chứng bằng dữ liệu và kết quả hữu hình trước khi mở rộng.' },
+        { id: '2-5-8', digits: [2, 5, 8], name: 'Mũi tên Cân bằng cảm xúc', desc: 'Có nền tảng lắng nghe và điều tiết cảm xúc khá tốt, dễ tạo sự tin cậy khi làm việc nhóm.' },
+        { id: '3-6-9', digits: [3, 6, 9], name: 'Mũi tên Trí tuệ', desc: 'Khả năng phân tích, ghi nhớ và tư duy sáng tạo nổi bật; nên chuyển hóa ý tưởng thành đầu việc cụ thể.' },
+        { id: '1-5-9', digits: [1, 5, 9], name: 'Mũi tên Quyết tâm', desc: 'Sẵn sàng kiên trì vượt trở ngại khi đã xác định rõ lý do và mục tiêu cá nhân.' },
+        { id: '3-5-7', digits: [3, 5, 7], name: 'Mũi tên Nhạy bén', desc: 'Quan sát tinh tế, rút kinh nghiệm nhanh từ va chạm đời sống và cảm nhận tốt không khí xung quanh.' }
+      ];
+
+      function findArrows(counts) {
+        return ARROW_DEFINITIONS.filter(function (arrow) {
+          return arrow.digits.every(function (d) { return (counts[d] || 0) > 0; });
+        });
+      }
+
+      function findMissing(counts) {
+        const missing = [];
+        for (let d = 1; d <= 9; d++) {
+          if (!counts[d]) missing.push(d);
+        }
+        return missing;
+      }
+
+      function buildBirthChart(day, month, year) {
+        const dd = String(day).padStart(2, '0');
+        const mm = String(month).padStart(2, '0');
+        const yyyy = String(year);
+        const rawString = dd + mm + yyyy;
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+
+        for (let i = 0; i < rawString.length; i++) {
+          const ch = rawString[i];
+          if (ch >= '1' && ch <= '9') counts[Number(ch)] += 1;
+        }
+
+        return {
+          rawString: rawString,
+          formattedDob: dd + '/' + mm + '/' + yyyy,
+          counts: counts,
+          completedArrows: findArrows(counts),
+          missingNumbers: findMissing(counts)
+        };
+      }
+
+      function buildNameChart(normalizedName) {
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+        const compact = normalizedName.replace(/\s+/g, '');
+        for (let i = 0; i < compact.length; i++) {
+          const val = PYTHAGORAS_MAP[compact[i]];
+          if (val) counts[val] += 1;
+        }
+
+        let maxCount = 0;
+        for (let d = 1; d <= 9; d++) {
+          if (counts[d] > maxCount) maxCount = counts[d];
+        }
+        const passionNums = [];
+        if (maxCount > 0) {
+          for (let d = 1; d <= 9; d++) {
+            if (counts[d] === maxCount) passionNums.push(d);
+          }
+        }
+
+        return {
+          compact: compact,
+          counts: counts,
+          completedArrows: findArrows(counts),
+          missingNumbers: findMissing(counts),
+          hiddenPassion: { numbers: passionNums, maxCount: maxCount }
+        };
+      }
+
+      function buildCombinedChart(birthChart, nameChart) {
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+        const filledByName = [];
+        const stillMissing = [];
+        for (let d = 1; d <= 9; d++) {
+          const b = birthChart.counts[d] || 0;
+          const n = nameChart.counts[d] || 0;
+          counts[d] = b + n;
+          if (b === 0 && n > 0) filledByName.push(d);
+          if (b === 0 && n === 0) stillMissing.push(d);
+        }
+
+        const birthArrowIds = new Set(birthChart.completedArrows.map(function (a) { return a.id; }));
+        const combinedArrows = findArrows(counts);
+        const newArrowsFromName = combinedArrows.filter(function (a) { return !birthArrowIds.has(a.id); });
+
+        return {
+          counts: counts,
+          birthCounts: birthChart.counts,
+          nameCounts: nameChart.counts,
+          filledByName: filledByName,
+          stillMissing: stillMissing,
+          birthArrows: birthChart.completedArrows,
+          nameArrows: nameChart.completedArrows,
+          completedArrows: combinedArrows,
+          newArrowsFromName: newArrowsFromName
+        };
+      }
+
+      function calculatePersonalDay(birthDay, birthMonth, targetDay, targetMonth, targetYear) {
+        const d = reduceNum(birthDay, false);
+        const m = reduceNum(birthMonth, false);
+        const py = reduceNum(d + m + reduceNum(targetYear, false), false);
+        const pm = reduceNum(py + targetMonth, false);
+        const pd = reduceNum(pm + targetDay, false);
+        return {
+          day: targetDay,
+          month: targetMonth,
+          year: targetYear,
+          personalYear: py,
+          personalMonth: pm,
+          personalDay: pd,
+          formatted: String(targetDay).padStart(2, '0') + '/' + String(targetMonth).padStart(2, '0') + '/' + targetYear
+        };
+      }
+
+      function calculateCompatibility(lpA, lpB) {
+        const a = Number(lpA);
+        const b = Number(lpB);
+        const dataA = NUMEROLOGY_DATA[String(a)] || NUMEROLOGY_DATA[String(reduceNum(a, false))];
+        const compat = dataA.compat;
+        let tierKey = 'balanced';
+        let tierLabel = 'Hợp vừa · Bổ trợ lẫn nhau';
+
+        if (compat.natural.indexOf(b) !== -1) {
+          tierKey = 'natural';
+          tierLabel = 'Hợp tự nhiên · Dễ đồng điệu';
+        } else if (compat.growth.indexOf(b) !== -1) {
+          tierKey = 'growth';
+          tierLabel = 'Khác biệt · Cần thấu hiểu';
+        }
+
+        const baseA = reduceNum(a, false);
+        const baseB = reduceNum(b, false);
+        const pairSummaryMap = {
+          natural: 'Hai con số ' + a + ' và ' + b + ' có nhịp năng lượng tương đồng hoặc bổ sung thuận lợi, giúp giảm ma sát trong giao tiếp hằng ngày và dễ thống nhất định hướng chung.',
+          balanced: 'Hai con số ' + a + ' và ' + b + ' có điểm chạm thú vị lẫn những nét khác biệt vừa phải. Khi phân chia rõ vai trò theo thế mạnh riêng, cả hai hỗ trợ nhau rất hiệu quả.',
+          growth: 'Hai con số ' + a + ' và ' + b + ' nhìn thế giới qua hai lăng kính khác nhau. Sự khác biệt này dễ gây hiểu nhầm nếu thiếu kiên nhẫn, nhưng lại giúp cả hai mở rộng góc nhìn khi biết tôn trọng nhau.'
+        };
+
+        const adviceList = [];
+        if (a === b) {
+          adviceList.push('Vì cùng mang năng lượng số ' + a + ', hai bạn rất dễ hiểu nhau nhưng cũng dễ lặp lại cùng một điểm mù. Hãy chủ động nhờ góc nhìn khách quan khi cần quyết định lớn.');
+        } else if (tierKey === 'natural') {
+          adviceList.push('Phát huy điểm mạnh song hành và vẫn duy trì thói quen lắng nghe để không mặc định người kia luôn nghĩ giống mình.');
+        } else if (tierKey === 'balanced') {
+          adviceList.push('Thống nhất rõ kỳ vọng về thời gian, tài chính và trách nhiệm từ đầu; tôn trọng cách làm riêng của nhau.');
+        } else {
+          adviceList.push('Khi có bất đồng, ưu tiên nói về nhu cầu thực tế của mình thay vì phán xét cách làm của đối phương.');
+        }
+
+        if (Math.abs(baseA - baseB) >= 3) {
+          adviceList.push('Cân bằng giữa tốc độ hành động và khoảng nghỉ: người nhanh hơn nên giảm nhịp chờ một chút, người cẩn trọng hơn nên thử phản hồi sớm.');
+        } else {
+          adviceList.push('Dành thời gian trò chuyện chất lượng đều đặn mỗi tuần để giữ sự kết nối ấm áp và minh bạch.');
+        }
+
+        if (MASTER_NUMBERS.has(a) || MASTER_NUMBERS.has(b)) {
+          adviceList.push('Khi có số Master (' + (MASTER_NUMBERS.has(a) ? a : b) + '), hãy chú ý cân bằng lý tưởng lớn với sinh hoạt thực tế hằng ngày để giảm căng thẳng.');
+        }
+
+        return {
+          a: a,
+          b: b,
+          tierKey: tierKey,
+          tierLabel: tierLabel,
+          summary: pairSummaryMap[tierKey],
+          advice: adviceList.join(' ')
+        };
+      }
+
+      function calculateHouseNumber(addressStr) {
+        const raw = String(addressStr || '').trim();
+        if (!raw) return null;
+        const norm = raw.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/Đ/g, 'D');
+        const tokens = [];
+        let sum = 0;
+
+        for (let i = 0; i < norm.length; i++) {
+          const ch = norm[i];
+          if (ch >= '0' && ch <= '9') {
+            const v = Number(ch);
+            sum += v;
+            tokens.push(ch);
+          } else if (PYTHAGORAS_MAP[ch]) {
+            const v = PYTHAGORAS_MAP[ch];
+            sum += v;
+            tokens.push(ch + '(' + v + ')');
+          }
+        }
+
+        if (!tokens.length || sum === 0) return null;
+        const reduced = reduceNum(sum, false);
+        return {
+          raw: raw,
+          sum: sum,
+          tokens: tokens,
+          reduced: reduced,
+          data: HOUSE_DATA[String(reduced)]
+        };
+      }
+
+      function resolveRefDate(refArg) {
+        const now = new Date();
+        if (typeof refArg === 'number' && Number.isInteger(refArg)) {
+          return { year: refArg, month: now.getMonth() + 1, day: now.getDate() };
+        }
+        if (refArg && typeof refArg === 'object' && Number.isInteger(refArg.year)) {
+          return {
+            year: refArg.year,
+            month: Number.isInteger(refArg.month) ? refArg.month : now.getMonth() + 1,
+            day: Number.isInteger(refArg.day) ? refArg.day : now.getDate()
+          };
+        }
+        return { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+      }
+
+      function calculateNumerology(rawName, day, month, year, yAlwaysVowel, refArg) {
+        const normalizedName = normalizeVietnameseName(rawName);
+        const useYAsVowel = Boolean(yAlwaysVowel);
+        const refDate = resolveRefDate(refArg);
+        const activeYear = refDate.year;
+        const activeMonth = refDate.month;
+        const activeDay = refDate.day;
+        const words = normalizedName ? normalizedName.split(' ').filter(Boolean) : [];
+
+        const wordBreakdown = words.map(function (word) {
+          const letters = [];
+          let rawTotal = 0;
+          let rawVowels = 0;
+          let rawConsonants = 0;
+
+          for (let i = 0; i < word.length; i++) {
+            const ch = word[i];
+            const val = PYTHAGORAS_MAP[ch] || 0;
+            const vowel = isVowelInWord(word, i, useYAsVowel);
+            letters.push({ char: ch, value: val, isVowel: vowel, isY: ch === 'Y' });
+            rawTotal += val;
+            if (vowel) rawVowels += val;
+            else rawConsonants += val;
+          }
+
+          return {
+            word: word,
+            letters: letters,
+            rawTotal: rawTotal,
+            rawVowels: rawVowels,
+            rawConsonants: rawConsonants,
+            reducedTotal: reduceNum(rawTotal, true),
+            reducedVowels: reduceNum(rawVowels, true),
+            reducedConsonants: reduceNum(rawConsonants, true)
+          };
+        });
+
+        // Core 6
+        const d = reduceNum(day, false);
+        const m = reduceNum(month, false);
+        const y = reduceNum(year, false);
+
+        const lpSum = d + m + y;
+        const lifePathSteps = getReduceSteps(lpSum, true);
+        const lifePath = lifePathSteps[lifePathSteps.length - 1];
+
+        const destinyParts = wordBreakdown.map(function (w) { return w.reducedTotal; });
+        const destinySum = destinyParts.reduce(function (a, b) { return a + b; }, 0);
+        const destinySteps = getReduceSteps(destinySum, true);
+        const destiny = destinySteps[destinySteps.length - 1];
+
+        const soulParts = wordBreakdown.map(function (w) { return w.reducedVowels; });
+        const soulSum = soulParts.reduce(function (a, b) { return a + b; }, 0);
+        const soulSteps = getReduceSteps(soulSum, true);
+        const soul = soulSteps[soulSteps.length - 1];
+
+        const personalityParts = wordBreakdown.map(function (w) { return w.reducedConsonants; });
+        const personalitySum = personalityParts.reduce(function (a, b) { return a + b; }, 0);
+        const personalitySteps = getReduceSteps(personalitySum, true);
+        const personality = personalitySteps[personalitySteps.length - 1];
+
+        const attitudeSum = day + month;
+        const attitudeSteps = getReduceSteps(attitudeSum, false);
+        const attitude = attitudeSteps[attitudeSteps.length - 1];
+
+        const pyYearReduced = reduceNum(activeYear, false);
+        const pySum = d + m + pyYearReduced;
+        const personalYearSteps = getReduceSteps(pySum, false);
+        const personalYear = personalYearSteps[personalYearSteps.length - 1];
+
+        // 3 Charts
+        const birthChart = buildBirthChart(day, month, year);
+        const nameChart = buildNameChart(normalizedName);
+        const combinedChart = buildCombinedChart(birthChart, nameChart);
+
+        // Extended 10 Indicators
+        const birthday = reduceNum(day, true);
+        const birthdaySingle = d;
+        const maturitySteps = getReduceSteps(lifePath + destiny, true);
+        const maturity = maturitySteps[maturitySteps.length - 1];
+        const bridgeLifeDestiny = Math.abs(reduceNum(lifePath, false) - reduceNum(destiny, false));
+        const bridgeSoulPersonality = Math.abs(reduceNum(soul, false) - reduceNum(personality, false));
+
+        const lastWord = wordBreakdown.length ? wordBreakdown[wordBreakdown.length - 1] : null;
+        const rationalThoughtSum = (lastWord ? lastWord.reducedTotal : 0) + d;
+        const rationalThought = reduceNum(rationalThoughtSum, false);
+
+        const karmicLessons = nameChart.missingNumbers.slice();
+        const subconsciousSelf = Math.max(1, 9 - karmicLessons.length);
+        const hiddenPassion = nameChart.hiddenPassion;
+
+        const firstLetters = wordBreakdown.map(function (w) {
+          const ch = w.word[0];
+          return { char: ch, value: PYTHAGORAS_MAP[ch] || 0 };
+        });
+        const balanceSum = firstLetters.reduce(function (a, item) { return a + item.value; }, 0);
+        const balance = reduceNum(balanceSum, false);
+        const generation = y;
+
+        // Repeated numbers across [lifePath, destiny, soul, personality, attitude, maturity]
+        const repeatPool = [lifePath, destiny, soul, personality, attitude, maturity];
+        const repeatCount = {};
+        repeatPool.forEach(function (num) {
+          repeatCount[num] = (repeatCount[num] || 0) + 1;
+        });
+        const repeatedNumbers = Object.keys(repeatCount)
+          .map(Number)
+          .filter(function (num) { return repeatCount[num] >= 2; })
+          .sort(function (a, b) { return a - b; });
+
+        // Special karmic growth lessons (13/4, 14/5, 16/7, 19/1)
+        const debtMap = {};
+        function recordDebt(code, source) {
+          if (!SPECIAL_DEBT_CODES.has(code)) return;
+          if (!debtMap[code]) debtMap[code] = { code: code, base: reduceNum(code, false), sources: [] };
+          if (debtMap[code].sources.indexOf(source) === -1) debtMap[code].sources.push(source);
+        }
+        recordDebt(day, 'Ngày sinh');
+        lifePathSteps.forEach(function (s) { recordDebt(s, 'Đường đời'); });
+        destinySteps.forEach(function (s) { recordDebt(s, 'Sứ mệnh'); });
+        soulSteps.forEach(function (s) { recordDebt(s, 'Linh hồn'); });
+        personalitySteps.forEach(function (s) { recordDebt(s, 'Nhân cách'); });
+        const karmicDebts = Object.keys(debtMap).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { return debtMap[k]; });
+
+        // 4 Pinnacles, 4 Challenges & Seed Year
+        const lpSingle = reduceNum(lifePath, false);
+        const end1 = 36 - lpSingle;
+        const end2 = end1 + 9;
+        const end3 = end2 + 9;
+
+        const p1 = reduceNum(m + d, true);
+        const p2 = reduceNum(d + y, true);
+        const p3 = reduceNum(p1 + p2, true);
+        const p4 = reduceNum(m + y, true);
+
+        const c1 = Math.abs(m - d);
+        const c2 = Math.abs(d - y);
+        const c3 = Math.abs(c1 - c2);
+        const c4 = Math.abs(m - y);
+
+        const currentAge = activeYear - year;
+        const stages = [
+          { index: 1, label: 'Chặng 1 · Tuổi trẻ', ageRange: '0 – ' + end1 + ' tuổi', endAge: end1, startAge: 0, pinnacle: p1, challenge: c1, isCurrent: currentAge <= end1 },
+          { index: 2, label: 'Chặng 2 · Phát triển', ageRange: (end1 + 1) + ' – ' + end2 + ' tuổi', endAge: end2, startAge: end1 + 1, pinnacle: p2, challenge: c2, isCurrent: currentAge >= end1 + 1 && currentAge <= end2 },
+          { index: 3, label: 'Chặng 3 · Trưởng thành', ageRange: (end2 + 1) + ' – ' + end3 + ' tuổi', endAge: end3, startAge: end2 + 1, pinnacle: p3, challenge: c3, isCurrent: currentAge >= end2 + 1 && currentAge <= end3 },
+          { index: 4, label: 'Chặng 4 · Viên mãn', ageRange: 'Từ ' + (end3 + 1) + ' tuổi trở lên', endAge: null, startAge: end3 + 1, pinnacle: p4, challenge: c4, isCurrent: currentAge >= end3 + 1 }
+        ];
+
+        const seedYearVal = year + 20;
+        const seedYear = {
+          year: seedYearVal,
+          number: reduceNum(d + m + reduceNum(seedYearVal, false), false)
+        };
+
+        // 5 consecutive personal years
+        const personalYears = [];
+        for (let offset = 0; offset < 5; offset++) {
+          const yr = activeYear + offset;
+          personalYears.push({
+            year: yr,
+            number: reduceNum(d + m + reduceNum(yr, false), false),
+            isCurrent: offset === 0
+          });
+        }
+
+        // 6 consecutive calendar personal months starting from activeMonth/activeYear
+        const personalMonths = [];
+        for (let offset = 0; offset < 6; offset++) {
+          const totalM = (activeMonth - 1) + offset;
+          const yr = activeYear + Math.floor(totalM / 12);
+          const mo = (totalM % 12) + 1;
+          const py = reduceNum(d + m + reduceNum(yr, false), false);
+          personalMonths.push({
+            month: mo,
+            year: yr,
+            label: 'Tháng ' + String(mo).padStart(2, '0') + '/' + yr,
+            personalYear: py,
+            number: reduceNum(py + mo, false),
+            isCurrent: offset === 0
+          });
+        }
+
+        // 3 personal days (today + next 2 days)
+        const personalDays = [];
+        for (let offset = 0; offset < 3; offset++) {
+          const dt = new Date(activeYear, activeMonth - 1, activeDay + offset);
+          const info = calculatePersonalDay(day, month, dt.getDate(), dt.getMonth() + 1, dt.getFullYear());
+          info.tag = offset === 0 ? 'Hôm nay' : (offset === 1 ? 'Ngày mai' : 'Ngày kia');
+          info.isCurrent = offset === 0;
+          personalDays.push(info);
+        }
+
+        return {
+          rawName: String(rawName).trim(),
+          normalizedName: normalizedName,
+          day: day,
+          month: month,
+          year: year,
+          yAlwaysVowel: useYAsVowel,
+          currentYear: activeYear,
+          refDate: refDate,
+          currentAge: currentAge,
+          wordBreakdown: wordBreakdown,
+          indicators: {
+            lifePath: lifePath,
+            destiny: destiny,
+            soul: soul,
+            personality: personality,
+            attitude: attitude,
+            personalYear: personalYear
+          },
+          extended: {
+            birthday: birthday,
+            birthdaySingle: birthdaySingle,
+            maturity: maturity,
+            bridgeLifeDestiny: bridgeLifeDestiny,
+            bridgeSoulPersonality: bridgeSoulPersonality,
+            rationalThought: rationalThought,
+            subconsciousSelf: subconsciousSelf,
+            balance: balance,
+            generation: generation,
+            karmicLessons: karmicLessons,
+            hiddenPassion: hiddenPassion,
+            repeatedNumbers: repeatedNumbers,
+            karmicDebts: karmicDebts
+          },
+          pinnacles: [p1, p2, p3, p4],
+          challenges: [c1, c2, c3, c4],
+          stageEndAges: [end1, end2, end3],
+          stages: stages,
+          seedYear: seedYear,
+          personalYears: personalYears,
+          personalMonths: personalMonths,
+          personalDays: personalDays,
+          birthChart: birthChart,
+          nameChart: nameChart,
+          combinedChart: combinedChart,
+          steps: {
+            lifePath: { text: '(' + day + '→' + d + ') + (' + month + '→' + m + ') + (' + year + '→' + y + ') = ' + formatSteps(lifePathSteps) },
+            destiny: { text: wordBreakdown.map(function (w) { return w.word + '(' + w.rawTotal + '→' + w.reducedTotal + ')'; }).join(' + ') + ' = ' + formatSteps(destinySteps) },
+            soul: { text: wordBreakdown.map(function (w) { return w.word + '(' + w.rawVowels + '→' + w.reducedVowels + ')'; }).join(' + ') + ' = ' + formatSteps(soulSteps) },
+            personality: { text: wordBreakdown.map(function (w) { return w.word + '(' + w.rawConsonants + '→' + w.reducedConsonants + ')'; }).join(' + ') + ' = ' + formatSteps(personalitySteps) },
+            attitude: { text: day + ' + ' + month + ' = ' + formatSteps(attitudeSteps) },
+            personalYear: { text: '(' + day + '→' + d + ') + (' + month + '→' + m + ') + (' + activeYear + '→' + pyYearReduced + ') = ' + formatSteps(personalYearSteps) },
+            birthday: { text: 'Ngày ' + day + ' → ' + formatSteps(getReduceSteps(day, true)) },
+            maturity: { text: 'Đường đời (' + lifePath + ') + Sứ mệnh (' + destiny + ') = ' + formatSteps(maturitySteps) },
+            bridgeLifeDestiny: { text: '|' + reduceNum(lifePath, false) + ' − ' + reduceNum(destiny, false) + '| = ' + bridgeLifeDestiny },
+            bridgeSoulPersonality: { text: '|' + reduceNum(soul, false) + ' − ' + reduceNum(personality, false) + '| = ' + bridgeSoulPersonality },
+            rationalThought: { text: 'Tên gọi ' + (lastWord ? lastWord.word + '(' + lastWord.reducedTotal + ')' : '0') + ' + Ngày(' + d + ') = ' + formatSteps(getReduceSteps(rationalThoughtSum, false)) },
+            subconsciousSelf: { text: '9 − ' + karmicLessons.length + ' số thiếu trong tên = ' + subconsciousSelf },
+            balance: { text: firstLetters.map(function (i) { return i.char + '(' + i.value + ')'; }).join(' + ') + ' = ' + formatSteps(getReduceSteps(balanceSum, false)) },
+            generation: { text: 'Năm sinh ' + year + ' → ' + formatSteps(getReduceSteps(year, false)) },
+            seedYear: { text: year + ' + 20 = ' + seedYearVal + ' → (' + d + '+' + m + '+' + reduceNum(seedYearVal, false) + ') = ' + seedYear.number },
+            pinnacles: { text: 'C1:' + m + '+' + d + '=' + p1 + ' | C2:' + d + '+' + y + '=' + p2 + ' | C3:' + p1 + '+' + p2 + '=' + p3 + ' | C4:' + m + '+' + y + '=' + p4 },
+            challenges: { text: 'TT1:|' + m + '−' + d + '|=' + c1 + ' | TT2:|' + d + '−' + y + '|=' + c2 + ' | TT3:|' + c1 + '−' + c2 + '|=' + c3 + ' | TT4:|' + m + '−' + y + '|=' + c4 }
+          }
+        };
+      }
+
+      /* =====================================================================
+         2. KHO DỮ LIỆU GIẢI NGHĨA TOÀN DIỆN (ZERO-PLACEHOLDER)
+         ===================================================================== */
+
+      const INDICATOR_META = [
+        { key: 'lifePath', label: 'Đường đời (Chủ đạo)', kicker: 'Hành trình phát triển' },
+        { key: 'destiny', label: 'Sứ mệnh', kicker: 'Vai trò & năng lực' },
+        { key: 'soul', label: 'Linh hồn', kicker: 'Động lực bên trong' },
+        { key: 'personality', label: 'Nhân cách', kicker: 'Ấn tượng bên ngoài' },
+        { key: 'attitude', label: 'Thái độ', kicker: 'Phản ứng ban đầu' },
+        { key: 'personalYear', label: 'Năm cá nhân', kicker: 'Nhịp phát triển năm nay' }
+      ];
+
+      const NUMEROLOGY_DATA = {
+        '1': {
+          title: 'Người Tiên Phong & Độc Lập',
+          keywords: ['Chủ động', 'Độc lập', 'Tự tin', 'Khởi xướng'],
+          strengths: 'Bạn có tinh thần tự chủ rõ nét, dám đứng ra nhận trách nhiệm và sẵn sàng mở đường trong việc mới. Khả năng ra quyết định nhanh giúp bạn tạo động lực rõ ràng cho bản thân lẫn tập thể.',
+          challenges: 'Khi quá tự tin vào góc nhìn cá nhân, bạn dễ làm việc đơn độc hoặc thiếu kiên nhẫn với tiến độ của người khác.',
+          advice: 'Luyện tập lắng nghe chủ động, phân công theo thế mạnh từng người và rà soát dữ liệu trước các quyết định lớn.',
+          personalYear: 'Năm thuận lợi để khởi động dự án mới, học kỹ năng nền tảng và thiết lập thói quen sống tự chủ.',
+          personalFinance: 'Chủ động tạo nguồn thu mới từ năng lực riêng, tránh đầu tư vội vàng thiếu kế hoạch.',
+          personalMonth: 'Khởi đầu mới, quyết đoán, ưu tiên việc quan trọng nhất; tránh hấp tấp.',
+          personalDay: 'Tốt để bắt đầu việc mới, chốt quyết định nhỏ và hoàn thành đầu việc ưu tiên số 1.',
+          pinnacle: 'Giai đoạn rèn luyện tinh thần độc lập, tự đứng trên đôi chân mình và mạnh dạn tạo dấu ấn cá nhân.',
+          maturity: 'Giai đoạn trung niên đề cao năng lực tự chủ, cố vấn và tiên phong khởi tạo giá trị mới.',
+          career: {
+            fields: 'Quản lý dự án, khởi nghiệp, lãnh đạo đội nhóm, chuyên gia độc lập, kỹ thuật sáng tạo.',
+            environment: 'Môi trường trao quyền tự chủ rõ ràng, minh bạch mục tiêu và ghi nhận theo kết quả.',
+            actionSteps: [
+              'Chọn 1 mục tiêu trọng tâm mỗi quý và chia thành mốc kiểm tra hằng tuần.',
+              'Thực hành đặt câu hỏi lắng nghe trước khi đưa ra kết luận trong cuộc họp.',
+              'Ghi chép bài học sau mỗi lần thử nghiệm để tinh chỉnh chiến lược nhanh hơn.',
+              'Xây dựng mạng lưới 2–3 cộng sự đáng tin cậy bổ trợ khâu vận hành chi tiết.',
+              'Dành thời gian nghỉ ngơi thể thao đều đặn để giải tỏa áp lực tự đặt ra.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Đỏ trầm, cam đất, vàng ấm (điểm nhấn năng lượng)',
+            colorsAccent: 'Trắng ngà, xanh navy giữ sự cân bằng',
+            wellnessNote: 'Chú ý nghỉ ngơi mắt, giấc ngủ và vận động tim mạch để cân bằng tinh thần làm việc cường độ cao.'
+          },
+          compat: { natural: [1, 3, 5, 9], balanced: [2, 7, 11], growth: [4, 6, 8, 22, 33] }
+        },
+        '2': {
+          title: 'Người Kết Nối & Điều Hòa',
+          keywords: ['Đồng cảm', 'Hợp tác', 'Kiên nhẫn', 'Tinh tế'],
+          strengths: 'Bạn sở hữu khả năng quan sát tinh tế, biết lắng nghe và tạo cảm giác an toàn cho người đối diện. Trong nhóm, bạn là cầu nối giúp giảm căng thẳng và gắn kết các góc nhìn khác biệt.',
+          challenges: 'Sự nhạy cảm cao đôi khi khiến bạn ngại nói ra nhu cầu riêng hoặc mất nhiều thời gian khi phải lựa chọn.',
+          advice: 'Tập diễn đạt ý kiến rõ ràng, nhẹ nhàng và dứt khoát hơn; giữ ranh giới cá nhân lành mạnh.',
+          personalYear: 'Năm thuận lợi để nuôi dưỡng hợp tác, hoàn thiện kế hoạch đang dở và rèn sự kiên nhẫn.',
+          personalFinance: 'Phù hợp tích lũy bền vững, hợp tác minh bạch có văn bản rõ ràng.',
+          personalMonth: 'Hòa hợp, lắng nghe, phối hợp nhóm; tránh do dự quá lâu.',
+          personalDay: 'Phù hợp trao đổi, đàm phán nhẹ nhàng, chăm sóc mối quan hệ và sắp xếp chi tiết.',
+          pinnacle: 'Giai đoạn mở rộng hợp tác, rèn nghệ thuật giao tiếp tinh tế và xây dựng nền tảng tin cậy lâu dài.',
+          maturity: 'Trung niên gắn liền với vai trò cố vấn, hòa giải và xây dựng sự an yên cho gia đình/tập thể.',
+          career: {
+            fields: 'Tư vấn, nhân sự, chăm sóc khách hàng, giáo dục, điều phối dự án, ngoại giao.',
+            environment: 'Môi trường văn minh, tôn trọng lẫn nhau, đề cao tinh thần đồng đội.',
+            actionSteps: [
+              'Luyện diễn đạt quan điểm bằng cấu trúc ngắn gọn: Quan sát – Cảm nhận – Đề xuất.',
+              'Đặt giới hạn thời gian cụ thể cho mỗi quyết định nhỏ để tránh chần chừ.',
+              'Chủ động nói "không" lịch sự với việc vượt quá sức lực hiện tại.',
+              'Phát huy năng lực ghi chép và điều phối thông tin giữa các thành viên nhóm.',
+              'Dành 15 phút tĩnh lặng mỗi ngày để tách biệt cảm xúc bản thân với xung quanh.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Trắng kem, xanh pastel, xám bạc dịu nhẹ',
+            colorsAccent: 'Vàng nhạt, xanh ngọc tạo cảm giác an tâm',
+            wellnessNote: 'Giữ nhịp sinh hoạt đều đặn, uống đủ nước và chú ý thư giãn vai gáy, hệ tiêu hóa khi lo nghĩ nhiều.'
+          },
+          compat: { natural: [2, 4, 6, 8, 11], balanced: [1, 3, 9, 22, 33], growth: [5, 7] }
+        },
+        '3': {
+          title: 'Người Sáng Tạo & Truyền Cảm Hứng',
+          keywords: ['Biểu đạt', 'Lạc quan', 'Sáng tạo', 'Giao tiếp'],
+          strengths: 'Bạn giàu năng lượng biểu đạt, tư duy linh hoạt và dễ mang lại không khí tích cực. Khả năng trình bày ý tưởng hoặc sáng tạo nội dung là lợi thế nổi bật.',
+          challenges: 'Khi có quá nhiều hứng thú cùng lúc, bạn dễ phân tán sự tập trung hoặc bỏ dở khi vào giai đoạn tỉ mỉ.',
+          advice: 'Dùng danh sách ưu tiên ngắn gọn mỗi ngày để theo đuổi từng ý tưởng đến khi hoàn thành.',
+          personalYear: 'Năm gợi mở sự giao lưu, học cách trình bày quan điểm cá nhân và thử nghiệm ý tưởng mới.',
+          personalFinance: 'Thuận lợi từ hoạt động sáng tạo, truyền thông; cần tách riêng quỹ tiết kiệm tự động.',
+          personalMonth: 'Giao tiếp cởi mở, sáng tạo, mở rộng kết nối; tránh nói quá lời hoặc tiêu xài theo cảm xúc.',
+          personalDay: 'Tốt để viết lách, thuyết trình, gặp gỡ bạn bè và chia sẻ ý tưởng mới.',
+          pinnacle: 'Giai đoạn tỏa sáng về ngôn từ, truyền thông, đào tạo hoặc nghệ thuật; xây dựng nhân hiệu tích cực.',
+          maturity: 'Trung niên là thời kỳ lan tỏa tri thức, câu chuyện và nguồn cảm hứng bằng sự chín chắn.',
+          career: {
+            fields: 'Truyền thông, giảng dạy, sáng tạo nội dung, thiết kế, bán hàng tư vấn, tổ chức sự kiện.',
+            environment: 'Môi trường cởi mở, khuyến khích trao đổi ý tưởng và làm việc với con người.',
+            actionSteps: [
+              'Giới hạn tối đa 2 dự án sáng tạo song song để tránh dàn trải.',
+              'Hoàn thành bản nháp đầu tiên trước rồi mới chỉnh sửa tỉ mỉ sau.',
+              'Rèn kỹ năng viết và trình bày có cấu trúc 3 phần rõ ràng.',
+              'Theo dõi chi tiêu hằng tuần để cân bằng giữa tận hưởng và tích lũy.',
+              'Ghi lại cảm xúc trước khi phản ứng trong các tình huống nhạy cảm.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Vàng ấm, xanh ngọc, be sáng',
+            colorsAccent: 'Cam san hô, vàng đồng điểm nhấn tươi tắn',
+            wellnessNote: 'Bảo vệ cổ họng, dây thanh quản, ngủ đủ giấc và vận động nhẹ giúp duy trì năng lượng tinh thần ổn định.'
+          },
+          compat: { natural: [1, 3, 5, 7, 9], balanced: [2, 6, 11, 33], growth: [4, 8, 22] }
+        },
+        '4': {
+          title: 'Người Kiến Thiết & Bền Bỉ',
+          keywords: ['Kỷ luật', 'Thực tế', 'Tổ chức', 'Đáng tin'],
+          strengths: 'Bạn làm việc có hệ thống, coi trọng tính chính xác và luôn tìm giải pháp chắc chắn thay vì hào nhoáng ngắn hạn.',
+          challenges: 'Ưu tiên an toàn có thể khiến bạn hơi dè dặt trước thay đổi đột ngột và tự đặt tiêu chuẩn quá cao.',
+          advice: 'Giữ nền tảng kỷ luật nhưng chừa khoảng linh hoạt cho các thử nghiệm nhỏ và lên lịch nghỉ ngơi đều đặn.',
+          personalYear: 'Năm tập trung củng cố nền móng: sắp xếp tài chính, quy trình, sức khỏe và chuyên môn.',
+          personalFinance: 'Kiên trì mới tạo tích lũy bền vững; ưu tiên tiết kiệm đều đặn và đầu tư dài hạn an toàn.',
+          personalMonth: 'Sắp xếp hệ thống, kỷ luật, hoàn thành giấy tờ; tránh cứng nhắc hoặc quá tải.',
+          personalDay: 'Phù hợp lập kế hoạch chi tiết, dọn dẹp bàn làm việc, xử lý số liệu và kiểm tra tiến độ.',
+          pinnacle: 'Giai đoạn xây dựng sự nghiệp ổn định, quy trình bài bản và tích lũy tài sản bền vững.',
+          maturity: 'Trung niên vững chãi nhờ uy tín, tính hệ thống và khả năng truyền lại kinh nghiệm thực tế.',
+          career: {
+            fields: 'Kỹ thuật, kế toán – tài chính, vận hành, quản lý chất lượng, phân tích dữ liệu, xây dựng.',
+            environment: 'Quy trình minh bạch, tiêu chuẩn rõ ràng, đề cao độ tin cậy và chất lượng dài hạn.',
+            actionSteps: [
+              'Chuẩn hóa các công việc lặp lại thành checklist gọn nhẹ.',
+              'Thử nghiệm 1 cải tiến nhỏ mỗi tháng để tăng độ linh hoạt.',
+              'Đặt lịch nghỉ giữa giờ mỗi 90 phút tập trung để tránh kiệt sức.',
+              'Học thêm kỹ năng giao tiếp truyền cảm hứng khi trình bày báo cáo.',
+              'Tự thưởng và ghi nhận các cột mốc hoàn thành thay vì chỉ soi lỗi nhỏ.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Xanh dương đậm, xanh rêu, nâu gỗ ấm',
+            colorsAccent: 'Be sáng, vàng đồng mang lại cảm giác ấm áp',
+            wellnessNote: 'Chú ý thư giãn cơ lưng, khớp và tập các bài giãn cơ định kỳ khi làm việc ngồi lâu.'
+          },
+          compat: { natural: [2, 4, 6, 8, 22], balanced: [7, 9], growth: [1, 3, 5, 11, 33] }
+        },
+        '5': {
+          title: 'Người Linh Hoạt & Khám Phá',
+          keywords: ['Thích nghi', 'Tự do', 'Trải nghiệm', 'Nhanh nhạy'],
+          strengths: 'Bạn thích nghi nhanh với hoàn cảnh mới, giàu óc tò mò và có khả năng nhìn thấy cơ hội khi người khác còn e ngại.',
+          challenges: 'Cảm giác bị gò bó dễ khiến bạn đổi hướng quá sớm trước khi gặt hái thành quả; dễ trì hoãn việc lặp lại.',
+          advice: 'Thiết kế lộ trình trải nghiệm có chủ đích và rèn khả năng cam kết với một mục tiêu cốt lõi.',
+          personalYear: 'Năm mang tinh thần đổi mới, dịch chuyển và mở rộng góc nhìn qua các trải nghiệm thực tế.',
+          personalFinance: 'Có cơ hội tăng thu từ hướng mới nhưng cần kỷ luật ngân sách, tránh chi tiêu ngẫu hứng.',
+          personalMonth: 'Linh hoạt, học hỏi, mở rộng cơ hội; tránh phân tán hoặc thay đổi đột ngột thiếu tính toán.',
+          personalDay: 'Tốt để thử cách làm mới, kết nối người mới, di chuyển hoặc brainstorm ý tưởng.',
+          pinnacle: 'Giai đoạn bứt phá với nhiều trải nghiệm đa dạng; thành công lớn khi kết hợp tự do với kỷ luật.',
+          maturity: 'Trung niên năng động, cởi mở và giàu vốn sống để chia sẻ, dẫn dắt người trẻ.',
+          career: {
+            fields: 'Kinh doanh, công nghệ, marketing, đào tạo linh hoạt, du lịch, tư vấn giải pháp, sáng tạo.',
+            environment: 'Môi trường năng động, đa dạng thử thách, có không gian chủ động và đổi mới.',
+            actionSteps: [
+              'Đặt cam kết tối thiểu 90 ngày cho một dự án trước khi đánh giá đổi hướng.',
+              'Duy trì 3 thói quen neo cố định mỗi ngày (giờ dậy, vận động, tổng kết tối).',
+              'Học quản lý thời gian theo khối tập trung để hoàn thành dứt điểm việc quan trọng.',
+              'Thiết lập quỹ dự phòng riêng trước khi thử nghiệm kế hoạch mới.',
+              'Luyện hít thở sâu và tĩnh tâm ngắn khi cảm thấy bồn chồn, nóng vội.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Xám nhạt, trắng sáng, xanh nhạt thanh thoát',
+            colorsAccent: 'Bạc, vàng nhạt giữ tinh thần nhẹ nhàng',
+            wellnessNote: 'Quan tâm giấc ngủ, hệ thần kinh trung ương và hệ hô hấp; hạn chế thức khuya kéo dài.'
+          },
+          compat: { natural: [1, 5, 7], balanced: [3, 9, 11], growth: [2, 4, 6, 8, 22, 33] }
+        },
+        '6': {
+          title: 'Người Chăm Lo & Trách Nhiệm',
+          keywords: ['Trách nhiệm', 'Yêu thương', 'Cân bằng', 'Thẩm mỹ'],
+          strengths: 'Bạn có tinh thần vì gia đình và cộng đồng, luôn sẵn lòng hỗ trợ. Khả năng cảm nhận thẩm mỹ giúp bạn tạo môi trường ấm áp.',
+          challenges: 'Dễ ôm đồm quá sức hoặc khó buông bỏ kỳ vọng cá nhân; đôi lúc quên chăm sóc bản thân.',
+          advice: 'Hỗ trợ người khác bằng sự lắng nghe thay vì làm thay toàn bộ; ưu tiên sức khỏe bản thân trước.',
+          personalYear: 'Năm nổi bật về gia đình, trách nhiệm cá nhân và chăm chút không gian sống hoặc đội nhóm.',
+          personalFinance: 'Chi tiêu nhiều cho gia đình/cộng đồng; cần lập dự phòng dài hạn rõ ràng.',
+          personalMonth: 'Hài hòa, chăm lo người thân, hoàn thành lời hứa; tránh áp đặt tiêu chuẩn riêng.',
+          personalDay: 'Tốt để gắn kết gia đình, chăm sóc không gian sống, hỗ trợ đồng nghiệp và giải quyết việc chung.',
+          pinnacle: 'Giai đoạn gánh vác trách nhiệm gia đình/đội nhóm với chiều sâu yêu thương và sự trưởng thành.',
+          maturity: 'Trung niên ấm áp, đáng tin cậy, là điểm tựa tinh thần vững vàng cho người xung quanh.',
+          career: {
+            fields: 'Giáo dục, y tế, thiết kế nội thất, tư vấn gia đình, nhân sự, dịch vụ cộng đồng.',
+            environment: 'Môi trường nhân văn, gắn kết lâu dài, đề cao sự chăm chút và trách nhiệm.',
+            actionSteps: [
+              'Phân biệt rõ việc mình cần chịu trách nhiệm và việc người khác tự giải quyết.',
+              'Dành cố định ít nhất 30 phút mỗi ngày cho sở thích và sức khỏe cá nhân.',
+              'Trao đổi mong đợi bằng lời nói rõ ràng thay vì im lặng chờ người khác tự hiểu.',
+              'Lập quỹ chi tiêu gia đình minh bạch theo từng hạng mục.',
+              'Tập khen ngợi tiến bộ nhỏ thay vì kỳ vọng sự hoàn hảo tuyệt đối.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Xanh ngọc dịu, hồng phấn trầm, trắng kem',
+            colorsAccent: 'Vàng đồng nhẹ tạo cảm giác ấm cúng',
+            wellnessNote: 'Cân bằng dinh dưỡng và nghỉ ngơi; tránh để áp lực chăm lo người khác ảnh hưởng giấc ngủ.'
+          },
+          compat: { natural: [2, 4, 6, 9, 33], balanced: [3, 8, 11, 22], growth: [1, 5, 7] }
+        },
+        '7': {
+          title: 'Người Phân Tích & Chiêm Nghiệm',
+          keywords: ['Tư duy sâu', 'Học hỏi', 'Quan sát', 'Độc lập'],
+          strengths: 'Bạn có óc phân tích sắc bén, thích tìm hiểu bản chất vấn đề. Khả năng tự học giúp bạn tích lũy chiều sâu chuyên môn vững chắc.',
+          challenges: 'Suy nghĩ quá nhiều hoặc giữ cảm xúc kín đáo khiến người khác khó hiểu suy nghĩ thật của bạn.',
+          advice: 'Tập chia sẻ dần điều mình học theo cách dễ hiểu và cân bằng thời gian một mình với kết nối tin cậy.',
+          personalYear: 'Năm phù hợp cho việc học chuyên sâu, tự đánh giá định hướng và trau dồi trí tuệ.',
+          personalFinance: 'Ưu tiên đầu tư cho tri thức và nghiên cứu kỹ trước mọi quyết định tài chính, ký kết.',
+          personalMonth: 'Chiêm nghiệm, nghiên cứu, rà soát giấy tờ; tránh khép kín hoặc căng thẳng nội tâm.',
+          personalDay: 'Tốt để đọc sâu, phân tích dữ liệu, viết nhật ký và tái tạo năng lượng yên tĩnh.',
+          pinnacle: 'Giai đoạn đào sâu chuyên môn, trở thành cố vấn hoặc người truyền đạt tri thức có chiều sâu.',
+          maturity: 'Trung niên an nhiên, thấu suốt, tìm thấy niềm vui trong học hỏi và chia sẻ trí tuệ.',
+          career: {
+            fields: 'Nghiên cứu, giáo dục chuyên sâu, công nghệ, phân tích dữ liệu, tư vấn chiến lược, kỹ thuật.',
+            environment: 'Môi trường tôn trọng sự tập trung sâu, trao quyền tự nghiên cứu và đánh giá bằng chất lượng.',
+            actionSteps: [
+              'Đóng gói kiến thức đang học thành ghi chú ngắn hoặc bài giảng dễ hiểu mỗi tuần.',
+              'Đặt mốc dừng phân tích để đưa ra hành động thử nghiệm thực tế.',
+              'Duy trì trò chuyện định kỳ với 1–2 người bạn hoặc cố vấn tin cậy.',
+              'Kiểm tra kỹ hợp đồng, giấy tờ quan trọng khi cần ký kết.',
+              'Dành thời gian gần thiên nhiên để thư giãn tâm trí.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Xanh chàm dịu, xanh lam nhạt, xám đá',
+            colorsAccent: 'Trắng sáng, tím khói nhạt tạo chiều sâu tĩnh tại',
+            wellnessNote: 'Bảo vệ đôi mắt, tránh làm việc máy tính quá khuya và ưu tiên giấc ngủ sâu.'
+          },
+          compat: { natural: [3, 5, 7], balanced: [1, 4, 9, 11], growth: [2, 6, 8, 22, 33] }
+        },
+        '8': {
+          title: 'Người Điều Hành & Thực Thi',
+          keywords: ['Quản trị', 'Mục tiêu', 'Hiệu quả', 'Bản lĩnh'],
+          strengths: 'Bạn có tư duy chiến lược thực tế, nhạy bén với nguồn lực và khả năng tổ chức công việc theo hiệu quả đo lường được.',
+          challenges: 'Khi tập trung cao vào thành tích, bạn có thể vô tình trở nên cứng rắn hoặc lệch cân bằng công việc – đời sống.',
+          advice: 'Gắn mục tiêu hiệu quả với sự minh bạch, công bằng và tôn trọng đội ngũ đồng hành.',
+          personalYear: 'Năm thuận lợi để đánh giá hiệu quả công việc, quản trị tài chính chặt chẽ và rèn năng lực lãnh đạo.',
+          personalFinance: 'Cơ hội tối ưu dòng tiền và mở rộng nguồn lực khi giữ kỷ luật quản trị rủi ro.',
+          personalMonth: 'Thực thi quyết liệt, quản lý tài chính, mở rộng tầm ảnh hưởng; tránh nóng vội.',
+          personalDay: 'Tốt để xử lý việc kinh doanh, đánh giá KPI, làm việc với đối tác và sắp xếp tài chính.',
+          pinnacle: 'Giai đoạn gặt hái thành tựu thực tế, nâng cao năng lực điều hành và tạo giá trị kinh tế bền vững.',
+          maturity: 'Trung niên bản lĩnh, vững vàng về quản trị và biết dùng nguồn lực để nâng đỡ cộng đồng.',
+          career: {
+            fields: 'Quản trị doanh nghiệp, tài chính, bất động sản, điều hành vận hành, tư vấn kinh doanh.',
+            environment: 'Môi trường rõ mục tiêu, thưởng phạt công bằng và có cơ hội phát triển quy mô.',
+            actionSteps: [
+              'Định lượng rõ 3 chỉ số đo lường hiệu quả quan trọng nhất mỗi tháng.',
+              'Dành thời gian ghi nhận đóng góp và lắng nghe khó khăn của đội ngũ.',
+              'Tách bạch rõ quỹ đầu tư, quỹ vận hành và quỹ dự phòng gia đình.',
+              'Rèn kỹ năng ủy quyền để tập trung vào quyết định chiến lược.',
+              'Giữ ít nhất 1 buổi tối hoặc ngày cuối tuần hoàn toàn cho gia đình.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Xanh navy đậm, xám than, nâu trầm',
+            colorsAccent: 'Vàng đồng sang trọng, trắng sạch',
+            wellnessNote: 'Cân bằng áp lực công việc với tập luyện sức bền và kiểm tra sức khỏe định kỳ.'
+          },
+          compat: { natural: [2, 4, 8, 22], balanced: [6, 9, 33], growth: [1, 3, 5, 7, 11] }
+        },
+        '9': {
+          title: 'Người Nhân Văn & Lan Tỏa',
+          keywords: ['Bao dung', 'Cống hiến', 'Tầm nhìn', 'Sâu sắc'],
+          strengths: 'Bạn có tấm lòng rộng mở, dễ cảm thông và hướng đến giá trị dài lâu cho cộng đồng.',
+          challenges: 'Dễ đặt lý tưởng quá cao hoặc khó buông bỏ chuyện đã qua khiến tinh thần mệt mỏi.',
+          advice: 'Chia nhỏ lý tưởng thành việc làm thiết thực hằng ngày và giữ ranh giới tỉnh táo khi cho đi.',
+          personalYear: 'Năm tổng kết, sàng lọc và hoàn tất những dự án hoặc thói quen cũ để đón chu kỳ mới.',
+          personalFinance: 'Rà soát công nợ, thanh lọc khoản chi không cần thiết; cân bằng giữa cho đi và dự phòng.',
+          personalMonth: 'Hoàn tất, sẻ chia, buông nhẹ áp lực cũ; tránh ôm nỗi buồn kéo dài.',
+          personalDay: 'Tốt để hoàn thiện việc dang dở, dọn dẹp đồ cũ, làm việc thiện và nói lời cảm ơn.',
+          pinnacle: 'Giai đoạn mở rộng tầm ảnh hưởng nhân văn, đóng góp kiến thức và giá trị tích cực cho xã hội.',
+          maturity: 'Trung niên sâu sắc, điềm đạm, được nể trọng bởi sự chính trực và lòng vị tha.',
+          career: {
+            fields: 'Giáo dục, hoạt động xã hội, y tế cộng đồng, văn hóa nghệ thuật, tư vấn, xuất bản.',
+            environment: 'Môi trường có ý nghĩa đóng góp rõ ràng cho con người và xã hội.',
+            actionSteps: [
+              'Định kỳ cuối quý rà soát và dừng bớt các việc không còn phù hợp.',
+              'Kết hợp lòng tốt với kế hoạch tài chính rõ ràng để giúp bền lâu.',
+              'Học cách tha thứ và tách bài học ra khỏi cảm xúc tiếc nuối.',
+              'Chuyển hóa lý tưởng lớn thành 1 hành động cụ thể mỗi tuần.',
+              'Duy trì sự chính trực và giữ chữ tín trong từng cam kết nhỏ.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Trắng ngà, tím oải hương dịu, đỏ rượu trầm',
+            colorsAccent: 'Vàng đồng nhạt, xanh lục trầm',
+            wellnessNote: 'Tập thả lỏng tinh thần bằng đi bộ, hít thở sâu và tránh mang lo âu vào giấc ngủ.'
+          },
+          compat: { natural: [1, 3, 6, 9, 33], balanced: [2, 5, 7, 8, 11], growth: [4, 22] }
+        },
+        '11': {
+          title: 'Số Master 11 — Người Truyền Cảm Hứng & Nhạy Bén',
+          keywords: ['Trực giác', 'Cảm hứng', 'Nhạy bén', 'Kết nối'],
+          strengths: 'Nền tảng số 2 kết hợp trực giác tinh tế và tầm nhìn giàu cảm hứng giúp bạn dễ truyền động lực tích cực bằng sự chân thành.',
+          challenges: 'Cường độ cảm nhận cao dễ khiến bạn căng thẳng hoặc dao động khi môi trường thiếu ổn định.',
+          advice: 'Neo giữ ý tưởng lớn bằng thói quen sinh hoạt đều đặn, vận động thể chất và ghi chép rõ ràng.',
+          personalYear: '', personalFinance: '', personalMonth: '', personalDay: '',
+          pinnacle: 'Giai đoạn phát triển trực giác, khả năng truyền cảm hứng và kết nối cộng đồng có chiều sâu.',
+          maturity: 'Trung niên tinh tế, có sức ảnh hưởng tích cực trong vai trò cố vấn và truyền lửa.',
+          career: {
+            fields: 'Đào tạo, tư vấn, truyền thông nhân văn, sáng tạo nội dung, lãnh đạo cộng đồng.',
+            environment: 'Môi trường đề cao tính chân thực, tôn trọng giá trị tinh thần và sáng tạo.',
+            actionSteps: [
+              'Ghi chép ngay các ý tưởng bất chợt nhưng luôn kiểm chứng bằng dữ liệu.',
+              'Giữ lịch ngủ và vận động đều để ổn định hệ thần kinh nhạy cảm.',
+              'Làm việc cùng đối tác thực tế để chuyển ý tưởng thành sản phẩm cụ thể.',
+              'Chọn lọc nguồn thông tin tích cực để bảo vệ sự bình tĩnh nội tâm.',
+              'Kiên nhẫn đi từng bước nhỏ thay vì ép mình phải hoàn hảo tức thì.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Trắng sáng, bạc, xanh ngọc nhạt',
+            colorsAccent: 'Vàng đồng dịu tạo cảm giác vững chãi',
+            wellnessNote: 'Ưu tiên giấc ngủ chất lượng, hạn chế caffeine buổi chiều và tập thở thư giãn.'
+          },
+          compat: { natural: [2, 11, 22, 33], balanced: [1, 3, 5, 6, 7, 9], growth: [4, 8] }
+        },
+        '22': {
+          title: 'Số Master 22 — Người Kiến Tạo Tầm Nhìn Lớn',
+          keywords: ['Kiến tạo', 'Hệ thống', 'Tầm nhìn', 'Thực tiễn'],
+          strengths: 'Dựa trên nền tảng kỷ luật số 4, bạn có tiềm năng biến ý tưởng dài hạn thành mô hình, dự án thực tế có ích cho nhiều người.',
+          challenges: 'Trách nhiệm tự đặt ra thường rất lớn nên dễ tạo cảm giác nặng nề hoặc muốn kiểm soát mọi khâu.',
+          advice: 'Chia tầm nhìn lớn thành cột mốc ngắn hạn và xây dựng đội ngũ hỗ trợ đáng tin cậy.',
+          personalYear: '', personalFinance: '', personalMonth: '', personalDay: '',
+          pinnacle: 'Giai đoạn hiện thực hóa các công trình, hệ thống hoặc tổ chức mang lại giá trị lâu dài.',
+          maturity: 'Trung niên bền vững, để lại di sản thiết thực về hệ thống, tri thức hoặc cơ sở vững chắc.',
+          career: {
+            fields: 'Kiến trúc hệ thống, quản trị quy mô lớn, xây dựng, giáo dục tổ chức, khởi nghiệp bền vững.',
+            environment: 'Môi trường có tầm nhìn dài hạn và cần năng lực tổ chức thực thi chặt chẽ.',
+            actionSteps: [
+              'Phân rã mục tiêu lớn 3–5 năm thành kế hoạch 90 ngày dễ đo lường.',
+              'Học ủy quyền rõ tiêu chuẩn thay vì tự làm toàn bộ chi tiết.',
+              'Ghi nhận và ăn mừng tiến bộ nhỏ để giữ động lực dài hơi.',
+              'Chủ động nghỉ ngơi định kỳ để tránh kiệt sức vì trách nhiệm.',
+              'Kết nối với người có óc sáng tạo để cân bằng sự nghiêm túc.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Xanh navy, xám đá, nâu trầm',
+            colorsAccent: 'Vàng đồng cổ điển, trắng sạch',
+            wellnessNote: 'Chú ý thư giãn cơ xương khớp, huyết áp và cân đối giữa giờ làm việc – nghỉ ngơi.'
+          },
+          compat: { natural: [4, 8, 11, 22], balanced: [2, 6, 33], growth: [1, 3, 5, 7, 9] }
+        },
+        '33': {
+          title: 'Số Master 33 — Người Dẫn Dắt & Nâng Đỡ',
+          keywords: ['Phụng sự', 'Sáng tạo', 'Hướng dẫn', 'Từ tâm'],
+          strengths: 'Kết hợp sức sáng tạo của số 3 và tinh thần trách nhiệm số 6, bạn nâng đỡ và hướng dẫn người khác bằng sự ấm áp, kiên nhẫn.',
+          challenges: 'Dễ lo lắng cho vấn đề của nhiều người cùng lúc và quên giới hạn sức lực bản thân.',
+          advice: 'Chia sẻ kiến thức và tạo công cụ giúp người khác tự chủ hơn thay vì gánh thay trách nhiệm.',
+          personalYear: '', personalFinance: '', personalMonth: '', personalDay: '',
+          pinnacle: 'Giai đoạn lan tỏa tri thức, nâng đỡ cộng đồng và làm gương bằng hành động chân thành.',
+          maturity: 'Trung niên tròn đầy trong vai trò người thầy, người kết nối và giữ lửa gia đình.',
+          career: {
+            fields: 'Giáo dục, đào tạo, tư vấn tâm lý – kỹ năng, y tế, sáng tạo nội dung cộng đồng.',
+            environment: 'Môi trường đề cao tính nhân văn, chia sẻ và phát triển con người.',
+            actionSteps: [
+              'Thiết kế tài liệu/công cụ chia sẻ giúp nhiều người cùng áp dụng được.',
+              'Giữ thời gian tĩnh lặng hằng ngày để tái tạo năng lượng cảm xúc.',
+              'Hỗ trợ người khác đặt mục tiêu tự lập thay vì giải quyết hộ.',
+              'Cân bằng giữa cống hiến cộng đồng và chăm lo tổ ấm riêng.',
+              'Chủ động nói rõ giới hạn thời gian khi nhận thêm vai trò mới.'
+            ]
+          },
+          lifestyle: {
+            colorsMain: 'Trắng kem, xanh lục dịu, vàng ấm nhạt',
+            colorsAccent: 'Vàng đồng mềm, hồng phấn trầm',
+            wellnessNote: 'Duy trì niềm vui nghệ thuật/âm nhạc và nghỉ ngơi đều để giữ tâm thái nhẹ nhàng.'
+          },
+          compat: { natural: [6, 9, 11, 33], balanced: [2, 3, 8, 22], growth: [1, 4, 5, 7] }
+        }
+      };
+
+      const CHALLENGE_DATA = {
+        0: 'Thử thách tự chọn: Bạn có nhiều linh hoạt để chủ động rèn bất kỳ phẩm chất nào mình muốn, quan trọng nhất là giữ kỷ luật tự thân và chọn rõ mục tiêu.',
+        1: 'Thử thách sự tự chủ: Rèn sự tự tin, dám đưa ra quyết định riêng và kiên định với lựa chọn thay vì phụ thuộc quá nhiều vào ý kiến bên ngoài.',
+        2: 'Thử thách lắng nghe & cảm xúc: Học cách hợp tác hòa nhã, giữ bình tĩnh khi nhạy cảm và không để cảm xúc lấn át lý trí.',
+        3: 'Thử thách biểu đạt: Tập nói lên suy nghĩ thật một cách rõ ràng, tích cực; tránh phân tán năng lượng hoặc giữ kín trong lòng.',
+        4: 'Thử thách kỷ luật & tổ chức: Kiên trì xây dựng thói quen đều đặn, làm việc có kế hoạch và chấp nhận đi từng bước vững chắc.',
+        5: 'Thử thách thích nghi & tập trung: Cân bằng nhu cầu tự do trải nghiệm với trách nhiệm và sự cam kết lâu dài.',
+        6: 'Thử thách trách nhiệm & kỳ vọng: Yêu thương gia đình/đội nhóm một cách tỉnh táo, không ôm đồm hay áp đặt sự hoàn hảo.',
+        7: 'Thử thách niềm tin & nội tâm: Mở lòng chia sẻ suy nghĩ với người tin cậy, tránh khép kín hoặc hoài nghi quá mức.',
+        8: 'Thử thách quản trị & tài chính: Cân bằng giữa mục tiêu vật chất, quyền lực và sự công bằng, minh bạch trong quan hệ.'
+      };
+
+      const BRIDGE_DATA = {
+        0: 'Hai chỉ số đã đồng điệu tự nhiên, bạn không mất nhiều công sức để dung hòa giữa bên trong và bên ngoài.',
+        1: 'Cầu nối là sự chủ động và dứt khoát hơn trong những quyết định quan trọng.',
+        2: 'Cầu nối là sự kiên nhẫn, khéo léo và lắng nghe sâu để hai khía cạnh gặp nhau mềm mại.',
+        3: 'Cầu nối là giao tiếp cởi mở, chia sẻ niềm vui và diễn đạt suy nghĩ tích cực hơn.',
+        4: 'Cầu nối là kỷ luật, kế hoạch cụ thể và từng bước hành động thực tế.',
+        5: 'Cầu nối là sự linh hoạt, sẵn sàng trải nghiệm cách làm mới phù hợp hoàn cảnh.',
+        6: 'Cầu nối là tinh thần trách nhiệm hài hòa với tình yêu thương gia đình và cộng đồng.',
+        7: 'Cầu nối là dành thời gian tĩnh lặng chiêm nghiệm, học sâu và lắng nghe trực giác.',
+        8: 'Cầu nối là tư duy mục tiêu rõ ràng, tổ chức hiệu quả và quản lý tốt nguồn lực.'
+      };
+
+      const KARMIC_DEBT_DATA = {
+        13: { title: 'Bài học 13/4 — Kiên trì & Quy trình', desc: 'Nhắc bạn tập trung làm việc chăm chỉ, rõ quy trình và không đi đường tắt. Khi kiên nhẫn xây nền chắc, thành quả rất bền vững.' },
+        14: { title: 'Bài học 14/5 — Tự do trong Kỷ luật', desc: 'Nhắc bạn giữ sự chừng mực trước các thói quen bốc đồng và quản lý tốt cam kết khi thích nghi với thay đổi.' },
+        16: { title: 'Bài học 16/7 — Khiêm tốn & Tỉnh thức', desc: 'Nhắc bạn nhìn lại cái tôi, học từ trải nghiệm va chạm và xây dựng giá trị bền vững từ bên trong.' },
+        19: { title: 'Bài học 19/1 — Tự lập & Hợp tác', desc: 'Nhắc bạn phát triển khả năng tự chủ song song với việc biết nhờ hỗ trợ và sẻ chia cùng người khác.' }
+      };
+
+      const HOUSE_DATA = {
+        1: { title: 'Ngôi nhà số 1 — Độc lập & Khởi đầu', desc: 'Khích lệ tinh thần tự chủ, sáng kiến mới và sự tập trung phát triển cá nhân. Phù hợp người làm việc độc lập hoặc khởi nghiệp.' },
+        2: { title: 'Ngôi nhà số 2 — Hòa hợp & Gắn kết', desc: 'Không gian dịu êm hỗ trợ tình cảm, sự lắng nghe và sẻ chia giữa các thành viên. Nên khuyến khích trẻ nhỏ tự lập sớm.' },
+        3: { title: 'Ngôi nhà số 3 — Vui vẻ & Sáng tạo', desc: 'Mang bầu không khí sôi nổi, cởi mở và thuận lợi cho giao lưu, sáng tạo. Chú ý giữ nếp ngăn nắp và quản lý tài chính chung.' },
+        4: { title: 'Ngôi nhà số 4 — Ổn định & Kỷ luật', desc: 'Tạo cảm giác chắc chắn, nề nếp, thích hợp để học tập, tích lũy và xây dựng nền móng gia đình bền lâu.' },
+        5: { title: 'Ngôi nhà số 5 — Năng động & Đổi mới', desc: 'Thúc đẩy sự linh hoạt, đón tiếp bạn bè và trải nghiệm mới. Nên duy trì góc yên tĩnh để cả nhà nghỉ ngơi tốt.' },
+        6: { title: 'Ngôi nhà số 6 — Ấm áp & Tổ ấm', desc: 'Rất thuận lợi cho chăm sóc gia đình, nghệ thuật sống và tinh thần trách nhiệm với người thân.' },
+        7: { title: 'Ngôi nhà số 7 — Tĩnh lặng & Học hỏi', desc: 'Không gian lý tưởng để đọc sách, nghiên cứu và nghỉ ngơi tái tạo tinh thần. Cần mở cửa đón thêm kết nối xã hội.' },
+        8: { title: 'Ngôi nhà số 8 — Hiệu quả & Mục tiêu', desc: 'Thúc đẩy tinh thần cầu tiến, quản trị công việc và tài chính. Nên cân bằng giữa bàn làm việc và sinh hoạt thư giãn.' },
+        9: { title: 'Ngôi nhà số 9 — Rộng mở & Nhân văn', desc: 'Khuyến khích sự bao dung, sẻ chia và nhìn rộng vấn đề. Rất hợp cho gia đình nhiều thế hệ hoặc người làm giáo dục, cộng đồng.' }
+      };
+
+      const MISSING_DIGIT_DATA = {
+        1: 'Rèn sự chủ động đưa ra ý kiến riêng và quyết định nhỏ mỗi ngày.',
+        2: 'Luyện kỹ năng lắng nghe kiên nhẫn và quan tâm cảm xúc người đối diện.',
+        3: 'Tập diễn đạt suy nghĩ rõ ràng, tích cực và thử nghiệm ý tưởng mới.',
+        4: 'Xây dựng thói quen lập danh sách việc cần làm và giữ kỷ luật sinh hoạt.',
+        5: 'Mở lòng với những thay đổi nhỏ để tăng khả năng thích ứng.',
+        6: 'Cân bằng thời gian chăm lo gia đình, không gian sống và trách nhiệm chung.',
+        7: 'Dành khoảng lặng định kỳ để đọc sâu và rút bài học từ trải nghiệm.',
+        8: 'Thực hành quản lý tài chính cá nhân có kế hoạch và đo lường mục tiêu.',
+        9: 'Rèn tư duy nhìn rộng vấn đề và buông nhẹ những chuyện đã qua.'
+      };
+
+      /* =====================================================================
+         3. CÁC HÀM VẼ SVG NỘI TUYẾN (ZERO-URL)
+         ===================================================================== */
+
+      const CELL_POSITIONS = {
+        3: { row: 0, col: 0 }, 6: { row: 0, col: 1 }, 9: { row: 0, col: 2 },
+        2: { row: 1, col: 0 }, 5: { row: 1, col: 1 }, 8: { row: 1, col: 2 },
+        1: { row: 2, col: 0 }, 4: { row: 2, col: 1 }, 7: { row: 2, col: 2 }
+      };
+
+      function renderTriangleSvg(result) {
+        const lp = result.indicators.lifePath;
+        const de = result.indicators.destiny;
+        const so = result.indicators.soul;
+        const br = result.extended.bridgeLifeDestiny;
+        return [
+          '<svg viewBox="0 0 340 250" role="img" aria-label="Tam giác vàng cuộc đời">',
+          '  <polygon points="170,32 52,202 288,202" fill="rgba(184,134,11,0.06)" stroke="#B8860B" stroke-width="2.5" stroke-linejoin="round"></polygon>',
+          '  <line x1="170" y1="32" x2="170" y2="148" stroke="#D8CCB0" stroke-width="1.5" stroke-dasharray="4 4"></line>',
+          '  <line x1="52" y1="202" x2="170" y2="148" stroke="#D8CCB0" stroke-width="1.5" stroke-dasharray="4 4"></line>',
+          '  <line x1="288" y1="202" x2="170" y2="148" stroke="#D8CCB0" stroke-width="1.5" stroke-dasharray="4 4"></line>',
+          '  <circle cx="170" cy="40" r="27" fill="#2C3E50" stroke="#E7C973" stroke-width="2.5"></circle>',
+          '  <text x="170" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">' + lp + '</text>',
+          '  <text x="170" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">Đường đời</text>',
+          '  <circle cx="58" cy="196" r="25" fill="#2C3E50" stroke="#E7C973" stroke-width="2"></circle>',
+          '  <text x="58" y="203" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">' + de + '</text>',
+          '  <text x="58" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">Sứ mệnh</text>',
+          '  <circle cx="282" cy="196" r="25" fill="#1F6B6B" stroke="#B3D7D7" stroke-width="2"></circle>',
+          '  <text x="282" y="203" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">' + so + '</text>',
+          '  <text x="282" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F6B6B" font-family="system-ui, sans-serif">Linh hồn</text>',
+          '  <circle cx="170" cy="148" r="22" fill="#B8860B" stroke="#FFFFFF" stroke-width="2.5"></circle>',
+          '  <text x="170" y="155" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">' + br + '</text>',
+          '  <text x="170" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8F6706" font-family="system-ui, sans-serif">Liên kết ĐĐ–SM</text>',
+          '</svg>'
+        ].join('');
+      }
+
+      function renderPyramidSvg(result) {
+        const s = result.stages;
+        const d = reduceNum(result.day, false);
+        const m = reduceNum(result.month, false);
+        const y = reduceNum(result.year, false);
+        function nodeFill(stage) { return stage.isCurrent ? '#B8860B' : '#2C3E50'; }
+        function nodeStroke(stage) { return stage.isCurrent ? '#FDE68A' : '#E5D4A1'; }
+
+        return [
+          '<svg viewBox="0 0 560 280" role="img" aria-label="Kim tự tháp 4 chặng vận trình và 4 thử thách">',
+          '  <line x1="90" y1="220" x2="280" y2="42" stroke="#D5CCB6" stroke-width="2"></line>',
+          '  <line x1="470" y1="220" x2="280" y2="42" stroke="#D5CCB6" stroke-width="2"></line>',
+          '  <line x1="90" y1="220" x2="185" y2="148" stroke="#E2D9C4" stroke-width="2"></line>',
+          '  <line x1="280" y1="220" x2="185" y2="148" stroke="#E2D9C4" stroke-width="2"></line>',
+          '  <line x1="280" y1="220" x2="375" y2="148" stroke="#E2D9C4" stroke-width="2"></line>',
+          '  <line x1="470" y1="220" x2="375" y2="148" stroke="#E2D9C4" stroke-width="2"></line>',
+          '  <line x1="185" y1="148" x2="280" y2="96" stroke="#B8860B" stroke-width="2" stroke-dasharray="4 3"></line>',
+          '  <line x1="375" y1="148" x2="280" y2="96" stroke="#B8860B" stroke-width="2" stroke-dasharray="4 3"></line>',
+          // Base nodes (month, day, year)
+          '  <circle cx="90" cy="224" r="18" fill="#F1EFE9" stroke="#9AA5B1" stroke-width="1.8"></circle>',
+          '  <text x="90" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">' + m + '</text>',
+          '  <text x="90" y="258" text-anchor="middle" font-size="11" fill="#647486" font-family="system-ui, sans-serif">Tháng (' + result.month + ')</text>',
+          '  <circle cx="280" cy="224" r="18" fill="#F1EFE9" stroke="#9AA5B1" stroke-width="1.8"></circle>',
+          '  <text x="280" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">' + d + '</text>',
+          '  <text x="280" y="258" text-anchor="middle" font-size="11" fill="#647486" font-family="system-ui, sans-serif">Ngày (' + result.day + ')</text>',
+          '  <circle cx="470" cy="224" r="18" fill="#F1EFE9" stroke="#9AA5B1" stroke-width="1.8"></circle>',
+          '  <text x="470" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">' + y + '</text>',
+          '  <text x="470" y="258" text-anchor="middle" font-size="11" fill="#647486" font-family="system-ui, sans-serif">Năm (' + result.year + ')</text>',
+          // Stage 1
+          '  <circle cx="185" cy="148" r="22" fill="' + nodeFill(s[0]) + '" stroke="' + nodeStroke(s[0]) + '" stroke-width="2.5"></circle>',
+          '  <text x="185" y="155" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">' + s[0].pinnacle + '</text>',
+          '  <text x="128" y="145" text-anchor="end" font-size="10.5" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">Chặng 1 (' + s[0].endAge + 't)</text>',
+          '  <text x="128" y="160" text-anchor="end" font-size="10" fill="#8F6706" font-family="system-ui, sans-serif">TT: ' + s[0].challenge + '</text>',
+          // Stage 2
+          '  <circle cx="375" cy="148" r="22" fill="' + nodeFill(s[1]) + '" stroke="' + nodeStroke(s[1]) + '" stroke-width="2.5"></circle>',
+          '  <text x="375" y="155" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">' + s[1].pinnacle + '</text>',
+          '  <text x="432" y="145" text-anchor="start" font-size="10.5" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">Chặng 2 (' + s[1].endAge + 't)</text>',
+          '  <text x="432" y="160" text-anchor="start" font-size="10" fill="#8F6706" font-family="system-ui, sans-serif">TT: ' + s[1].challenge + '</text>',
+          // Stage 3
+          '  <circle cx="280" cy="96" r="22" fill="' + nodeFill(s[2]) + '" stroke="' + nodeStroke(s[2]) + '" stroke-width="2.5"></circle>',
+          '  <text x="280" y="103" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">' + s[2].pinnacle + '</text>',
+          '  <text x="312" y="96" text-anchor="start" font-size="10.5" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">Chặng 3 (' + s[2].endAge + 't) · TT ' + s[2].challenge + '</text>',
+          // Stage 4
+          '  <circle cx="280" cy="38" r="24" fill="' + nodeFill(s[3]) + '" stroke="' + nodeStroke(s[3]) + '" stroke-width="2.5"></circle>',
+          '  <text x="280" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF" font-family="system-ui, sans-serif">' + s[3].pinnacle + '</text>',
+          '  <text x="315" y="39" text-anchor="start" font-size="11" font-weight="700" fill="#2C3E50" font-family="system-ui, sans-serif">Chặng 4 (' + s[3].startAge + 't+) · TT ' + s[3].challenge + '</text>',
+          '</svg>'
+        ].join('');
+      }
+
+      function renderGridChartSvg(chart, mode) {
+        const size = 300;
+        const pad = 22;
+        const cell = (size - pad * 2) / 3;
+
+        function centerOf(digit) {
+          const pos = CELL_POSITIONS[digit];
+          return { x: pad + pos.col * cell + cell / 2, y: pad + pos.row * cell + cell / 2 };
+        }
+
+        const parts = [];
+        // Inline SVG intentionally omits any external namespace URL so the file stays strictly zero-URL
+        parts.push('<svg viewBox="0 0 ' + size + ' ' + size + '" style="max-width:300px;" role="img" aria-label="Biểu đồ Pythagoras 3 nhân 3">');
+        parts.push('<defs>');
+        parts.push('<marker id="arrowGold" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#B8860B"></path></marker>');
+        parts.push('<marker id="arrowTeal" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#1F6B6B"></path></marker>');
+        parts.push('</defs>');
+        parts.push('<rect x="' + pad + '" y="' + pad + '" width="' + (cell * 3) + '" height="' + (cell * 3) + '" rx="12" fill="#FFFFFF" stroke="#D8D2C5" stroke-width="1.5"></rect>');
+
+        for (let i = 1; i <= 2; i++) {
+          const gx = pad + i * cell;
+          const gy = pad + i * cell;
+          parts.push('<line x1="' + gx + '" y1="' + pad + '" x2="' + gx + '" y2="' + (pad + cell * 3) + '" stroke="#E2DDD0" stroke-width="1.5"></line>');
+          parts.push('<line x1="' + pad + '" y1="' + gy + '" x2="' + (pad + cell * 3) + '" y2="' + gy + '" stroke="#E2DDD0" stroke-width="1.5"></line>');
+        }
+
+        const newIds = new Set((chart.newArrowsFromName || []).map(function (a) { return a.id; }));
+        chart.completedArrows.forEach(function (arrow) {
+          const isNew = mode === 'combined' && newIds.has(arrow.id);
+          const p1 = centerOf(arrow.digits[0]);
+          const p3 = centerOf(arrow.digits[2]);
+          const dx = p3.x - p1.x;
+          const dy = p3.y - p1.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const x1 = p1.x - (dx / len) * 6;
+          const y1 = p1.y - (dy / len) * 6;
+          const x2 = p3.x + (dx / len) * 14;
+          const y2 = p3.y + (dy / len) * 14;
+          const strokeCol = isNew ? '#1F6B6B' : '#B8860B';
+          const haloCol = isNew ? 'rgba(31,107,107,0.18)' : 'rgba(184,134,11,0.20)';
+          const marker = isNew ? 'url(#arrowTeal)' : 'url(#arrowGold)';
+
+          parts.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + haloCol + '" stroke-width="9" stroke-linecap="round"></line>');
+          parts.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + strokeCol + '" stroke-width="2.4" stroke-linecap="round" marker-end="' + marker + '"></line>');
+        });
+
+        for (let d = 1; d <= 9; d++) {
+          const c = centerOf(d);
+          const pos = CELL_POSITIONS[d];
+          const cellX = pad + pos.col * cell;
+          const cellY = pad + pos.row * cell;
+          const count = chart.counts[d] || 0;
+          parts.push('<text x="' + (cellX + 9) + '" y="' + (cellY + 16) + '" font-size="10.5" font-weight="600" fill="#9AA5B1" font-family="system-ui, sans-serif">' + d + '</text>');
+
+          if (count > 0) {
+            if (mode === 'combined') {
+              const b = chart.birthCounts[d] || 0;
+              const n = chart.nameCounts[d] || 0;
+              const fill = b > 0 ? '#FBF6E9' : '#EAF5F5';
+              const stroke = b > 0 ? '#E0C579' : '#1F6B6B';
+              parts.push('<circle cx="' + c.x + '" cy="' + (c.y + 3) + '" r="28" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"></circle>');
+              const bStr = b > 0 ? String(d).repeat(Math.min(b, 3)) : '';
+              const nStr = n > 0 ? String(d).repeat(Math.min(n, 3)) : '';
+              if (b > 0 && n > 0) {
+                parts.push('<text x="' + c.x + '" y="' + (c.y + 1) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#2C3E50" font-family="system-ui, sans-serif">' + bStr + (b > 3 ? '+' : '') + '</text>');
+                parts.push('<text x="' + c.x + '" y="' + (c.y + 19) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#1F6B6B" font-family="system-ui, sans-serif">+' + nStr + (n > 3 ? '+' : '') + '</text>');
+              } else {
+                const col = b > 0 ? '#2C3E50' : '#1F6B6B';
+                const disp = String(d).repeat(Math.min(count, 4));
+                parts.push('<text x="' + c.x + '" y="' + (c.y + 10) + '" text-anchor="middle" font-size="' + (count >= 4 ? 17 : 22) + '" font-weight="800" fill="' + col + '" font-family="system-ui, sans-serif">' + disp + (count > 4 ? '+' : '') + '</text>');
+              }
+            } else {
+              const fill = mode === 'name' ? '#EAF5F5' : '#FBF6E9';
+              const stroke = mode === 'name' ? '#79B6B6' : '#E0C579';
+              const tcol = mode === 'name' ? '#1F6B6B' : '#2C3E50';
+              const repeated = String(d).repeat(Math.min(count, 5));
+              const fs = count >= 4 ? 16 : (count === 3 ? 20 : (count === 2 ? 23 : 26));
+              parts.push('<circle cx="' + c.x + '" cy="' + (c.y + 3) + '" r="28" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.4"></circle>');
+              parts.push('<text x="' + c.x + '" y="' + (c.y + 10) + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + tcol + '" font-family="system-ui, sans-serif">' + repeated + (count > 5 ? '+' : '') + '</text>');
+            }
+
+            if (count > 1) {
+              parts.push('<rect x="' + (cellX + cell - 25) + '" y="' + (cellY + 5) + '" width="20" height="16" rx="8" fill="#2C3E50"></rect>');
+              parts.push('<text x="' + (cellX + cell - 15) + '" y="' + (cellY + 16.5) + '" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" font-family="system-ui, sans-serif">×' + count + '</text>');
+            }
+          } else {
+            parts.push('<text x="' + c.x + '" y="' + (c.y + 9) + '" text-anchor="middle" font-size="20" font-weight="600" fill="#D5D0C3" font-family="system-ui, sans-serif">·</text>');
+          }
+        }
+
+        parts.push('</svg>');
+        return parts.join('');
+      }
+
+      /* =====================================================================
+         4. LƯU TRỮ CỤC BỘ (LỊCH SỬ & SMART PLAN)
+         ===================================================================== */
+
+      const HISTORY_KEY = 'than_so_hoc_pythagoras_history_v1';
+      const SMART_KEY = 'than_so_hoc_pythagoras_smart_v2';
+      const MAX_HISTORY = 50;
+
+      function readJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed != null ? parsed : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (err) { /* ignore quota */ }
+      }
+
+      function profileSignature(res) {
+        return [res.normalizedName, res.birthChart.formattedDob, res.yAlwaysVowel ? '1' : '0'].join('|');
+      }
+
+      function loadHistory() {
+        const list = readJson(HISTORY_KEY, []);
+        return Array.isArray(list) ? list : [];
+      }
+
+      function addHistoryEntry(result) {
+        const sig = profileSignature(result);
+        const filtered = loadHistory().filter(function (i) { return i.sig !== sig; });
+        filtered.unshift({
+          id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          sig: sig,
+          rawName: result.rawName,
+          normalizedName: result.normalizedName,
+          day: result.day,
+          month: result.month,
+          year: result.year,
+          dob: result.birthChart.formattedDob,
+          yAlwaysVowel: result.yAlwaysVowel,
+          lifePath: result.indicators.lifePath,
+          destiny: result.indicators.destiny,
+          timestamp: new Date().toISOString()
+        });
+        writeJson(HISTORY_KEY, filtered.slice(0, MAX_HISTORY));
+        renderHistory();
+      }
+
+      function loadSmartPlan(sig) {
+        const map = readJson(SMART_KEY, {});
+        return map[sig] || null;
+      }
+
+      function saveSmartPlan(sig, plan) {
+        const map = readJson(SMART_KEY, {});
+        map[sig] = plan;
+        writeJson(SMART_KEY, map);
+      }
+
+      function deleteSmartPlan(sig) {
+        const map = readJson(SMART_KEY, {});
+        delete map[sig];
+        writeJson(SMART_KEY, map);
+      }
+
+      /* =====================================================================
+         5. TIỆN ÍCH DOM & RENDER TOÀN BỘ 5 TAB
+         ===================================================================== */
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const els = {
+        form: document.getElementById('numerologyForm'),
+        fullName: document.getElementById('fullNameInput'),
+        normalizedPreview: document.getElementById('normalizedPreview'),
+        yToggle: document.getElementById('yAlwaysVowelToggle'),
+        day: document.getElementById('dayInput'),
+        month: document.getElementById('monthInput'),
+        year: document.getElementById('yearInput'),
+        formError: document.getElementById('formError'),
+        formErrorText: document.getElementById('formErrorText'),
+        clearFormBtn: document.getElementById('clearFormBtn'),
+        resultsSection: document.getElementById('resultsSection'),
+        resDisplayName: document.getElementById('resDisplayName'),
+        resNormalized: document.getElementById('resNormalized'),
+        resDob: document.getElementById('resDob'),
+        resYMode: document.getElementById('resYMode'),
+        resCurrentDate: document.getElementById('resCurrentDate'),
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        printBtn: document.getElementById('printBtn'),
+        triangleSvgWrap: document.getElementById('triangleSvgWrap'),
+        triangleLegend: document.getElementById('triangleLegend'),
+        indicatorsGrid: document.getElementById('indicatorsGrid'),
+        extendedGrid: document.getElementById('extendedGrid'),
+        specialLessonsWrap: document.getElementById('specialLessonsWrap'),
+        seedYearBadge: document.getElementById('seedYearBadge'),
+        pyramidSvgWrap: document.getElementById('pyramidSvgWrap'),
+        stagesGrid: document.getElementById('stagesGrid'),
+        personalYearsWrap: document.getElementById('personalYearsWrap'),
+        personalMonthsWrap: document.getElementById('personalMonthsWrap'),
+        personalDaysWrap: document.getElementById('personalDaysWrap'),
+        pdDay: document.getElementById('pdDay'),
+        pdMonth: document.getElementById('pdMonth'),
+        pdYear: document.getElementById('pdYear'),
+        checkPdBtn: document.getElementById('checkPdBtn'),
+        customPdResult: document.getElementById('customPdResult'),
+        chartSvgWrap: document.getElementById('chartSvgWrap'),
+        chartCaption: document.getElementById('chartCaption'),
+        arrowsCount: document.getElementById('arrowsCount'),
+        arrowsList: document.getElementById('arrowsList'),
+        missingPanelTitle: document.getElementById('missingPanelTitle'),
+        missingContent: document.getElementById('missingContent'),
+        compatOverview: document.getElementById('compatOverview'),
+        partnerNumPicker: document.getElementById('partnerNumPicker'),
+        ptDay: document.getElementById('ptDay'),
+        ptMonth: document.getElementById('ptMonth'),
+        ptYear: document.getElementById('ptYear'),
+        checkPartnerDobBtn: document.getElementById('checkPartnerDobBtn'),
+        compatCompareResult: document.getElementById('compatCompareResult'),
+        lifestyleContent: document.getElementById('lifestyleContent'),
+        houseInput: document.getElementById('houseInput'),
+        checkHouseBtn: document.getElementById('checkHouseBtn'),
+        houseResult: document.getElementById('houseResult'),
+        careerOverview: document.getElementById('careerOverview'),
+        actionStepsList: document.getElementById('actionStepsList'),
+        smartForm: document.getElementById('smartForm'),
+        smartGoal: document.getElementById('smartGoal'),
+        smartMeasure: document.getElementById('smartMeasure'),
+        smartAchieve: document.getElementById('smartAchieve'),
+        smartRelevant: document.getElementById('smartRelevant'),
+        smartTime: document.getElementById('smartTime'),
+        smartResHave: document.getElementById('smartResHave'),
+        smartResNeed: document.getElementById('smartResNeed'),
+        clearSmartBtn: document.getElementById('clearSmartBtn'),
+        smartSavedNote: document.getElementById('smartSavedNote'),
+        wordBreakdownWrap: document.getElementById('wordBreakdownWrap'),
+        formulaTableBody: document.getElementById('formulaTableBody'),
+        historyList: document.getElementById('historyList'),
+        historyCount: document.getElementById('historyCount'),
+        historyEmpty: document.getElementById('historyEmpty'),
+        clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+        toast: document.getElementById('toast'),
+        networkStatus: document.getElementById('networkStatus'),
+        networkStatusText: document.getElementById('networkStatusText')
+      };
+
+      let lastResult = null;
+      let activeChartMode = 'birth';
+      let selectedPartnerNum = null;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { els.toast.classList.remove('is-show'); }, 2400);
+      }
+
+      function showError(msg, focusEl) {
+        els.formErrorText.textContent = msg;
+        els.formError.classList.add('is-visible');
+        if (focusEl && typeof focusEl.focus === 'function') {
+          focusEl.classList.add('is-invalid');
+          focusEl.focus();
+        }
+      }
+
+      function clearErrors() {
+        els.formError.classList.remove('is-visible');
+        els.formErrorText.textContent = '';
+        [els.fullName, els.day, els.month, els.year].forEach(function (i) { i.classList.remove('is-invalid'); });
+      }
+
+      function updateNormalizedPreview() {
+        els.normalizedPreview.textContent = normalizeVietnameseName(els.fullName.value) || '—';
+      }
+
+      function switchMainTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-tab') === tabId;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('is-active', panel.id === 'tab-' + tabId);
+        });
+      }
+
+      function renderActiveChart() {
+        if (!lastResult) return;
+        const mode = activeChartMode;
+        const chart = mode === 'birth'
+          ? lastResult.birthChart
+          : (mode === 'name' ? lastResult.nameChart : lastResult.combinedChart);
+
+        els.chartSvgWrap.innerHTML = renderGridChartSvg(chart, mode);
+        if (mode === 'birth') {
+          const dz = lastResult.birthChart.rawString.split('').filter(function (c) { return c !== '0'; }).join(' · ');
+          els.chartCaption.textContent = 'Ngày sinh (bỏ 0): ' + (dz || '—');
+        } else if (mode === 'name') {
+          els.chartCaption.textContent = 'Họ tên chuẩn hóa: ' + lastResult.normalizedName;
+        } else {
+          els.chartCaption.textContent = 'Vàng: từ Ngày sinh · Xanh ngọc: bù đắp từ Họ tên';
+        }
+
+        // Arrows
+        els.arrowsCount.textContent = String(chart.completedArrows.length);
+        const newIds = new Set(((chart.newArrowsFromName) || []).map(function (a) { return a.id; }));
+        if (chart.completedArrows.length) {
+          els.arrowsList.innerHTML = chart.completedArrows.map(function (arrow) {
+            const isNew = mode === 'combined' && newIds.has(arrow.id);
+            return [
+              '<div class="arrow-item' + (isNew ? ' is-new' : '') + '">',
+              '  <div class="arrow-item-title">' + escapeHtml(arrow.name) + ' (' + arrow.id + ')' + (isNew ? ' · Mới từ tên!' : '') + '</div>',
+              '  <p class="arrow-item-desc">' + escapeHtml(arrow.desc) + '</p>',
+              '</div>'
+            ].join('');
+          }).join('');
+        } else {
+          els.arrowsList.innerHTML = '<p class="empty-note">Chưa có mũi tên đầy đủ nối liền 3 ô ở biểu đồ này.</p>';
+        }
+
+        // Missing
+        if (mode === 'combined') {
+          const filled = lastResult.combinedChart.filledByName;
+          const still = lastResult.combinedChart.stillMissing;
+          els.missingPanelTitle.innerHTML = 'Bù đắp từ tên &amp; số còn thiếu (<span id="missingCount">' + still.length + '</span>)';
+          const filledHtml = filled.length
+            ? '<p class="empty-note" style="margin-bottom:6px;"><strong>Họ tên đã bù đắp cho ngày sinh:</strong></p><div class="missing-badges">' + filled.map(function (d) { return '<span class="missing-badge filled">' + d + '</span>'; }).join('') + '</div>'
+            : '';
+          const stillHtml = still.length
+            ? '<p class="empty-note" style="margin:6px 0;"><strong>Vẫn còn thiếu sau khi tổng hợp:</strong></p><div class="missing-badges">' + still.map(function (d) { return '<span class="missing-badge">' + d + '</span>'; }).join('') + '</div><ul class="missing-list">' + still.map(function (d) { return '<li><strong>Số ' + d + ':</strong> ' + escapeHtml(MISSING_DIGIT_DATA[d]) + '</li>'; }).join('') + '</ul>'
+            : '<p class="empty-note">Biểu đồ tổng hợp đã đầy đủ cả 9 chữ số từ 1 đến 9!</p>';
+          els.missingContent.innerHTML = filledHtml + stillHtml;
+        } else {
+          const miss = chart.missingNumbers;
+          els.missingPanelTitle.innerHTML = 'Các con số còn thiếu (<span id="missingCount">' + miss.length + '</span>)';
+          if (miss.length) {
+            els.missingContent.innerHTML = '<div class="missing-badges">' + miss.map(function (d) { return '<span class="missing-badge">' + d + '</span>'; }).join('') + '</div><ul class="missing-list">' + miss.map(function (d) { return '<li><strong>Số ' + d + ':</strong> ' + escapeHtml(MISSING_DIGIT_DATA[d]) + '</li>'; }).join('') + '</ul>';
+          } else {
+            els.missingContent.innerHTML = '<p class="empty-note">Đã hiện diện đầy đủ cả 9 chữ số từ 1 đến 9.</p>';
+          }
+        }
+      }
+
+      function renderPartnerCompare(num) {
+        if (!lastResult || !num) return;
+        selectedPartnerNum = Number(num);
+        document.querySelectorAll('.num-pick-btn').forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-pnum')) === selectedPartnerNum);
+        });
+        const comp = calculateCompatibility(lastResult.indicators.lifePath, selectedPartnerNum);
+        const cls = comp.tierKey === 'natural' ? 'tier-natural' : (comp.tierKey === 'growth' ? 'tier-growth' : '');
+        els.compatCompareResult.innerHTML = [
+          '<div class="compat-result ' + cls + '">',
+          '  <span class="compat-badge">Số ' + comp.a + ' × Số ' + comp.b + ' · ' + escapeHtml(comp.tierLabel) + '</span>',
+          '  <p style="margin:4px 0 6px;font-size:0.89rem;color:var(--ink);">' + escapeHtml(comp.summary) + '</p>',
+          '  <p style="margin:0;font-size:0.85rem;color:var(--ink-soft);"><strong>Gợi ý giao tiếp:</strong> ' + escapeHtml(comp.advice) + '</p>',
+          '</div>'
+        ].join('');
+      }
+
+      function renderSmartFormForProfile(res) {
+        const saved = loadSmartPlan(profileSignature(res));
+        els.smartGoal.value = saved ? saved.goal || '' : '';
+        els.smartMeasure.value = saved ? saved.measure || '' : '';
+        els.smartAchieve.value = saved ? saved.achieve || '' : '';
+        els.smartRelevant.value = saved ? saved.relevant || '' : '';
+        els.smartTime.value = saved ? saved.time || '' : '';
+        els.smartResHave.value = saved ? saved.resHave || '' : '';
+        els.smartResNeed.value = saved ? saved.resNeed || '' : '';
+        els.smartSavedNote.textContent = saved && saved.updatedAt
+          ? 'Đã lưu kế hoạch gần nhất cho hồ sơ này lúc ' + new Date(saved.updatedAt).toLocaleString('vi-VN') + '.'
+          : 'Chưa có kế hoạch SMART được lưu cho hồ sơ này.';
+      }
+
+      function renderResult(result) {
+        lastResult = result;
+        els.resultsSection.classList.add('is-visible');
+
+        const lpData = NUMEROLOGY_DATA[String(result.indicators.lifePath)];
+        const deData = NUMEROLOGY_DATA[String(result.indicators.destiny)];
+        const soData = NUMEROLOGY_DATA[String(result.indicators.soul)];
+
+        // Summary Header
+        els.resDisplayName.textContent = result.rawName;
+        els.resNormalized.textContent = result.normalizedName;
+        els.resDob.textContent = result.birthChart.formattedDob + ' (' + result.currentAge + ' tuổi)';
+        els.resYMode.textContent = result.yAlwaysVowel ? 'Luôn là nguyên âm' : 'Mặc định';
+        els.resCurrentDate.textContent = String(result.refDate.day).padStart(2, '0') + '/' + String(result.refDate.month).padStart(2, '0') + '/' + result.refDate.year;
+
+        // TAB 1: Golden Triangle
+        els.triangleSvgWrap.innerHTML = renderTriangleSvg(result);
+        els.triangleLegend.innerHTML = [
+          '<div class="tri-item"><div class="tri-badge">' + result.indicators.lifePath + '</div><div><h4>Đường đời ' + result.indicators.lifePath + ' — ' + escapeHtml(lpData.title) + '</h4><p>Bài học lớn và con đường phát triển xuyên suốt cuộc đời.</p></div></div>',
+          '<div class="tri-item"><div class="tri-badge">' + result.indicators.destiny + '</div><div><h4>Sứ mệnh ' + result.indicators.destiny + ' — ' + escapeHtml(deData.title) + '</h4><p>Vai trò, công việc và giá trị bạn đóng góp ra bên ngoài.</p></div></div>',
+          '<div class="tri-item"><div class="tri-badge" style="background:var(--teal);">' + result.indicators.soul + '</div><div><h4>Linh hồn ' + result.indicators.soul + ' — ' + escapeHtml(soData.title) + '</h4><p>Khát khao sâu thẳm và động lực khiến bạn thấy bình an, mãn nguyện.</p></div></div>',
+          '<div class="tri-item"><div class="tri-badge gold">' + result.extended.bridgeLifeDestiny + '</div><div><h4>Liên kết Đường đời – Sứ mệnh (' + result.extended.bridgeLifeDestiny + ')</h4><p>' + escapeHtml(BRIDGE_DATA[result.extended.bridgeLifeDestiny]) + '</p></div></div>'
+        ].join('');
+
+        // TAB 1: 6 Core Indicators
+        els.indicatorsGrid.innerHTML = INDICATOR_META.map(function (meta) {
+          const val = result.indicators[meta.key];
+          const data = NUMEROLOGY_DATA[String(val)];
+          const isMaster = MASTER_NUMBERS.has(val);
+          const headingLabel = meta.key === 'personalYear' ? meta.label + ' ' + result.currentYear : meta.label;
+          const keywordsHtml = data.keywords.map(function (kw) { return '<span class="keyword-chip">' + escapeHtml(kw) + '</span>'; }).join('');
+          const yearNote = meta.key === 'personalYear' && data.personalYear
+            ? '<div class="stat-row is-year-note"><strong>Trọng tâm ' + result.currentYear + ':</strong> ' + escapeHtml(data.personalYear) + '</div>'
+            : '';
+
+          return [
+            '<article class="stat-card' + (isMaster ? ' is-master' : '') + '">',
+            '  <div class="stat-head">',
+            '    <div class="stat-label-group">',
+            '      <div class="stat-kicker">' + escapeHtml(meta.kicker) + '</div>',
+            '      <h3 class="stat-name">' + escapeHtml(headingLabel) + '</h3>',
+            '      <p class="stat-title">' + escapeHtml(data.title) + '</p>',
+            '    </div>',
+            '    <div class="num-badge-wrap">',
+            '      <div class="num-badge">' + val + '</div>',
+            isMaster ? '      <span class="master-pill">Số Master</span>' : '',
+            '    </div>',
+            '  </div>',
+            '  <div class="keyword-list">' + keywordsHtml + '</div>',
+            '  <div class="stat-body">',
+            yearNote,
+            '    <div class="stat-row"><strong>Điểm mạnh:</strong> ' + escapeHtml(data.strengths) + '</div>',
+            '    <div class="stat-row"><strong>Cần rèn luyện:</strong> ' + escapeHtml(data.challenges) + '</div>',
+            '    <div class="stat-row"><strong>Gợi ý ứng dụng:</strong> ' + escapeHtml(data.advice) + '</div>',
+            '  </div>',
+            '</article>'
+          ].join('');
+        }).join('');
+
+        // TAB 1: 10 Extended Indicators
+        const ext = result.extended;
+        const matData = NUMEROLOGY_DATA[String(ext.maturity)];
+        const bdayData = NUMEROLOGY_DATA[String(ext.birthday)];
+        const rtData = NUMEROLOGY_DATA[String(ext.rationalThought)];
+        const balData = NUMEROLOGY_DATA[String(ext.balance)];
+        const hpList = ext.hiddenPassion.numbers.length ? ext.hiddenPassion.numbers.join(', ') : '—';
+        const klList = ext.karmicLessons.length ? ext.karmicLessons.join(', ') : 'Không thiếu số nào';
+
+        els.extendedGrid.innerHTML = [
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Ngày sinh (Năng lực bẩm sinh)</h3><span class="ext-val gold">' + ext.birthday + '</span></div><p class="ext-desc"><strong>' + escapeHtml(bdayData.title) + '.</strong> ' + escapeHtml(bdayData.keywords.join(' · ')) + (result.day !== ext.birthday ? ' (rút gọn từ ngày ' + result.day + ')' : '') + '.</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Trung niên / Trưởng thành</h3><span class="ext-val">' + ext.maturity + '</span></div><p class="ext-desc">' + escapeHtml(matData.maturity) + '</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Liên kết Đường đời – Sứ mệnh</h3><span class="ext-val teal">' + ext.bridgeLifeDestiny + '</span></div><p class="ext-desc">' + escapeHtml(BRIDGE_DATA[ext.bridgeLifeDestiny]) + '</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Liên kết Linh hồn – Nhân cách</h3><span class="ext-val teal">' + ext.bridgeSoulPersonality + '</span></div><p class="ext-desc">' + escapeHtml(BRIDGE_DATA[ext.bridgeSoulPersonality]) + '</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Tư duy lý trí</h3><span class="ext-val">' + ext.rationalThought + '</span></div><p class="ext-desc">Cách bạn phân tích &amp; ra quyết định thiên về nét số ' + ext.rationalThought + ' (' + escapeHtml(rtData.keywords.slice(0, 3).join(', ')) + ').</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Sức mạnh tiềm thức</h3><span class="ext-val">' + ext.subconsciousSelf + '</span></div><p class="ext-desc">Đạt ' + ext.subconsciousSelf + '/9 (9 trừ số lượng số thiếu trong họ tên). Càng cao càng phản ứng vững vàng trước biến cố.</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Chỉ số Cân bằng</h3><span class="ext-val">' + ext.balance + '</span></div><p class="ext-desc">Khi đối diện áp lực, bạn thường quay về phẩm chất số ' + ext.balance + ' (' + escapeHtml(balData.keywords.slice(0, 3).join(', ')) + ').</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Đam mê tiềm ẩn</h3><span class="ext-val gold">' + escapeHtml(hpList) + '</span></div><p class="ext-desc">Xuất hiện nhiều nhất trong họ tên (' + ext.hiddenPassion.maxCount + ' lần), phản ánh kỹ năng bạn dễ yêu thích và nổi trội.</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Bài học cuộc đời (Thiếu trong tên)</h3><span class="ext-val slate" style="background:var(--ink-soft);">' + escapeHtml(ext.karmicLessons.length ? ext.karmicLessons.join(',') : '0') + '</span></div><p class="ext-desc">' + escapeHtml(ext.karmicLessons.length ? 'Các số cần chủ động rèn thêm: ' + klList + '.' : 'Họ tên hiện diện đủ cả 9 nhóm năng lượng 1–9.') + '</p></div>',
+          '<div class="ext-card"><div class="ext-head"><h3 class="ext-title">Chỉ số Thế hệ</h3><span class="ext-val">' + ext.generation + '</span></div><p class="ext-desc">Rút gọn từ năm sinh ' + result.year + ', phản ánh tinh thần chung và kỳ vọng xã hội của thế hệ bạn.</p></div>'
+        ].join('');
+
+        // Special pills: Repeated numbers & Karmic growth lessons
+        const repeatedHtml = ext.repeatedNumbers.length
+          ? '<span class="info-pill">Chỉ số lặp: ' + ext.repeatedNumbers.join(', ') + '</span>'
+          : '<span class="info-pill slate">Không có chỉ số lặp</span>';
+        const debtHtml = ext.karmicDebts.length
+          ? ext.karmicDebts.map(function (db) {
+              const kd = KARMIC_DEBT_DATA[db.code];
+              return '<div class="arrow-item" style="margin-top:8px;"><div class="arrow-item-title">' + escapeHtml(kd.title) + ' (xuất hiện ở: ' + escapeHtml(db.sources.join(', ')) + ')</div><p class="arrow-item-desc">' + escapeHtml(kd.desc) + '</p></div>';
+            }).join('')
+          : '<p class="empty-note" style="margin-top:6px;">Không xuất hiện điểm rèn luyện đặc biệt (13/4, 14/5, 16/7, 19/1) trong ngày sinh hoặc các bước rút gọn chính.</p>';
+
+        els.specialLessonsWrap.innerHTML = [
+          '<div class="sub-panel">',
+          '  <h3>Dấu ấn lặp lại &amp; bài học rèn luyện đặc biệt</h3>',
+          '  <div class="pill-group">' + repeatedHtml + '</div>',
+          debtHtml,
+          '</div>'
+        ].join('');
+
+        // TAB 2: Pyramid & Stages
+        els.seedYearBadge.innerHTML = '<span class="info-pill teal">Năm gieo hạt: ' + result.seedYear.year + ' (số ' + result.seedYear.number + ')</span>';
+        els.pyramidSvgWrap.innerHTML = renderPyramidSvg(result);
+        els.stagesGrid.innerHTML = result.stages.map(function (st) {
+          const pData = NUMEROLOGY_DATA[String(st.pinnacle)];
+          const cDesc = CHALLENGE_DATA[st.challenge];
+          return [
+            '<div class="stage-card' + (st.isCurrent ? ' is-current' : '') + '">',
+            '  <div class="stage-head">',
+            '    <div>',
+            '      <div class="stage-age">' + escapeHtml(st.ageRange) + (st.isCurrent ? ' · ĐANG Ở CHẶNG NÀY' : '') + '</div>',
+            '      <h3 class="stage-name">' + escapeHtml(st.label) + '</h3>',
+            '    </div>',
+            '    <div class="stage-nums">',
+            '      <span class="stage-num-pill">Vận ' + st.pinnacle + '</span>',
+            '      <span class="stage-num-pill chal">TT ' + st.challenge + '</span>',
+            '    </div>',
+            '  </div>',
+            '  <p class="stage-desc"><strong>Đỉnh cao ' + st.pinnacle + ':</strong> ' + escapeHtml(pData.pinnacle) + '</p>',
+            '  <p class="stage-desc"><strong>Thử thách ' + st.challenge + ':</strong> ' + escapeHtml(cDesc) + '</p>',
+            '</div>'
+          ].join('');
+        }).join('');
+
+        // TAB 2: 5 Personal Years
+        els.personalYearsWrap.innerHTML = result.personalYears.map(function (py) {
+          const d = NUMEROLOGY_DATA[String(py.number)];
+          return [
+            '<div class="cycle-card' + (py.isCurrent ? ' is-now' : '') + '">',
+            '  <div class="cycle-top">',
+            '    <span class="cycle-label">Năm ' + py.year + (py.isCurrent ? ' ★' : '') + '</span>',
+            '    <span class="cycle-num">' + py.number + '</span>',
+            '  </div>',
+            '  <div class="cycle-body"><strong>Chủ đề:</strong> ' + escapeHtml(d.personalYear) + '</div>',
+            '  <div class="cycle-body"><strong>Tài chính &amp; CV:</strong> ' + escapeHtml(d.personalFinance) + '</div>',
+            '</div>'
+          ].join('');
+        }).join('');
+
+        // TAB 2: 6 Personal Months
+        els.personalMonthsWrap.innerHTML = result.personalMonths.map(function (pm) {
+          const d = NUMEROLOGY_DATA[String(pm.number)];
+          return [
+            '<div class="cycle-card' + (pm.isCurrent ? ' is-now' : '') + '">',
+            '  <div class="cycle-top">',
+            '    <span class="cycle-label">' + escapeHtml(pm.label) + (pm.isCurrent ? ' ★' : '') + '</span>',
+            '    <span class="cycle-num">' + pm.number + '</span>',
+            '  </div>',
+            '  <div class="cycle-body">' + escapeHtml(d.personalMonth) + '</div>',
+            '</div>'
+          ].join('');
+        }).join('');
+
+        // TAB 2: Personal Days
+        els.personalDaysWrap.innerHTML = result.personalDays.map(function (pd) {
+          const d = NUMEROLOGY_DATA[String(pd.personalDay)];
+          return [
+            '<div class="cycle-card' + (pd.isCurrent ? ' is-now' : '') + '">',
+            '  <div class="cycle-top">',
+            '    <span class="cycle-label">' + escapeHtml(pd.tag) + ' (' + pd.formatted + ')</span>',
+            '    <span class="cycle-num">' + pd.personalDay + '</span>',
+            '  </div>',
+            '  <div class="cycle-body">' + escapeHtml(d.personalDay) + '</div>',
+            '</div>'
+          ].join('');
+        }).join('');
+        els.pdDay.value = String(result.refDate.day).padStart(2, '0');
+        els.pdMonth.value = String(result.refDate.month).padStart(2, '0');
+        els.pdYear.value = String(result.refDate.year);
+
+        // TAB 3: Active 3x3 Chart
+        renderActiveChart();
+
+        // TAB 3: Compatibility Overview
+        const lpCompat = lpData.compat;
+        els.compatOverview.innerHTML = [
+          '<div class="sub-panel" style="background:var(--ok-bg);border-color:var(--ok-border);"><h3>Hợp tự nhiên</h3><div class="pill-group">' + lpCompat.natural.map(function (n) { return '<span class="info-pill teal">Số ' + n + '</span>'; }).join('') + '</div></div>',
+          '<div class="sub-panel" style="background:var(--gold-soft);border-color:var(--gold-border);"><h3>Hợp vừa · Bổ trợ</h3><div class="pill-group">' + lpCompat.balanced.map(function (n) { return '<span class="info-pill">Số ' + n + '</span>'; }).join('') + '</div></div>',
+          '<div class="sub-panel"><h3>Khác biệt · Cần thấu hiểu</h3><div class="pill-group">' + lpCompat.growth.map(function (n) { return '<span class="info-pill slate">Số ' + n + '</span>'; }).join('') + '</div></div>'
+        ].join('');
+
+        els.partnerNumPicker.innerHTML = ALL_CORE_NUMS.map(function (n) {
+          return '<button type="button" class="num-pick-btn' + (selectedPartnerNum === n ? ' is-active' : '') + '" data-pnum="' + n + '">' + n + '</button>';
+        }).join('');
+        renderPartnerCompare(selectedPartnerNum || lpCompat.natural[0]);
+
+        // TAB 3: Lifestyle
+        els.lifestyleContent.innerHTML = [
+          '<div class="sub-panel"><h3>Bảng màu &amp; phong cách tham khảo</h3><p class="ext-desc"><strong>Màu chủ đạo:</strong> ' + escapeHtml(lpData.lifestyle.colorsMain) + '</p><p class="ext-desc" style="margin-top:5px;"><strong>Màu phối cân bằng:</strong> ' + escapeHtml(lpData.lifestyle.colorsAccent) + '</p></div>',
+          '<div class="sub-panel"><h3>Gợi ý chăm sóc sức khỏe &amp; cân bằng</h3><p class="ext-desc">' + escapeHtml(lpData.lifestyle.wellnessNote) + '</p></div>'
+        ].join('');
+
+        // TAB 4: Career & 5 Action Steps
+        els.careerOverview.innerHTML = [
+          '<div class="sub-panel"><h3>Lĩnh vực phù hợp (Đường đời ' + result.indicators.lifePath + ')</h3><p class="ext-desc">' + escapeHtml(lpData.career.fields) + '</p><p class="ext-desc" style="margin-top:6px;"><strong>Môi trường lý tưởng:</strong> ' + escapeHtml(lpData.career.environment) + '</p></div>',
+          '<div class="sub-panel" style="background:var(--gold-soft);border-color:var(--gold-border);"><h3>Gợi ý kết hợp Sứ mệnh ' + result.indicators.destiny + '</h3><p class="ext-desc">' + escapeHtml(deData.career.fields) + '</p><p class="ext-desc" style="margin-top:6px;"><strong>Trọng tâm tạo giá trị:</strong> ' + escapeHtml(deData.advice) + '</p></div>'
+        ].join('');
+        els.actionStepsList.innerHTML = lpData.career.actionSteps.map(function (step, idx) {
+          return '<li class="step-item"><span class="step-idx">' + (idx + 1) + '</span><span class="step-text">' + escapeHtml(step) + '</span></li>';
+        }).join('');
+        renderSmartFormForProfile(result);
+
+        // TAB 5: Detailed Breakdown
+        els.wordBreakdownWrap.innerHTML = result.wordBreakdown.map(function (wb) {
+          const tiles = wb.letters.map(function (lt) {
+            const cls = ['letter-tile', lt.isVowel ? 'is-vowel' : 'is-consonant', lt.isY ? 'is-y' : ''].filter(Boolean).join(' ');
+            return '<div class="' + cls + '"><span class="lt-char">' + lt.char + '</span><span class="lt-val">' + lt.value + '</span><span class="lt-kind">' + (lt.isVowel ? 'N.âm' : 'P.âm') + '</span></div>';
+          }).join('');
+          return [
+            '<div class="word-box">',
+            '  <div class="word-box-head"><span class="word-name">' + escapeHtml(wb.word) + '</span><span class="word-totals">Tổng: <strong>' + wb.rawTotal + '→' + wb.reducedTotal + '</strong> · Nguyên âm: <strong>' + wb.rawVowels + '→' + wb.reducedVowels + '</strong> · Phụ âm: <strong>' + wb.rawConsonants + '→' + wb.reducedConsonants + '</strong></span></div>',
+            '  <div class="letter-grid">' + tiles + '</div>',
+            '</div>'
+          ].join('');
+        }).join('');
+
+        const formulaRows = [
+          ['Đường đời (Chủ đạo)', result.steps.lifePath.text, result.indicators.lifePath],
+          ['Sứ mệnh', result.steps.destiny.text, result.indicators.destiny],
+          ['Linh hồn (Nguyên âm)', result.steps.soul.text, result.indicators.soul],
+          ['Nhân cách (Phụ âm)', result.steps.personality.text, result.indicators.personality],
+          ['Thái độ', result.steps.attitude.text, result.indicators.attitude],
+          ['Năm cá nhân ' + result.currentYear, result.steps.personalYear.text, result.indicators.personalYear],
+          ['Ngày sinh', result.steps.birthday.text, result.extended.birthday],
+          ['Trung niên / Trưởng thành', result.steps.maturity.text, result.extended.maturity],
+          ['Liên kết ĐĐ – SM', result.steps.bridgeLifeDestiny.text, result.extended.bridgeLifeDestiny],
+          ['Liên kết LH – NC', result.steps.bridgeSoulPersonality.text, result.extended.bridgeSoulPersonality],
+          ['Tư duy lý trí', result.steps.rationalThought.text, result.extended.rationalThought],
+          ['Sức mạnh tiềm thức', result.steps.subconsciousSelf.text, result.extended.subconsciousSelf],
+          ['Cân bằng', result.steps.balance.text, result.extended.balance],
+          ['Thế hệ', result.steps.generation.text, result.extended.generation],
+          ['Năm gieo hạt (' + result.seedYear.year + ')', result.steps.seedYear.text, result.seedYear.number],
+          ['4 Chặng đỉnh cao', result.steps.pinnacles.text, result.pinnacles.join('-')],
+          ['4 Thử thách', result.steps.challenges.text, result.challenges.join('-')]
+        ];
+
+        els.formulaTableBody.innerHTML = formulaRows.map(function (r) {
+          return '<tr><td><strong>' + escapeHtml(r[0]) + '</strong></td><td class="formula-expr">' + escapeHtml(r[1]) + '</td><td class="formula-result">' + escapeHtml(String(r[2])) + '</td></tr>';
+        }).join('');
+      }
+
+      function renderHistory() {
+        const list = loadHistory();
+        els.historyCount.textContent = String(list.length);
+        els.clearHistoryBtn.hidden = list.length === 0;
+        els.historyEmpty.hidden = list.length > 0;
+
+        if (!list.length) {
+          els.historyList.innerHTML = '';
+          return;
+        }
+        els.historyList.innerHTML = list.map(function (item) {
+          return [
+            '<li class="history-item">',
+            '  <button type="button" class="history-open-btn" data-open-id="' + escapeHtml(item.id) + '">',
+            '    <div class="history-info">',
+            '      <div class="history-name">' + escapeHtml(item.rawName) + '</div>',
+            '      <div class="history-sub">' + escapeHtml(item.dob) + ' · ' + escapeHtml(item.normalizedName) + ' · ' + (item.yAlwaysVowel ? 'Y nguyên âm' : 'Y mặc định') + '</div>',
+            '    </div>',
+            '    <span class="history-pill">ĐĐ ' + item.lifePath + ' · SM ' + item.destiny + '</span>',
+            '  </button>',
+            '  <button type="button" class="history-del-btn" data-del-id="' + escapeHtml(item.id) + '" aria-label="Xóa hồ sơ ' + escapeHtml(item.rawName) + '">',
+            '    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+            '  </button>',
+            '</li>'
+          ].join('');
+        }).join('');
+      }
+
+      function executeCalculation(options) {
+        const opts = options || {};
+        clearErrors();
+        const rawName = els.fullName.value.trim();
+        const normalized = normalizeVietnameseName(rawName);
+        if (!rawName || !normalized) {
+          showError('Vui lòng nhập họ và tên khai sinh hợp lệ.', els.fullName);
+          return false;
+        }
+        const dateCheck = validateDate(els.day.value, els.month.value, els.year.value);
+        if (!dateCheck.valid) {
+          let focusField = els.day;
+          if (dateCheck.error.indexOf('Năm') !== -1) focusField = els.year;
+          else if (dateCheck.error.indexOf('Tháng') !== -1) focusField = els.month;
+          showError(dateCheck.error, focusField);
+          return false;
+        }
+
+        const result = calculateNumerology(rawName, dateCheck.day, dateCheck.month, dateCheck.year, els.yToggle.checked);
+        renderResult(result);
+        if (opts.save !== false) addHistoryEntry(result);
+        if (opts.scroll) els.resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return true;
+      }
+
+      /* =====================================================================
+         6. SỰ KIỆN TƯƠNG TÁC
+         ===================================================================== */
+
+      els.fullName.addEventListener('input', function () {
+        els.fullName.classList.remove('is-invalid');
+        updateNormalizedPreview();
+      });
+
+      [
+        { el: els.day, max: 2, next: els.month },
+        { el: els.month, max: 2, next: els.year },
+        { el: els.year, max: 4, next: null }
+      ].forEach(function (cfg) {
+        cfg.el.addEventListener('input', function () {
+          cfg.el.classList.remove('is-invalid');
+          const d = cfg.el.value.replace(/\D+/g, '').slice(0, cfg.max);
+          if (cfg.el.value !== d) cfg.el.value = d;
+          if (cfg.next && d.length === cfg.max) cfg.next.focus();
+        });
+      });
+
+      els.yToggle.addEventListener('change', function () {
+        if (lastResult) {
+          executeCalculation({ save: false, scroll: false });
+          showToast(els.yToggle.checked ? 'Đã bật: luôn tính chữ Y là nguyên âm' : 'Đã chuyển về quy ước chữ Y mặc định');
+        }
+      });
+
+      els.form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        executeCalculation({ save: true, scroll: true });
+      });
+
+      els.clearFormBtn.addEventListener('click', function () {
+        clearErrors();
+        els.fullName.value = '';
+        els.day.value = '';
+        els.month.value = '';
+        els.year.value = '';
+        els.yToggle.checked = false;
+        updateNormalizedPreview();
+        lastResult = null;
+        els.resultsSection.classList.remove('is-visible');
+        els.fullName.focus();
+      });
+
+      const SAMPLES = {
+        tuc: { name: 'Nguyễn Tiến Túc', day: '29', month: '01', year: '1982', y: false },
+        anh: { name: 'Nguyễn Đức Anh', day: '14', month: '05', year: '1990', y: false },
+        vy: { name: 'Đặng Thúy Vy', day: '29', month: '02', year: '2000', y: false }
+      };
+      document.querySelectorAll('[data-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const s = SAMPLES[btn.getAttribute('data-sample')];
+          if (!s) return;
+          els.fullName.value = s.name;
+          els.day.value = s.day;
+          els.month.value = s.month;
+          els.year.value = s.year;
+          els.yToggle.checked = s.y;
+          updateNormalizedPreview();
+          executeCalculation({ save: true, scroll: true });
+        });
+      });
+
+      // Main 5-Tab Bar
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchMainTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // 3-Chart Switcher
+      document.querySelectorAll('[data-chart-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeChartMode = btn.getAttribute('data-chart-mode');
+          document.querySelectorAll('[data-chart-mode]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderActiveChart();
+        });
+      });
+
+      // Custom Personal Day lookup
+      els.checkPdBtn.addEventListener('click', function () {
+        if (!lastResult) return;
+        const dc = validateDate(els.pdDay.value, els.pdMonth.value, els.pdYear.value);
+        if (!dc.valid) {
+          els.customPdResult.innerHTML = '<p style="color:var(--error);font-size:0.86rem;margin:0;">' + escapeHtml(dc.error) + '</p>';
+          return;
+        }
+        const info = calculatePersonalDay(lastResult.day, lastResult.month, dc.day, dc.month, dc.year);
+        const pdData = NUMEROLOGY_DATA[String(info.personalDay)];
+        els.customPdResult.innerHTML = '<div class="cycle-card is-now"><div class="cycle-top"><span class="cycle-label">Ngày ' + info.formatted + ' (Năm CN ' + info.personalYear + ' · Tháng CN ' + info.personalMonth + ')</span><span class="cycle-num">' + info.personalDay + '</span></div><div class="cycle-body">' + escapeHtml(pdData.personalDay) + '</div></div>';
+      });
+
+      // Partner Compatibility Picker & DOB
+      els.partnerNumPicker.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-pnum]');
+        if (btn) renderPartnerCompare(Number(btn.getAttribute('data-pnum')));
+      });
+
+      els.checkPartnerDobBtn.addEventListener('click', function () {
+        const dc = validateDate(els.ptDay.value, els.ptMonth.value, els.ptYear.value);
+        if (!dc.valid) {
+          els.compatCompareResult.innerHTML = '<p style="color:var(--error);font-size:0.86rem;margin-top:8px;">' + escapeHtml(dc.error) + '</p>';
+          return;
+        }
+        const lpB = reduceNum(reduceNum(dc.day, false) + reduceNum(dc.month, false) + reduceNum(dc.year, false), true);
+        renderPartnerCompare(lpB);
+      });
+
+      // House Number Checker
+      els.checkHouseBtn.addEventListener('click', function () {
+        const res = calculateHouseNumber(els.houseInput.value);
+        if (!res) {
+          els.houseResult.innerHTML = '<p style="color:var(--error);font-size:0.86rem;margin:0;">Vui lòng nhập số nhà hoặc ký hiệu phòng hợp lệ (vd: 29B, 142, P508).</p>';
+          return;
+        }
+        els.houseResult.innerHTML = '<div class="arrow-item" style="border-color:var(--teal-border);background:var(--teal-soft);"><div class="arrow-item-title" style="color:var(--teal);">' + escapeHtml(res.data.title) + ' — Tổng ' + res.sum + ' → ' + res.reduced + '</div><p class="arrow-item-desc">' + escapeHtml(res.data.desc) + ' <span style="opacity:0.8;">(Quy đổi: ' + escapeHtml(res.tokens.join(' + ')) + ')</span></p></div>';
+      });
+
+      // SMART Plan Save/Clear
+      els.smartForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!lastResult) return;
+        const plan = {
+          goal: els.smartGoal.value.trim(),
+          measure: els.smartMeasure.value.trim(),
+          achieve: els.smartAchieve.value.trim(),
+          relevant: els.smartRelevant.value.trim(),
+          time: els.smartTime.value.trim(),
+          resHave: els.smartResHave.value.trim(),
+          resNeed: els.smartResNeed.value.trim(),
+          updatedAt: new Date().toISOString()
+        };
+        saveSmartPlan(profileSignature(lastResult), plan);
+        els.smartSavedNote.textContent = 'Đã lưu kế hoạch SMART offline lúc ' + new Date(plan.updatedAt).toLocaleString('vi-VN') + '.';
+        showToast('Đã lưu kế hoạch mục tiêu SMART 90 ngày');
+      });
+
+      els.clearSmartBtn.addEventListener('click', function () {
+        if (!lastResult) return;
+        deleteSmartPlan(profileSignature(lastResult));
+        renderSmartFormForProfile(lastResult);
+        showToast('Đã xóa kế hoạch SMART của hồ sơ này');
+      });
+
+      // History events
+      els.historyList.addEventListener('click', function (e) {
+        const openBtn = e.target.closest('[data-open-id]');
+        if (openBtn) {
+          const entry = loadHistory().find(function (i) { return i.id === openBtn.getAttribute('data-open-id'); });
+          if (entry) {
+            els.fullName.value = entry.rawName;
+            els.day.value = String(entry.day).padStart(2, '0');
+            els.month.value = String(entry.month).padStart(2, '0');
+            els.year.value = String(entry.year);
+            els.yToggle.checked = Boolean(entry.yAlwaysVowel);
+            updateNormalizedPreview();
+            executeCalculation({ save: false, scroll: true });
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-id]');
+        if (delBtn) {
+          const next = loadHistory().filter(function (i) { return i.id !== delBtn.getAttribute('data-del-id'); });
+          writeJson(HISTORY_KEY, next);
+          renderHistory();
+          showToast('Đã xóa mục khỏi lịch sử');
+        }
+      });
+
+      let confirmClearTimer = null;
+      els.clearHistoryBtn.addEventListener('click', function () {
+        if (els.clearHistoryBtn.getAttribute('data-confirm') === '1') {
+          clearTimeout(confirmClearTimer);
+          els.clearHistoryBtn.removeAttribute('data-confirm');
+          els.clearHistoryBtn.textContent = 'Xóa toàn bộ';
+          writeJson(HISTORY_KEY, []);
+          renderHistory();
+          showToast('Đã xóa toàn bộ lịch sử tra cứu');
+          return;
+        }
+        els.clearHistoryBtn.setAttribute('data-confirm', '1');
+        els.clearHistoryBtn.textContent = 'Nhấn lần nữa để xóa';
+        confirmClearTimer = setTimeout(function () {
+          els.clearHistoryBtn.removeAttribute('data-confirm');
+          els.clearHistoryBtn.textContent = 'Xóa toàn bộ';
+        }, 3500);
+      });
+
+      // Copy full summary
+      els.copySummaryBtn.addEventListener('click', function () {
+        if (!lastResult) return;
+        const r = lastResult;
+        const text = [
+          'BẢN ĐỒ THẦN SỐ HỌC PYTHAGORAS (V2.0)',
+          'Họ tên: ' + r.rawName + ' (' + r.normalizedName + ')',
+          'Ngày sinh: ' + r.birthChart.formattedDob + ' (' + r.currentAge + ' tuổi)',
+          'Chế độ chữ Y: ' + (r.yAlwaysVowel ? 'Luôn là nguyên âm' : 'Mặc định'),
+          '—',
+          'Đường đời: ' + r.indicators.lifePath + ' | Sứ mệnh: ' + r.indicators.destiny + ' | Linh hồn: ' + r.indicators.soul,
+          'Nhân cách: ' + r.indicators.personality + ' | Thái độ: ' + r.indicators.attitude + ' | Trung niên: ' + r.extended.maturity,
+          'Ngày sinh: ' + r.extended.birthday + ' | Liên kết ĐĐ-SM: ' + r.extended.bridgeLifeDestiny + ' | Liên kết LH-NC: ' + r.extended.bridgeSoulPersonality,
+          'Tư duy lý trí: ' + r.extended.rationalThought + ' | Tiềm thức: ' + r.extended.subconsciousSelf + ' | Cân bằng: ' + r.extended.balance + ' | Đam mê: ' + (r.extended.hiddenPassion.numbers.join(', ') || '—'),
+          'Bài học thiếu trong tên: ' + (r.extended.karmicLessons.join(', ') || 'Không có') + ' | Chỉ số lặp: ' + (r.extended.repeatedNumbers.join(', ') || 'Không có'),
+          'Năm gieo hạt: ' + r.seedYear.year + ' (số ' + r.seedYear.number + ')',
+          '4 Chặng đỉnh cao: ' + r.pinnacles.join(' - ') + ' (mốc tuổi: ' + r.stageEndAges.join(', ') + ')',
+          '4 Thử thách: ' + r.challenges.join(' - '),
+          '5 Năm cá nhân (' + r.personalYears.map(function (x) { return x.year + ':' + x.number; }).join(', ') + ')',
+          '6 Tháng cá nhân: ' + r.personalMonths.map(function (x) { return x.month + '/' + x.year + ':' + x.number; }).join(', '),
+          '—',
+          'Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507'
+        ].join('\n');
+
+        function fallbackCopy() {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('Đã sao chép tóm tắt bản đồ'); }
+          catch (err) { showToast('Không thể sao chép tự động'); }
+          document.body.removeChild(ta);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast('Đã sao chép tóm tắt bản đồ'); }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      els.printBtn.addEventListener('click', function () { window.print(); });
+
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      if (copyPhoneBtn) {
+        copyPhoneBtn.addEventListener('click', function () {
+          const phone = '0375150507';
+          function fallbackCopyPhone() {
+            const ta = document.createElement('textarea');
+            ta.value = phone; ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('Đã sao chép SĐT: ' + phone); }
+            catch (err) { showToast('Không thể sao chép tự động'); }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(phone).then(function () { showToast('Đã sao chép SĐT: ' + phone); }).catch(fallbackCopyPhone);
+          } else {
+            fallbackCopyPhone();
+          }
+        });
+      }
+
+      function updateNetworkPill() {
+        const isOnline = navigator.onLine !== false;
+        els.networkStatus.classList.toggle('is-offline', !isOnline);
+        els.networkStatusText.textContent = isOnline ? 'Sẵn sàng offline' : 'Đang chạy offline';
+      }
+      window.addEventListener('online', updateNetworkPill);
+      window.addEventListener('offline', updateNetworkPill);
+      updateNetworkPill();
+      renderHistory();
+
+      // Expose pure engine for automated verification
+      window.NumerologyEngine = {
+        PYTHAGORAS_MAP: PYTHAGORAS_MAP,
+        ARROW_DEFINITIONS: ARROW_DEFINITIONS,
+        NUMEROLOGY_DATA: NUMEROLOGY_DATA,
+        CHALLENGE_DATA: CHALLENGE_DATA,
+        BRIDGE_DATA: BRIDGE_DATA,
+        KARMIC_DEBT_DATA: KARMIC_DEBT_DATA,
+        HOUSE_DATA: HOUSE_DATA,
+        MISSING_DIGIT_DATA: MISSING_DIGIT_DATA,
+        normalizeVietnameseName: normalizeVietnameseName,
+        isVowelInWord: isVowelInWord,
+        reduceNum: reduceNum,
+        validateDate: validateDate,
+        buildBirthChart: buildBirthChart,
+        buildNameChart: buildNameChart,
+        buildCombinedChart: buildCombinedChart,
+        calculatePersonalDay: calculatePersonalDay,
+        calculateCompatibility: calculateCompatibility,
+        calculateHouseNumber: calculateHouseNumber,
+        calculateNumerology: calculateNumerology
+      };
+
+      // Safe Service Worker registration
+      if (
+        'serviceWorker' in navigator &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
