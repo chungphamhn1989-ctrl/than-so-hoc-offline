@@ -1,7 +1,7 @@
 {
-  "name": "Tra Cứu Thần Số Học Pythagoras Offline",
+  "name": "Bản Đồ Thần Số Học Pythagoras Offline V2.0",
   "short_name": "Thần Số Học",
-  "description": "Ứng dụng tra cứu Thần số học Pythagoras chuẩn tiếng Việt, chạy offline 100% trên Windows 11, Android và iOS.",
+  "description": "Bản đồ cuộc đời Thần số học Pythagoras chuẩn tiếng Việt V2.0 — Tam giác vàng, 16 chỉ số, 4 chặng vận trình, 3 biểu đồ, tương hợp và mục tiêu SMART. Chạy offline 100%.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
