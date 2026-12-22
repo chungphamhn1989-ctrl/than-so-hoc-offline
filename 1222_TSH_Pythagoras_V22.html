@@ -5908,8 +5908,56 @@
         invCloseBtn.addEventListener('click', function () { inviteBanner.classList.remove('is-visible'); });
       }
 
-      /* ----- 8.7 Multi-Modal Web Speech TTS (Vietnamese vi-VN) ----- */
+      /* ----- 8.7 Multi-Modal Web Speech TTS (Vietnamese vi-VN, Resilient V2.2.1) ----- */
       let activeTtsBtn = null;
+      let ttsSessionId = 0;
+      let activeUtterance = null;
+      let ttsChunks = [];
+      let ttsChunkIndex = 0;
+      let ttsStartTimer = null;
+      let ttsDelayTimer = null;
+      let cachedTtsVoices = [];
+
+      function getSpeechSynth() {
+        if (typeof window === 'undefined' || !window.speechSynthesis) return null;
+        return window.speechSynthesis;
+      }
+
+      function refreshTtsVoices() {
+        const synth = getSpeechSynth();
+        if (!synth || typeof synth.getVoices !== 'function') return cachedTtsVoices;
+        try {
+          const list = synth.getVoices();
+          if (Array.isArray(list) && list.length > 0) {
+            cachedTtsVoices = list.slice();
+          }
+        } catch (err) {}
+        return cachedTtsVoices;
+      }
+
+      (function initTtsVoices() {
+        const synth = getSpeechSynth();
+        if (!synth) return;
+        refreshTtsVoices();
+        try {
+          if (typeof synth.addEventListener === 'function') {
+            synth.addEventListener('voiceschanged', refreshTtsVoices);
+          } else if ('onvoiceschanged' in synth) {
+            synth.onvoiceschanged = refreshTtsVoices;
+          }
+        } catch (err) {}
+      })();
+
+      function clearTtsTimers() {
+        if (ttsStartTimer !== null) {
+          clearTimeout(ttsStartTimer);
+          ttsStartTimer = null;
+        }
+        if (ttsDelayTimer !== null) {
+          clearTimeout(ttsDelayTimer);
+          ttsDelayTimer = null;
+        }
+      }
 
       function setTtsBtnVisual(btn, speaking) {
         if (!btn) return;
@@ -5922,9 +5970,15 @@
       }
 
       function ttsStop() {
+        ttsSessionId += 1;
+        clearTtsTimers();
+        ttsChunks = [];
+        ttsChunkIndex = 0;
+        activeUtterance = null;
+        const synth = getSpeechSynth();
         try {
-          if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') {
-            window.speechSynthesis.cancel();
+          if (synth && (synth.speaking || synth.pending || synth.paused) && typeof synth.cancel === 'function') {
+            synth.cancel();
           }
         } catch (err) {}
         if (activeTtsBtn) {
@@ -5933,42 +5987,301 @@
         }
       }
 
-      function ttsPickViVoice() {
+      function isVietnameseVoice(v) {
+        if (!v) return false;
+        const lang = String(v.lang || '');
+        const name = String(v.name || '');
+        return /^vi([-_]|$)/i.test(lang) || /vietnam|tiếng việt|hoaimy|namminh|linh/i.test(name);
+      }
+
+      function rankVietnameseVoice(v) {
+        const name = String(v.name || '').toLowerCase();
+        const lang = String(v.lang || '');
+        let score = 0;
+        if (/natural|hoaimy|linh|google tiếng việt|google vietnamese/i.test(name)) score += 30;
+        if (/^vi([-_])?vn$/i.test(lang)) score += 15;
+        else if (/^vi/i.test(lang)) score += 8;
+        if (v.localService) score += 2;
+        return score;
+      }
+
+      function ttsPickViVoice(preferLocalOnly) {
         try {
-          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          return voices.find(function (v) { return /^vi(-|_)?VN$/i.test(v.lang); })
-            || voices.find(function (v) { return /^vi/i.test(v.lang); })
-            || null;
-        } catch (err) { return null; }
+          const voices = refreshTtsVoices();
+          const viVoices = (voices || []).filter(isVietnameseVoice);
+          if (!viVoices.length) return null;
+
+          const isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+          if (preferLocalOnly === true) {
+            const localVi = viVoices.filter(function (v) { return Boolean(v.localService); });
+            if (!localVi.length) return null;
+            localVi.sort(function (a, b) { return rankVietnameseVoice(b) - rankVietnameseVoice(a); });
+            return localVi[0];
+          }
+
+          if (isOffline) {
+            const localVi = viVoices.filter(function (v) { return Boolean(v.localService); });
+            const pool = localVi.length ? localVi : viVoices;
+            pool.sort(function (a, b) { return rankVietnameseVoice(b) - rankVietnameseVoice(a); });
+            return pool[0];
+          }
+
+          viVoices.sort(function (a, b) { return rankVietnameseVoice(b) - rankVietnameseVoice(a); });
+          return viVoices[0];
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function prepareTtsText(text) {
+        return String(text || '')
+          .replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g, function (_, d, m, y) {
+            return 'ngày ' + Number(d) + ' tháng ' + Number(m) + ' năm ' + y;
+          })
+          .replace(/[•·|—–→]+/g, ', ')
+          .replace(/×/g, ' nhân ')
+          .replace(/\*\*|__|`+|#+/g, '')
+          .replace(/\s*,\s*,+/g, ', ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function pushLongPiece(out, piece, maxLen) {
+        const clean = piece.trim();
+        if (!clean) return;
+        if (clean.length <= maxLen) {
+          out.push(clean);
+          return;
+        }
+        const words = clean.split(/\s+/);
+        let cur = '';
+        for (let i = 0; i < words.length; i++) {
+          const w = words[i];
+          if (!w) continue;
+          if (w.length > maxLen) {
+            if (cur) { out.push(cur); cur = ''; }
+            for (let k = 0; k < w.length; k += maxLen) {
+              out.push(w.slice(k, k + maxLen));
+            }
+            continue;
+          }
+          const cand = cur ? (cur + ' ' + w) : w;
+          if (cand.length <= maxLen) {
+            cur = cand;
+          } else {
+            if (cur) out.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) out.push(cur);
+      }
+
+      function splitTextForTts(text, maxLen) {
+        const limit = (typeof maxLen === 'number' && maxLen >= 40) ? maxLen : 165;
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        const rawSentences = (clean.match(/[^.!?;\n]+[.!?;\n]*/g) || [clean]).map(function (s) {
+          return s.replace(/[.!?;\n]+$/g, '').trim();
+        }).filter(Boolean);
+        const chunks = [];
+        for (let i = 0; i < rawSentences.length; i++) {
+          const sent = rawSentences[i];
+          if (sent.length <= limit) {
+            chunks.push(sent);
+            continue;
+          }
+          const clauses = (sent.match(/[^,:]+[,:]*/g) || [sent]).map(function (c) {
+            return c.trim();
+          }).filter(Boolean);
+          let buf = '';
+          for (let j = 0; j < clauses.length; j++) {
+            const cl = clauses[j];
+            const cand = buf ? (buf + ' ' + cl) : cl;
+            if (cand.length <= limit) {
+              buf = cand;
+            } else {
+              if (buf) { chunks.push(buf); buf = ''; }
+              if (cl.length <= limit) buf = cl;
+              else pushLongPiece(chunks, cl, limit);
+            }
+          }
+          if (buf) chunks.push(buf);
+        }
+        return chunks.filter(Boolean);
+      }
+
+      function explainTtsFailure(errCode) {
+        if (typeof detectInAppBrowser === 'function' && detectInAppBrowser()) {
+          return 'Trình duyệt Zalo/Facebook hạn chế giọng đọc. Hãy mở link bằng Chrome hoặc Safari để nghe mượt nhé!';
+        }
+        if (errCode === 'not-allowed') {
+          return 'Trình duyệt đang chặn âm thanh. Hãy chạm lại nút Nghe hoặc kiểm tra cài đặt âm thanh.';
+        }
+        if (errCode === 'network') {
+          return 'Giọng đọc trực tuyến cần mạng, thiết bị chưa cài giọng tiếng Việt offline.';
+        }
+        if (cachedTtsVoices.length > 0 && !ttsPickViVoice(false)) {
+          return 'Trình duyệt chưa có giọng tiếng Việt. Nên mở bằng Microsoft Edge, Chrome Android hoặc Safari iPhone.';
+        }
+        return 'Không thể phát giọng đọc lúc này. Hãy thử mở bằng Edge, Chrome hoặc Safari.';
       }
 
       function ttsSpeak(text, btn) {
-        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        const clean = prepareTtsText(text);
         if (!clean) return;
         if (btn && activeTtsBtn === btn) {
           ttsStop();
           return;
         }
-        ttsStop();
-        if (typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+        const synth = getSpeechSynth();
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+          ttsStop();
           showToast('Trình duyệt này chưa hỗ trợ giọng đọc tiếng Việt');
           return;
         }
-        try {
-          const utter = new SpeechSynthesisUtterance(clean);
+
+        const wasBusy = Boolean(activeTtsBtn || synth.speaking || synth.pending || synth.paused);
+        ttsStop();
+
+        const sessionId = ++ttsSessionId;
+        activeTtsBtn = btn || null;
+        if (activeTtsBtn) setTtsBtnVisual(activeTtsBtn, true);
+        ttsChunks = splitTextForTts(clean, 165);
+        ttsChunkIndex = 0;
+
+        if (!ttsChunks.length) {
+          ttsStop();
+          return;
+        }
+
+        function speakChunk(idx, retryMode) {
+          if (sessionId !== ttsSessionId) return;
+          if (idx >= ttsChunks.length) {
+            ttsStop();
+            return;
+          }
+          clearTtsTimers();
+          try {
+            if (synth.paused && typeof synth.resume === 'function') {
+              synth.resume();
+            }
+          } catch (err) {}
+
+          const utter = new SpeechSynthesisUtterance(ttsChunks[idx]);
+          activeUtterance = utter;
           utter.lang = 'vi-VN';
           utter.rate = 0.94;
           utter.pitch = 1.0;
-          const viVoice = ttsPickViVoice();
-          if (viVoice) utter.voice = viVoice;
-          activeTtsBtn = btn || null;
-          if (activeTtsBtn) setTtsBtnVisual(activeTtsBtn, true);
-          utter.onend = function () { if (activeTtsBtn === btn) ttsStop(); };
-          utter.onerror = function () { if (activeTtsBtn === btn) ttsStop(); };
-          window.speechSynthesis.speak(utter);
-        } catch (err) {
-          ttsStop();
-          showToast('Không thể phát giọng đọc lúc này');
+          utter.volume = 1.0;
+
+          if (retryMode === 0) {
+            const v0 = ttsPickViVoice(false);
+            if (v0) {
+              utter.voice = v0;
+              utter.lang = v0.lang || 'vi-VN';
+            }
+          } else {
+            const v1 = ttsPickViVoice(true);
+            if (v1) {
+              utter.voice = v1;
+              utter.lang = v1.lang || 'vi-VN';
+            }
+          }
+
+          let started = false;
+          let settled = false;
+
+          function scheduleRetry(errCode) {
+            if (sessionId !== ttsSessionId) return;
+            clearTtsTimers();
+            activeUtterance = null;
+            if (retryMode === 0) {
+              try {
+                if ((synth.speaking || synth.pending) && typeof synth.cancel === 'function') {
+                  synth.cancel();
+                }
+              } catch (err) {}
+              ttsDelayTimer = setTimeout(function () {
+                ttsDelayTimer = null;
+                speakChunk(idx, 1);
+              }, 90);
+            } else {
+              ttsStop();
+              showToast(explainTtsFailure(errCode));
+            }
+          }
+
+          utter.onstart = function () {
+            if (sessionId !== ttsSessionId) return;
+            started = true;
+            if (ttsStartTimer !== null) {
+              clearTimeout(ttsStartTimer);
+              ttsStartTimer = null;
+            }
+          };
+
+          utter.onend = function () {
+            if (sessionId !== ttsSessionId || settled) return;
+            settled = true;
+            if (ttsStartTimer !== null) {
+              clearTimeout(ttsStartTimer);
+              ttsStartTimer = null;
+            }
+            activeUtterance = null;
+            ttsChunkIndex = idx + 1;
+            if (ttsChunkIndex < ttsChunks.length) {
+              speakChunk(ttsChunkIndex, retryMode);
+            } else {
+              ttsStop();
+            }
+          };
+
+          utter.onerror = function (ev) {
+            if (sessionId !== ttsSessionId || settled) return;
+            settled = true;
+            if (ttsStartTimer !== null) {
+              clearTimeout(ttsStartTimer);
+              ttsStartTimer = null;
+            }
+            activeUtterance = null;
+            const errCode = (ev && ev.error) ? String(ev.error) : '';
+            if (errCode === 'canceled' || errCode === 'interrupted') {
+              if (!started && retryMode === 0) {
+                scheduleRetry(errCode);
+              } else {
+                ttsStop();
+              }
+              return;
+            }
+            scheduleRetry(errCode);
+          };
+
+          ttsStartTimer = setTimeout(function () {
+            ttsStartTimer = null;
+            if (sessionId === ttsSessionId && !started && !settled && !synth.speaking) {
+              settled = true;
+              scheduleRetry('timeout');
+            }
+          }, idx === 0 ? 3000 : 4500);
+
+          try {
+            synth.speak(utter);
+          } catch (err) {
+            if (sessionId === ttsSessionId && !settled) {
+              settled = true;
+              clearTtsTimers();
+              scheduleRetry('exception');
+            }
+          }
+        }
+
+        if (!wasBusy) {
+          speakChunk(0, 0);
+        } else {
+          ttsDelayTimer = setTimeout(function () {
+            ttsDelayTimer = null;
+            speakChunk(0, 0);
+          }, 80);
         }
       }
 
@@ -5977,12 +6290,14 @@
         ttsSummaryBtn.addEventListener('click', function () {
           if (!lastResult) return;
           const r = lastResult;
-          const lpD = NUMEROLOGY_DATA[String(r.indicators.lifePath)];
-          const script = 'Tóm tắt bản đồ Thần số học của ' + r.rawName + ', sinh ngày ' + r.birthChart.formattedDob + '. '
-            + 'Đường đời số ' + r.indicators.lifePath + ', ' + lpD.title + '. ' + lpD.strengths + ' '
+          const lpD = NUMEROLOGY_DATA[String(r.indicators.lifePath)] || {};
+          const pyD = NUMEROLOGY_DATA[String(r.indicators.personalYear)] || {};
+          const script = 'Tóm tắt bản đồ Thần số học của ' + r.rawName
+            + ', sinh ngày ' + r.day + ' tháng ' + r.month + ' năm ' + r.year + '. '
+            + 'Đường đời số ' + r.indicators.lifePath + ', ' + (lpD.title || '') + '. ' + (lpD.strengths || '') + ' '
             + 'Sứ mệnh số ' + r.indicators.destiny + '. Linh hồn số ' + r.indicators.soul + '. '
             + 'Nhân cách số ' + r.indicators.personality + '. Thái độ số ' + r.indicators.attitude + '. '
-            + 'Năm cá nhân ' + r.currentYear + ' là số ' + r.indicators.personalYear + '. ' + (NUMEROLOGY_DATA[String(r.indicators.personalYear)].personalYear || '');
+            + 'Năm cá nhân ' + r.currentYear + ' là số ' + r.indicators.personalYear + '. ' + (pyD.personalYear || '');
           ttsSpeak(script, ttsSummaryBtn);
         });
       }
@@ -5993,8 +6308,10 @@
           const card = cardTts.closest('.disclosure-card');
           if (!card) return;
           const title = (card.querySelector('.stat-name, .ext-title') || {}).textContent || '';
+          const subTitle = (card.querySelector('.stat-title') || {}).textContent || '';
           const body = (card.querySelector('.disclosure-body') || {}).textContent || '';
-          ttsSpeak(title + '. ' + body.replace(/Nghe luận giải|Dừng đọc/g, ''), cardTts);
+          const headerPart = subTitle ? (title + '. ' + subTitle) : title;
+          ttsSpeak(headerPart + '. ' + body.replace(/Nghe luận giải|Dừng đọc/g, ''), cardTts);
           return;
         }
         const aiTts = e.target.closest ? e.target.closest('[data-tts-ai]') : null;
@@ -6159,7 +6476,7 @@
         buildInviteDeepLink: buildInviteDeepLink,
         parseDeepLinkState: parseDeepLinkState,
         findUpcomingBirthdays: findUpcomingBirthdays,
-        tts: { speak: ttsSpeak, stop: ttsStop }
+        tts: { speak: ttsSpeak, stop: ttsStop, prepareText: prepareTtsText, splitText: splitTextForTts, pickVoice: ttsPickViVoice }
       };
 
       // Safe Service Worker registration

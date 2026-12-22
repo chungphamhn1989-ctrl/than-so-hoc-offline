@@ -17,3 +17,18 @@ Ngay kiem chung: 2026-12-22T13:09:14.307Z
 ===================================================================
 KET LUAN: TAT CA 4 CONG KIEM CHUNG & 9 TINH NANG V2.2 DAT 100%!
 ===================================================================
+
+-------------------------------------------------------------------
+CAP NHAT KIEM CHUNG V2.2.1 - SUA LOI GIONG DOC WEB SPEECH TTS
+Ngay kiem chung: 2026-12-22
+-------------------------------------------------------------------
+[PASS] TTS-0. Zero-CDN: 0 URL http/https, 0 TODO/FIXME, 0 regex lookbehind (tuong thich Safari iOS < 16.4), byte-equal V22 == index.html, sw.js v2.2.1
+[PASS] TTS-1. First click khong goi cancel() thua, speak dong bo trong user gesture, chia 7 doan <= 165 ky tu, doi ngay dd/mm/yyyy -> chu, reset nut khi xong
+[PASS] TTS-2. Chuyen nut khi dang doc: cancel 1 lan, bo qua onerror='canceled' cu bang ttsSessionId, phat moi sau 80ms
+[PASS] TTS-3. Fallback tu dong khi loi 'network'/'synthesis-failed': thu lai bang giong local vi-VN hoac voice=null + lang='vi-VN'
+[PASS] TTS-4. Zalo/FB In-App Browser timeout/khong co onstart: watchdog reset nut ve trang thai ban dau, hien toast huong dan mo Chrome/Safari
+[PASS] TTS-5. Tu goi resume() khi speechSynthesis.paused === true truoc khi speak()
+[PASS] TTS-6. Bam lai nut dang doc dung gon, khong goi speak() lap
+[PASS] TTS-R. Hoi quy toan hoc (Master 11/22/33, 29/02/2000, Nam ca nhan truoc/sau SN & 1-1->9, chu ky 9 nam 2026-2034, QR 25x25) DAT 100%
+-------------------------------------------------------------------
+
