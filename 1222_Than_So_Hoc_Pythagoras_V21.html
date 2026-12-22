@@ -1655,9 +1655,9 @@
                   <line x1="8" y1="2" x2="8" y2="6"></line>
                   <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
-                Chu kỳ 9 Năm Cá Nhân liên tiếp (1 chu kỳ đầy đủ)
+                Chu kỳ 9 Năm Cá Nhân liên tiếp (từ năm 2026)
               </h2>
-              <p class="card-subtitle">Nhịp phát triển công việc, học hỏi và định hướng tài chính qua trọn 1 chu kỳ 9 năm liên tiếp (chu kỳ hiện tại được đánh dấu vàng).</p>
+              <p class="card-subtitle">Nhịp phát triển công việc, học hỏi và định hướng tài chính qua trọn 1 chu kỳ 9 năm bắt đầu từ năm 2026 theo ngày sinh nhật của người tra cứu (năm hiện tại đánh dấu vàng).</p>
             </div>
           </div>
           <div id="personalYearsWrap" class="grid-3"></div>
@@ -2352,6 +2352,16 @@
         };
       }
 
+      function formatCycleSpan(birthDay, birthMonth, startEffYear) {
+        const dd = String(birthDay).padStart(2, '0');
+        const mm = String(birthMonth).padStart(2, '0');
+        const endDt = new Date(startEffYear + 1, birthMonth - 1, birthDay - 1);
+        const endDd = String(endDt.getDate()).padStart(2, '0');
+        const endMm = String(endDt.getMonth() + 1).padStart(2, '0');
+        const endYr = endDt.getFullYear();
+        return dd + '/' + mm + '/' + startEffYear + ' – ' + endDd + '/' + endMm + '/' + endYr;
+      }
+
       function getPersonalYearInfo(birthDay, birthMonth, targetDay, targetMonth, targetYear) {
         const d = reduceNum(birthDay, false);
         const m = reduceNum(birthMonth, false);
@@ -2359,8 +2369,7 @@
         const isBeforeBirthday = targetMonth < birthMonth || (targetMonth === birthMonth && targetDay < birthDay);
         const effectiveYear = isBeforeBirthday ? (targetYear - 1) : targetYear;
         const personalYear = isBeforeBirthday ? (calendarPy === 1 ? 9 : calendarPy - 1) : calendarPy;
-        const dd = String(birthDay).padStart(2, '0');
-        const mm = String(birthMonth).padStart(2, '0');
+        const shortSpan = formatCycleSpan(birthDay, birthMonth, effectiveYear);
         return {
           d: d,
           m: m,
@@ -2369,8 +2378,8 @@
           isBeforeBirthday: isBeforeBirthday,
           effectiveYear: effectiveYear,
           personalYear: personalYear,
-          cycleLabel: 'Từ SN ' + dd + '/' + mm + '/' + effectiveYear + ' đến trước ' + dd + '/' + mm + '/' + (effectiveYear + 1),
-          shortSpan: dd + '/' + mm + '/' + effectiveYear + ' – ' + dd + '/' + mm + '/' + (effectiveYear + 1)
+          cycleLabel: 'Chu kỳ ' + shortSpan,
+          shortSpan: shortSpan
         };
       }
 
@@ -2649,15 +2658,19 @@
           number: reduceNum(d + m + reduceNum(seedYearVal, false), false)
         };
 
-        // Full 9-year personal cycle starting from current birthday-adjusted cycle
+        // Full 9-year personal cycle starting from 2026 (or activeYear if > 2026), aligned to the profile's birthday cycle
+        const cycleStartYear = Math.max(2026, activeYear);
         const personalYears = [];
         for (let offset = 0; offset < 9; offset++) {
-          const yr = pyInfo.effectiveYear + offset;
+          const yr = cycleStartYear + offset;
+          const infoYr = getPersonalYearInfo(day, month, activeDay, activeMonth, yr);
           personalYears.push({
             year: yr,
-            cycleLabel: birthDd + '/' + birthMm + '/' + yr + ' – ' + birthDd + '/' + birthMm + '/' + (yr + 1),
-            number: reduceNum(d + m + reduceNum(yr, false), false),
-            isCurrent: offset === 0
+            effectiveYear: infoYr.effectiveYear,
+            isBeforeBirthday: infoYr.isBeforeBirthday,
+            cycleLabel: infoYr.shortSpan,
+            number: infoYr.personalYear,
+            isCurrent: yr === activeYear
           });
         }
 
@@ -3929,13 +3942,14 @@
           ].join('');
         }).join('');
 
-        // TAB 2: 5 Personal Years
+        // TAB 2: 9 Personal Years (anchored from 2026)
         els.personalYearsWrap.innerHTML = result.personalYears.map(function (py) {
           const d = NUMEROLOGY_DATA[String(py.number)];
+          const noteSuffix = (py.isCurrent && py.isBeforeBirthday) ? ' · chưa đến SN' : '';
           return [
             '<div class="cycle-card' + (py.isCurrent ? ' is-now' : '') + '">',
             '  <div class="cycle-top">',
-            '    <span class="cycle-label">Chu kỳ ' + py.year + '–' + (py.year + 1) + (py.isCurrent ? ' ★' : '') + '<br><span style="font-size:0.74rem;font-weight:500;color:var(--ink-muted);">' + escapeHtml(py.cycleLabel) + '</span></span>',
+            '    <span class="cycle-label">Năm ' + py.year + (py.isCurrent ? ' ★' : '') + '<br><span style="font-size:0.74rem;font-weight:500;color:var(--ink-muted);">' + escapeHtml(py.cycleLabel + noteSuffix) + '</span></span>',
             '    <span class="cycle-num">' + py.number + '</span>',
             '  </div>',
             '  <div class="cycle-body"><strong>Chủ đề:</strong> ' + escapeHtml(d.personalYear) + '</div>',
