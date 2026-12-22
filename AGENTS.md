@@ -36,5 +36,5 @@ Tài liệu cô đọng các bài học thực tế từ bản **V2.1 + AI 3 L�
 - **Lớp 3 (Dự phòng Offline 100%):** Hàm `generateOfflineAiAnswer(question, result)` tổng hợp tức thì từ kho dữ liệu luận giải nội bộ; mọi lỗi mạng/timeout/thiếu khóa ở Lớp 1–2 đều rơi mượt xuống Lớp 3, không bao giờ treo trang.
 
 ## 6. Quy tắc Năm cá nhân theo sinh nhật & Bảng màu thực tế (V2.1.1)
-- Dùng `getPersonalYearInfo(birthDay, birthMonth, targetDay, targetMonth, targetYear)`: nếu ngày tra cứu **chưa đến sinh nhật** trong năm dương lịch đó thì **trừ 1** (chu kỳ quay vòng `1 − 1 → 9`), đồng thời cập nhật đồng bộ cho `personalYear`, `currentAge`, 5 chu kỳ Năm cá nhân, 6 Tháng cá nhân, `calculatePersonalDay` và ngữ cảnh AI.
+- Dùng `getPersonalYearInfo(birthDay, birthMonth, targetDay, targetMonth, targetYear)`: nếu ngày tra cứu **chưa đến sinh nhật** trong năm dương lịch đó thì **trừ 1** (chu kỳ quay vòng `1 − 1 → 9`), đồng thời cập nhật đồng bộ cho `personalYear`, `currentAge`, trọn 1 chu kỳ 9 Năm cá nhân, 6 Tháng cá nhân, `calculatePersonalDay` và ngữ cảnh AI.
 - Mục **Bảng màu & phong cách tham khảo** cho đủ 12 con số (`1–9, 11, 22, 33`) bắt buộc kèm `mainSwatches` (3 màu) và `accentSwatches` (2 màu) có mã `hex` và màu chữ `text` tương phản rõ, hiển thị thành dải màu `.palette-strip` + thẻ màu thực `.swatch-pill`.

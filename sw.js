@@ -1,4 +1,4 @@
-const CACHE_NAME = 'than-so-hoc-pythagoras-v2.1.1';
+const CACHE_NAME = 'than-so-hoc-pythagoras-v2.1.2';
 const PRECACHE_URLS = [
   './',
   './index.html',

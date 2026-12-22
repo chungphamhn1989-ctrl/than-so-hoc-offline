@@ -1655,12 +1655,12 @@
                   <line x1="8" y1="2" x2="8" y2="6"></line>
                   <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
-                Chu kỳ 5 Năm Cá Nhân liên tiếp
+                Chu kỳ 9 Năm Cá Nhân liên tiếp (1 chu kỳ đầy đủ)
               </h2>
-              <p class="card-subtitle">Nhịp phát triển công việc, học hỏi và định hướng tài chính qua 5 năm tới (năm hiện tại được đánh dấu vàng).</p>
+              <p class="card-subtitle">Nhịp phát triển công việc, học hỏi và định hướng tài chính qua trọn 1 chu kỳ 9 năm liên tiếp (chu kỳ hiện tại được đánh dấu vàng).</p>
             </div>
           </div>
-          <div id="personalYearsWrap" class="cycle-strip"></div>
+          <div id="personalYearsWrap" class="grid-3"></div>
         </section>
 
         <section class="card" aria-labelledby="pm6Heading">
@@ -2649,9 +2649,9 @@
           number: reduceNum(d + m + reduceNum(seedYearVal, false), false)
         };
 
-        // 5 consecutive personal years starting from current birthday-adjusted cycle
+        // Full 9-year personal cycle starting from current birthday-adjusted cycle
         const personalYears = [];
-        for (let offset = 0; offset < 5; offset++) {
+        for (let offset = 0; offset < 9; offset++) {
           const yr = pyInfo.effectiveYear + offset;
           personalYears.push({
             year: yr,
@@ -4330,7 +4330,7 @@
           'Năm gieo hạt: ' + r.seedYear.year + ' (số ' + r.seedYear.number + ')',
           '4 Chặng đỉnh cao: ' + r.pinnacles.join(' - ') + ' (mốc tuổi: ' + r.stageEndAges.join(', ') + ')',
           '4 Thử thách: ' + r.challenges.join(' - '),
-          '5 Năm cá nhân (' + r.personalYears.map(function (x) { return x.year + ':' + x.number; }).join(', ') + ')',
+          'Chu kỳ 9 Năm cá nhân (' + r.personalYears.map(function (x) { return x.year + ':' + x.number; }).join(', ') + ')',
           '6 Tháng cá nhân: ' + r.personalMonths.map(function (x) { return x.month + '/' + x.year + ':' + x.number; }).join(', '),
           '—',
           'Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507'
@@ -4732,7 +4732,7 @@
           'Năm gieo hạt: ' + result.seedYear.year + ' (số ' + result.seedYear.number + ')',
           '4 Chặng vận trình: ' + result.stages.map(function (s) { return 'C' + s.index + '(' + s.ageRange + '): Đỉnh ' + s.pinnacle + '/TT ' + s.challenge; }).join(' | '),
           'Chặng hiện tại: ' + curStage.label + ' (' + curStage.ageRange + ') — Đỉnh ' + curStage.pinnacle + ', Thử thách ' + curStage.challenge,
-          '5 Năm cá nhân: ' + result.personalYears.map(function (p) { return p.year + ':' + p.number; }).join(', '),
+          'Chu kỳ 9 Năm cá nhân: ' + result.personalYears.map(function (p) { return p.year + ':' + p.number; }).join(', '),
           '6 Tháng cá nhân: ' + result.personalMonths.map(function (p) { return p.month + '/' + p.year + ':' + p.number; }).join(', '),
           'Biểu đồ ngày sinh — Mũi tên đầy đủ: ' + (result.birthChart.completedArrows.map(function (a) { return a.name + '(' + a.id + ')'; }).join(', ') || 'Không có') + '; Số thiếu: ' + (result.birthChart.missingNumbers.join(', ') || 'Không'),
           'Biểu đồ tổng hợp (Ngày sinh + Tên) — Tên bù cho ngày sinh: ' + (result.combinedChart.filledByName.join(', ') || 'Không') + '; Vẫn thiếu: ' + (result.combinedChart.stillMissing.join(', ') || 'Không')
