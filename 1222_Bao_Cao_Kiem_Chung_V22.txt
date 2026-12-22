@@ -1,0 +1,19 @@
+===================================================================
+BAO CAO KIEM CHUNG BAN DO THAN SO HOC PYTHAGORAS V2.2 (ZERO-CDN)
+Ngay kiem chung: 2026-12-22T13:09:14.307Z
+===================================================================
+[PASS] 1. Backup V2.1 an toan (280765 B) | Zero-CDN: 0 URL http/https | 0 TODO/FIXME
+[PASS] 2. Zero-Regression Math: Master 11/22/33, 29/02/2000, Y-toggle, Nam ca nhan truoc/sau SN & 1-1->9, chu ky 9 nam 2026-2034, SVG dynamic 0 hex cung
+[PASS] 3.1 BRAND_CONFIG dong bo Header, Contact Card, Footer, Zalo href, Canvas & AI
+[PASS] 3.2 Nut Nhan Zalo TVV & Chep loi chao + 3 so chinh san sang
+[PASS] 3.3 QR Code ISO/IEC 18004 offline: Version 2-M (25x25, mask=6), finder/timing/align/format BCH chuan, ve tren Canvas PNG (322 rects) & chan trang PDF A4
+[PASS] 3.4 Web Share API Level 2 (files/title/text) & fallback an toan
+[PASS] 3.5 Nhan dien trinh duyet nhung Zalo/FB/Messenger & Modal luu anh OK
+[PASS] 3.6 Deep-Link URL Hash round-trip (ten tieng Viet + ngay sinh + co Y) chinh xac
+[PASS] 3.7 Viral Compatibility Invite link round-trip & banner nhap ngay sinh OK
+[PASS] 3.8 Web Speech TTS (vi-VN) co nut Nghe/Dung o Tom tat, The chi so & AI
+[PASS] 3.9 Nhac sinh nhat 30 ngay (hom nay, qua nam moi T12->T1, 29/02 nam khong nhuan) & sw.js v2.2.0 OK
+[PASS] 4. UTF-8 sach, 100dvh, chong vo khung 360px, text-wrap balance/pretty, nut >=48x48px, 1222_Mo_Va_Day_Web_V22.bat san sang
+===================================================================
+KET LUAN: TAT CA 4 CONG KIEM CHUNG & 9 TINH NANG V2.2 DAT 100%!
+===================================================================

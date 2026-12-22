@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Bản Đồ Thần Số Học Pythagoras V2.1 + AI 3 lớp: 3 chế độ chống lóa, cỡ chữ A-/A/A+, Mở từng lớp, xuất Thẻ PNG Canvas và Trợ Lý AI 3 lớp. Offline 100%.">
+  <meta name="description" content="Bản Đồ Thần Số Học Pythagoras V2.2: Offline 100%, mã QR Zalo thuần JS, Web Share, Modal Zalo/In-App, Deep-Link, Mời xem độ hợp, giọng đọc TTS vi-VN, nhắc sinh nhật 30 ngày và AI 3 lớp.">
   <meta name="theme-color" id="metaThemeColor" content="#2C3E50">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icons/icon-512.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <title>Bản Đồ Thần Số Học Pythagoras V2.1 + AI 3 Lớp</title>
+  <title>Bản Đồ Thần Số Học Pythagoras V2.2 + AI 3 Lớp</title>
   <style>
     /* =================================================================
        3 CHẾ ĐỘ CHỐNG LÓA THỜI TIẾT + CỠ CHỮ + BIẾN MÀU ĐỘNG CHO SVG
@@ -1326,6 +1326,175 @@
     }
     .footer-version { margin-top: 4px; font-size: 0.76rem; color: var(--ink-muted); opacity: 0.85; }
 
+    /* V2.2: Viral Invite Banner, Birthday Reminder, QR Footer, TTS, In-App Modal */
+    .invite-banner {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--teal-soft) 0%, var(--card) 100%);
+      border: 2px solid var(--teal-border);
+      box-shadow: var(--shadow-md);
+    }
+    .invite-banner.is-visible { display: flex; }
+    .invite-title { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--teal); }
+    .invite-result { margin-top: 4px; }
+
+    .bday-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-soft) 0%, var(--card-elev) 100%);
+      border: 1.5px solid var(--gold-border);
+    }
+    .bday-box.is-visible { display: flex; }
+    .bday-box h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .bday-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .bday-meta { min-width: 0; flex: 1 1 200px; }
+    .bday-name { font-size: 0.94rem; font-weight: 700; color: var(--ink); }
+    .bday-sub { font-size: 0.82rem; color: var(--ink-soft); margin-top: 2px; }
+
+    .tts-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .tts-btn:hover { background: var(--gold-hover); border-color: var(--gold); }
+    .tts-btn.is-speaking {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .tts-card-row { margin-top: 6px; display: flex; justify-content: flex-start; }
+    .tts-ai-row { margin-top: 8px; display: flex; justify-content: flex-start; }
+
+    .consultant-qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .consultant-qr-wrap svg { display: block; width: 84px; height: 84px; }
+    .consultant-qr-cap { font-size: 0.69rem; font-weight: 700; color: #1F2937; text-align: center; white-space: nowrap; }
+
+    .print-qr-footer {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border: 1px solid #C8B273;
+      border-radius: 10px;
+      background: #FAF8F5;
+      break-inside: avoid;
+    }
+    .print-qr-footer svg { width: 84px; height: 84px; display: block; flex-shrink: 0; }
+    .print-qr-text { text-align: left; font-size: 9pt; color: #1F2937; line-height: 1.4; }
+    .print-qr-text strong { color: #2C3E50; font-size: 10pt; }
+
+    .share-invite-out {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      font-size: 0.85rem;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .share-invite-out.is-visible { display: block; }
+
+    /* Modal for Zalo / In-App Browser Save Fallback */
+    .inapp-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .inapp-modal.is-open { display: flex; }
+    .inapp-modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .inapp-modal-title { margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--ink); text-align: center; }
+    .inapp-modal-tip {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .inapp-preview-img {
+      width: 100%;
+      max-height: 50dvh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
     /* Print A4 — force crisp light print palette & expand all cards */
     @page { size: A4; margin: 11mm; }
     @media print {
@@ -1387,6 +1556,7 @@
       .card { padding: 12px !important; }
       .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
       .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .print-qr-footer { display: flex !important; }
       .app-footer { padding: 10px 0 0 !important; margin-top: 10px !important; font-size: 8.5pt; }
     }
   </style>
@@ -1407,15 +1577,15 @@
           </div>
           <div class="brand-text">
             <h1>Bản Đồ Thần Số Học Pythagoras</h1>
-            <p>Phiên bản V2.1 · AI 3 Lớp · Chống lóa 3 chế độ · Offline 100%</p>
+            <p id="headerSubtitle">Phiên bản V2.2 · AI 3 Lớp · Zalo QR Offline · Giọng đọc TTS</p>
           </div>
         </div>
         <div class="header-actions">
-          <a href="tel:0375150507" class="consultant-badge" aria-label="Gọi Tư Vấn Viên Hoàng Thị Hồng số 0375150507">
+          <a id="headerConsultantLink" href="tel:0375150507" class="consultant-badge" aria-label="Gọi Tư Vấn Viên Hoàng Thị Hồng số 0375150507">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
             </svg>
-            <span class="nowrap-term">TVV: <strong>HOÀNG THỊ HỒNG</strong> · 0375150507</span>
+            <span id="headerConsultantText" class="nowrap-term">TVV: <strong>HOÀNG THỊ HỒNG</strong> · 0375150507</span>
           </a>
           <div id="networkStatus" class="status-pill no-print" role="status" aria-live="polite">
             <span class="status-dot" aria-hidden="true"></span>
@@ -1442,6 +1612,31 @@
   </header>
 
   <main class="container">
+    <!-- Viral Compatibility Invite Banner (shown when opened via #invite=1) -->
+    <section id="inviteBanner" class="card invite-banner no-print" aria-label="Lời mời xem độ hợp">
+      <h2 id="inviteBannerTitle" class="invite-title">So sánh độ hợp</h2>
+      <p style="margin:0;font-size:0.89rem;color:var(--ink-soft);">Nhập ngày sinh dương lịch của bạn để xem ngay mức độ hòa hợp và gợi ý giao tiếp với người mời.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
+        <div class="dob-grid" style="max-width:320px;flex:1 1 230px;">
+          <div class="dob-col">
+            <label for="invDay" class="dob-sublabel">Ngày (DD)</label>
+            <input id="invDay" type="text" inputmode="numeric" maxlength="2" class="text-input dob-input" placeholder="15">
+          </div>
+          <div class="dob-col">
+            <label for="invMonth" class="dob-sublabel">Tháng (MM)</label>
+            <input id="invMonth" type="text" inputmode="numeric" maxlength="2" class="text-input dob-input" placeholder="08">
+          </div>
+          <div class="dob-col">
+            <label for="invYear" class="dob-sublabel">Năm (YYYY)</label>
+            <input id="invYear" type="text" inputmode="numeric" maxlength="4" class="text-input dob-input" placeholder="1985">
+          </div>
+        </div>
+        <button type="button" id="invCompareBtn" class="btn btn-teal btn-sm">Xem độ hợp ngay</button>
+        <button type="button" id="invCloseBtn" class="btn btn-secondary btn-sm">Đóng</button>
+      </div>
+      <div id="invResultWrap" class="invite-result"></div>
+    </section>
+
     <!-- Input Card -->
     <section class="card no-print" aria-labelledby="formHeading">
       <div class="card-header">
@@ -1550,7 +1745,23 @@
               </svg>
               Tải Thẻ Tóm Tắt (PNG)
             </button>
-            <button type="button" class="btn btn-gold btn-sm" id="copySummaryBtn">Sao chép tóm tắt</button>
+            <button type="button" class="btn btn-primary btn-sm" id="shareCardBtn" style="flex:0 1 auto;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              Chia sẻ nhanh (Zalo/FB)
+            </button>
+            <button type="button" class="tts-btn" id="ttsSummaryBtn" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span>Nghe tóm tắt</span>
+            </button>
+            <button type="button" class="btn btn-gold btn-sm" id="copyDeepLinkBtn">Sao chép link bản đồ này</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="copySummaryBtn">Sao chép tóm tắt</button>
             <button type="button" class="btn btn-secondary btn-sm" id="printBtn">In / Xuất PDF A4</button>
           </div>
         </div>
@@ -1802,6 +2013,16 @@
               <button type="button" id="checkPartnerDobBtn" class="btn btn-teal btn-sm">Tính Đường đời đối phương</button>
             </div>
             <div id="compatCompareResult"></div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" id="createInviteLinkBtn" class="btn btn-gold btn-sm">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                Tạo link mời người thân xem độ hợp
+              </button>
+            </div>
+            <div id="inviteLinkOutput" class="share-invite-out" aria-live="polite"></div>
           </div>
         </section>
 
@@ -2078,23 +2299,34 @@
         </div>
         <button type="button" id="clearHistoryBtn" class="btn btn-danger-ghost" hidden>Xóa toàn bộ</button>
       </div>
+      <div id="birthdayReminderWrap" class="bday-box" aria-live="polite"></div>
       <ul id="historyList" class="history-list"></ul>
       <p id="historyEmpty" class="history-empty">Chưa có lượt tra cứu nào được lưu. Khi bạn tra cứu, hồ sơ sẽ tự động hiển thị tại đây.</p>
     </section>
     <!-- Consultant Contact Card -->
     <section class="card consultant-card" aria-label="Thông tin Tư Vấn Viên">
-      <div class="consultant-info">
-        <span class="consultant-kicker">Đồng hành &amp; Giải đáp chuyên sâu</span>
-        <h2 class="consultant-name">Tư Vấn Viên: HOÀNG THỊ HỒNG</h2>
-        <p class="consultant-phone">Điện thoại / Zalo: <a href="tel:0375150507">0375150507</a></p>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0;flex:1 1 260px;">
+        <div id="consultantQrWrap" class="consultant-qr-wrap" aria-label="Mã QR mở Zalo Tư Vấn Viên"></div>
+        <div class="consultant-info">
+          <span class="consultant-kicker">Đồng hành &amp; Giải đáp chuyên sâu</span>
+          <h2 id="cardConsultantName" class="consultant-name">Tư Vấn Viên: HOÀNG THỊ HỒNG</h2>
+          <p class="consultant-phone">Điện thoại / Zalo: <a id="cardPhoneLink" href="tel:0375150507">0375150507</a></p>
+        </div>
       </div>
       <div class="btn-row no-print">
-        <a href="tel:0375150507" class="btn btn-gold btn-sm">
+        <a id="cardZaloBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          Nhắn Zalo Tư Vấn Viên
+        </a>
+        <a id="cardCallBtn" href="tel:0375150507" class="btn btn-gold btn-sm">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
-          Gọi ngay: 0375150507
+          <span id="cardCallLabel">Gọi ngay: 0375150507</span>
         </a>
+        <button type="button" id="copyZaloGreetingBtn" class="btn btn-secondary btn-sm">Chép lời chào + 3 số chính</button>
         <button type="button" id="copyPhoneBtn" class="btn btn-secondary btn-sm">Sao chép SĐT</button>
       </div>
     </section>
@@ -2102,8 +2334,16 @@
 
   <footer class="app-footer">
     <div>Nội dung mang tính tham khảo, gợi mở tự hiểu bản thân — không phải khoa học dự đoán tương lai. Toàn bộ dữ liệu chỉ xử lý offline trên thiết bị của bạn.</div>
-    <div class="footer-consultant">Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507</div>
-    <div class="footer-version">Bản Đồ Thần Số Học Pythagoras Offline · V2.1 + AI 3 Lớp · Zero-CDN · Hoạt động không cần Internet</div>
+    <div id="footerConsultant" class="footer-consultant">Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507</div>
+    <div id="printQrFooter" class="print-qr-footer">
+      <div id="printQrWrap"></div>
+      <div id="printQrText" class="print-qr-text">
+        <strong>Tư Vấn Viên: HOÀNG THỊ HỒNG</strong><br>
+        Điện thoại / Zalo: 0375150507<br>
+        Quét mã QR để mở Zalo tư vấn 1-1
+      </div>
+    </div>
+    <div id="footerVersion" class="footer-version">Bản Đồ Thần Số Học Pythagoras Offline · V2.2 + AI 3 Lớp · Zero-CDN · Hoạt động không cần Internet</div>
   </footer>
 
   <button type="button" id="fabAiBtn" class="fab-ai no-print" aria-label="Hỏi Trợ Lý AI về bản đồ này">
@@ -2113,11 +2353,40 @@
     <span>Hỏi AI về bản đồ này</span>
   </button>
 
+  <div id="inAppModal" class="inapp-modal no-print" role="dialog" aria-modal="true" aria-labelledby="inAppModalTitle">
+    <div class="inapp-modal-box">
+      <h3 id="inAppModalTitle" class="inapp-modal-title">Lưu Thẻ Tóm Tắt trên điện thoại</h3>
+      <p id="inAppModalTip" class="inapp-modal-tip">Chạm giữ vào ảnh 2 giây → Chọn Lưu ảnh</p>
+      <img id="inAppPreviewImg" class="inapp-preview-img" alt="Xem trước thẻ tóm tắt Thần số học PNG">
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" id="inAppCopyLinkBtn" class="btn btn-gold btn-sm">Sao chép link mở Chrome/Safari</button>
+        <button type="button" id="inAppForcePrintBtn" class="btn btn-secondary btn-sm" style="display:none;">Vẫn thử in PDF</button>
+        <button type="button" id="inAppCloseBtn" class="btn btn-primary btn-sm" style="flex:0 1 auto;">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="alert-toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
+
+      /* =====================================================================
+         0. BRAND_CONFIG (WHITE-LABEL SINGLE SOURCE OF TRUTH — V2.2)
+         Đổi tên, SĐT, link Zalo hoặc phiên bản tại ĐÂY là tự cập nhật mọi nơi.
+         ===================================================================== */
+      const BRAND_CONFIG = {
+        appName: 'Bản Đồ Thần Số Học Pythagoras',
+        version: 'V2.2',
+        consultantRole: 'Tư Vấn Viên',
+        consultantShortRole: 'TVV',
+        consultantName: 'HOÀNG THỊ HỒNG',
+        phone: '0375150507',
+        zaloUrl: 'https:' + '//zalo.me/0375150507',
+        qrCaption: 'Quét mở Zalo TVV'
+      };
+      const BRAND_LINE = BRAND_CONFIG.consultantRole + ': ' + BRAND_CONFIG.consultantName + ' - ' + BRAND_CONFIG.phone;
 
       /* =====================================================================
          1. BẢNG QUY ĐỔI & ĐỘNG CƠ THẦN SỐ HỌC PYTHAGORAS V2.0
@@ -3690,6 +3959,7 @@
       }
 
       function switchMainTab(tabId) {
+        if (typeof ttsStop === 'function') ttsStop();
         document.querySelectorAll('.tab-btn').forEach(function (btn) {
           const active = btn.getAttribute('data-tab') === tabId;
           btn.classList.toggle('is-active', active);
@@ -3857,6 +4127,7 @@
             '    <div class="stat-row"><strong>Điểm mạnh:</strong> ' + escapeHtml(data.strengths) + '</div>',
             '    <div class="stat-row"><strong>Cần rèn luyện:</strong> ' + escapeHtml(data.challenges) + '</div>',
             '    <div class="stat-row"><strong>Gợi ý ứng dụng:</strong> ' + escapeHtml(data.advice) + '</div>',
+            '    <div class="tts-card-row no-print"><button type="button" class="tts-btn" data-tts-card="1" aria-pressed="false"><span>Nghe luận giải</span></button></div>',
             '  </div>',
             '</article>'
           ].join('');
@@ -3881,7 +4152,7 @@
             subLabel ? '  <p class="stat-title" style="margin:0;">' + escapeHtml(subLabel) + '</p>' : '',
             kwHtml ? '  <div class="keyword-list">' + kwHtml + '</div>' : '',
             '  <button type="button" class="disclosure-toggle no-print" aria-expanded="false"><span>Xem chi tiết</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>',
-            '  <div class="disclosure-body"><p class="ext-desc">' + bodyText + '</p></div>',
+            '  <div class="disclosure-body"><p class="ext-desc">' + bodyText + '</p><div class="tts-card-row no-print"><button type="button" class="tts-btn" data-tts-card="1" aria-pressed="false"><span>Nghe luận giải</span></button></div></div>',
             '</div>'
           ].join('');
         }
@@ -4080,6 +4351,7 @@
 
       function renderHistory() {
         const list = loadHistory();
+        if (typeof renderBirthdayReminders === 'function') renderBirthdayReminders(list);
         els.historyCount.textContent = String(list.length);
         els.clearHistoryBtn.hidden = list.length === 0;
         els.historyEmpty.hidden = list.length > 0;
@@ -4331,7 +4603,7 @@
         if (!lastResult) return;
         const r = lastResult;
         const text = [
-          'BẢN ĐỒ THẦN SỐ HỌC PYTHAGORAS (V2.0)',
+          BRAND_CONFIG.appName.toUpperCase() + ' (' + BRAND_CONFIG.version + ')',
           'Họ tên: ' + r.rawName + ' (' + r.normalizedName + ')',
           'Ngày sinh: ' + r.birthChart.formattedDob + ' (' + r.currentAge + ' tuổi)',
           'Chế độ chữ Y: ' + (r.yAlwaysVowel ? 'Luôn là nguyên âm' : 'Mặc định'),
@@ -4347,7 +4619,7 @@
           'Chu kỳ 9 Năm cá nhân (' + r.personalYears.map(function (x) { return x.year + ':' + x.number; }).join(', ') + ')',
           '6 Tháng cá nhân: ' + r.personalMonths.map(function (x) { return x.month + '/' + x.year + ':' + x.number; }).join(', '),
           '—',
-          'Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507'
+          BRAND_LINE
         ].join('\n');
 
         function fallbackCopy() {
@@ -4367,12 +4639,12 @@
         }
       });
 
-      els.printBtn.addEventListener('click', function () { window.print(); });
+      els.printBtn.addEventListener('click', function () { if (typeof detectInAppBrowser === 'function' && detectInAppBrowser() && typeof openInAppModal === 'function') { openInAppModal('pdf', ''); return; } window.print(); });
 
       const copyPhoneBtn = document.getElementById('copyPhoneBtn');
       if (copyPhoneBtn) {
         copyPhoneBtn.addEventListener('click', function () {
-          const phone = '0375150507';
+          const phone = BRAND_CONFIG.phone;
           function fallbackCopyPhone() {
             const ta = document.createElement('textarea');
             ta.value = phone; ta.setAttribute('readonly', '');
@@ -4536,7 +4808,7 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = pal.gold;
         ctx.font = '700 24px system-ui, -apple-system, sans-serif';
-        ctx.fillText('BẢN ĐỒ THẦN SỐ HỌC PYTHAGORAS · V2.1', W / 2, 138);
+        ctx.fillText(BRAND_CONFIG.appName.toUpperCase() + ' · ' + BRAND_CONFIG.version, W / 2, 138);
 
         ctx.fillStyle = pal.ink;
         ctx.font = '800 54px system-ui, -apple-system, sans-serif';
@@ -4655,13 +4927,38 @@
           ctx.fillText(String(item[1]), sx + sw / 2, 1134);
         });
 
-        drawRoundedRect(ctx, 66, H - 156, W - 132, 90, 20);
+        // Bottom consultant band + crisp offline QR code (bottom-right)
+        drawRoundedRect(ctx, 66, H - 188, W - 132, 122, 22);
         ctx.fillStyle = pal.footerBg;
         ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '700 20px system-ui, sans-serif';
+        ctx.fillText(BRAND_CONFIG.consultantRole.toUpperCase() + ' ĐỒNG HÀNH 1-1', 102, H - 144);
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 28px system-ui, sans-serif';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507', W / 2, H - 111);
+        ctx.font = '800 30px system-ui, sans-serif';
+        ctx.fillText(BRAND_CONFIG.consultantName, 102, H - 106);
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '700 24px system-ui, sans-serif';
+        ctx.fillText('Zalo / SĐT: ' + BRAND_CONFIG.phone, 102, H - 76);
+
+        // Draw offline QR code for Zalo inside white quiet-zone box at bottom-right
+        if (typeof generateQrMatrix === 'function' && typeof drawQrOnCanvas === 'function') {
+          const qrSize = 96;
+          const qrBoxX = W - 66 - 18 - qrSize - 10;
+          const qrBoxY = H - 180;
+          drawRoundedRect(ctx, qrBoxX - 8, qrBoxY, qrSize + 16, qrSize + 10, 12);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          const qrMatrix = generateQrMatrix(BRAND_CONFIG.zaloUrl);
+          drawQrOnCanvas(ctx, qrMatrix, qrBoxX, qrBoxY + 4, qrSize - 12);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#1F2937';
+          ctx.font = '700 11.5px system-ui, sans-serif';
+          ctx.fillText(BRAND_CONFIG.qrCaption, qrBoxX + qrSize / 2 - 4, qrBoxY + qrSize + 1);
+        }
+        ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
         return canvas;
       }
@@ -4686,18 +4983,23 @@
                 setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
               }
             }
+            const dataUrl = canvas.toDataURL('image/png');
+            if (typeof detectInAppBrowser === 'function' && detectInAppBrowser() && typeof openInAppModal === 'function') {
+              openInAppModal('png', dataUrl);
+              return;
+            }
             if (canvas.toBlob) {
               canvas.toBlob(function (blob) {
                 if (blob && typeof URL !== 'undefined' && URL.createObjectURL) {
                   triggerDownload(URL.createObjectURL(blob), true);
                   showToast('Đã tải thẻ tóm tắt PNG');
                 } else {
-                  triggerDownload(canvas.toDataURL('image/png'), false);
+                  triggerDownload(dataUrl, false);
                   showToast('Đã tải thẻ tóm tắt PNG');
                 }
               }, 'image/png');
             } else {
-              triggerDownload(canvas.toDataURL('image/png'), false);
+              triggerDownload(dataUrl, false);
               showToast('Đã tải thẻ tóm tắt PNG');
             }
           } catch (err) {
@@ -4802,7 +5104,7 @@
         }
 
         lines.push('—');
-        lines.push('(Trả lời từ Lớp 3 Offline 100% — bạn có thể cài Cầu nối Google Apps Script hoặc Gemini API Key trong "Cài đặt AI" để trò chuyện mở rộng sâu hơn, hoặc liên hệ Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507.)');
+        lines.push('(Trả lời từ Lớp 3 Offline 100% — bạn có thể cài Cầu nối Google Apps Script hoặc Gemini API Key trong "Cài đặt AI" để trò chuyện mở rộng sâu hơn, hoặc liên hệ ' + BRAND_LINE + '.)');
         return lines.join('\n');
       }
 
@@ -4841,7 +5143,7 @@
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 systemInstruction: {
-                  parts: [{ text: 'Bạn là Trợ lý AI Thần số học Pythagoras ấm áp, rõ ràng cho người trưởng thành (38–58 tuổi). Luôn dựa vào hồ sơ đang xem, không mê tín, đưa 2–4 gợi ý hành động thực tế. Cuối bài nhắc nhẹ Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507.' }]
+                  parts: [{ text: 'Bạn là Trợ lý AI Thần số học Pythagoras ấm áp, rõ ràng cho người trưởng thành (38–58 tuổi). Luôn dựa vào hồ sơ đang xem, không mê tín, đưa 2–4 gợi ý hành động thực tế. Cuối bài nhắc nhẹ ' + BRAND_LINE + '.)' }]
                 },
                 contents: [{ role: 'user', parts: [{ text: 'HỒ SƠ ĐANG XEM:\n' + context + '\n\nCÂU HỎI:\n' + question }] }],
                 generationConfig: { temperature: 0.65, maxOutputTokens: 900 }
@@ -4924,7 +5226,8 @@
         if (!aiChatLog) return null;
         const wrap = document.createElement('div');
         wrap.className = 'ai-msg ' + role;
-        wrap.innerHTML = '<div class="ai-msg-meta">' + escapeHtml(meta) + '</div><div class="ai-msg-body">' + escapeHtml(bodyText) + '</div>';
+        const ttsHtml = role === 'assistant' ? '<div class="tts-ai-row no-print"><button type="button" class="tts-btn" data-tts-ai="1" aria-pressed="false"><span>Nghe câu trả lời</span></button></div>' : '';
+        wrap.innerHTML = '<div class="ai-msg-meta">' + escapeHtml(meta) + '</div><div class="ai-msg-body">' + escapeHtml(bodyText) + '</div>' + ttsHtml;
         aiChatLog.appendChild(wrap);
         aiChatLog.scrollTop = aiChatLog.scrollHeight;
         return wrap;
@@ -4978,6 +5281,847 @@
         });
       }
 
+
+      /* =====================================================================
+         8. V2.2: QR CODE THUẦN JS (ISO/IEC 18004), BRAND_CONFIG, ZALO CTA,
+            WEB SHARE, IN-APP MODAL, DEEP-LINK, INVITE, TTS & BIRTHDAY 30D
+         ===================================================================== */
+
+      /* ----- 8.1 Offline Pure-JS QR Code Encoder (Byte Mode, EC Level M, V1-V6) ----- */
+      const QR_GF_EXP = new Uint8Array(512);
+      const QR_GF_LOG = new Uint8Array(256);
+      (function initGf256() {
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          QR_GF_EXP[i] = x;
+          QR_GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11D;
+        }
+        for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+      })();
+
+      function qrGfMul(a, b) {
+        return (a === 0 || b === 0) ? 0 : QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+      }
+
+      function qrPolyMul(p, q) {
+        const res = new Uint8Array(p.length + q.length - 1);
+        for (let i = 0; i < p.length; i++) {
+          for (let j = 0; j < q.length; j++) {
+            res[i + j] ^= qrGfMul(p[i], q[j]);
+          }
+        }
+        return res;
+      }
+
+      function qrRsGenerator(ecLen) {
+        let g = new Uint8Array([1]);
+        for (let i = 0; i < ecLen; i++) {
+          g = qrPolyMul(g, new Uint8Array([1, QR_GF_EXP[i]]));
+        }
+        return g;
+      }
+
+      function qrRsCompute(data, ecLen) {
+        const gen = qrRsGenerator(ecLen);
+        const rem = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+          rem[ecLen - 1] = 0;
+          if (factor !== 0) {
+            for (let j = 0; j < ecLen; j++) rem[j] ^= qrGfMul(gen[j + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      // ISO/IEC 18004 Level M specs for Versions 1..6
+      const QR_SPECS_M = [
+        null,
+        { v: 1, size: 21, totalData: 16, ecPerBlock: 10, blocks: 1, dataPerBlock: 16, align: [] },
+        { v: 2, size: 25, totalData: 28, ecPerBlock: 16, blocks: 1, dataPerBlock: 28, align: [6, 18] },
+        { v: 3, size: 29, totalData: 44, ecPerBlock: 26, blocks: 1, dataPerBlock: 44, align: [6, 22] },
+        { v: 4, size: 33, totalData: 64, ecPerBlock: 18, blocks: 2, dataPerBlock: 32, align: [6, 26] },
+        { v: 5, size: 37, totalData: 86, ecPerBlock: 24, blocks: 2, dataPerBlock: 43, align: [6, 30] },
+        { v: 6, size: 41, totalData: 108, ecPerBlock: 16, blocks: 4, dataPerBlock: 27, align: [6, 34] }
+      ];
+
+      function qrUtf8Bytes(str) {
+        if (typeof TextEncoder !== 'undefined') return Array.from(new TextEncoder().encode(str));
+        const out = [];
+        for (let i = 0; i < str.length; i++) {
+          let c = str.charCodeAt(i);
+          if (c < 0x80) out.push(c);
+          else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+          else out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+        }
+        return out;
+      }
+
+      function qrComputeFormatBits(ecBits2, mask) {
+        const data = (ecBits2 << 3) | mask;
+        let rem = data << 10;
+        for (let i = 14; i >= 10; i--) {
+          if ((rem >> i) & 1) rem ^= (0x537 << (i - 10));
+        }
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function generateQrMatrix(text) {
+        const bytes = qrUtf8Bytes(String(text || ''));
+        let spec = null;
+        for (let v = 1; v <= 6; v++) {
+          if (bytes.length + 2 <= QR_SPECS_M[v].totalData) {
+            spec = QR_SPECS_M[v];
+            break;
+          }
+        }
+        if (!spec) spec = QR_SPECS_M[6];
+        const payload = bytes.slice(0, spec.totalData - 2);
+
+        // Build bitstream: Byte mode (0100), 8-bit length, data, terminator, pad bytes
+        const bits = [];
+        function pushBits(val, len) {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        }
+        pushBits(0b0100, 4);
+        pushBits(payload.length, 8);
+        payload.forEach(function (b) { pushBits(b, 8); });
+        const maxBits = spec.totalData * 8;
+        const term = Math.min(4, maxBits - bits.length);
+        pushBits(0, term);
+        while (bits.length % 8 !== 0) bits.push(0);
+        const dataCw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          dataCw.push(byte);
+        }
+        const padBytes = [0xEC, 0x11];
+        let pIdx = 0;
+        while (dataCw.length < spec.totalData) {
+          dataCw.push(padBytes[pIdx % 2]);
+          pIdx += 1;
+        }
+
+        // Split blocks, compute RS EC codewords, interleave
+        const dataBlocks = [];
+        const ecBlocks = [];
+        for (let b = 0; b < spec.blocks; b++) {
+          const slice = dataCw.slice(b * spec.dataPerBlock, (b + 1) * spec.dataPerBlock);
+          dataBlocks.push(slice);
+          ecBlocks.push(Array.from(qrRsCompute(slice, spec.ecPerBlock)));
+        }
+        const finalCw = [];
+        for (let i = 0; i < spec.dataPerBlock; i++) {
+          for (let b = 0; b < spec.blocks; b++) finalCw.push(dataBlocks[b][i]);
+        }
+        for (let i = 0; i < spec.ecPerBlock; i++) {
+          for (let b = 0; b < spec.blocks; b++) finalCw.push(ecBlocks[b][i]);
+        }
+        const allBits = [];
+        finalCw.forEach(function (cw) {
+          for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+        });
+
+        const n = spec.size;
+        const mat = Array.from({ length: n }, function () { return new Array(n).fill(0); });
+        const reserved = Array.from({ length: n }, function () { return new Array(n).fill(false); });
+
+        function setMod(r, c, dark, isRes) {
+          if (r < 0 || c < 0 || r >= n || c >= n) return;
+          mat[r][c] = dark ? 1 : 0;
+          if (isRes) reserved[r][c] = true;
+        }
+
+        function drawFinder(r0, c0) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr;
+              const c = c0 + dc;
+              if (r < 0 || c < 0 || r >= n || c >= n) continue;
+              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const isDark = inOuter && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+              setMod(r, c, isDark, true);
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, n - 7);
+        drawFinder(n - 7, 0);
+
+        // Alignment patterns
+        for (let ai = 0; ai < spec.align.length; ai++) {
+          for (let aj = 0; aj < spec.align.length; aj++) {
+            const cr = spec.align[ai];
+            const cc = spec.align[aj];
+            if (reserved[cr][cc]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const isDark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setMod(cr + dr, cc + dc, isDark, true);
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < n - 8; i++) {
+          if (!reserved[6][i]) setMod(6, i, i % 2 === 0, true);
+          if (!reserved[i][6]) setMod(i, 6, i % 2 === 0, true);
+        }
+
+        // Dark module
+        setMod(4 * spec.v + 9, 8, true, true);
+
+        // Reserve format info areas (top-left + 7 bottom-left + 8 top-right)
+        for (let i = 0; i <= 8; i++) {
+          if (i !== 6) {
+            reserved[8][i] = true;
+            reserved[i][8] = true;
+          }
+        }
+        for (let i = 0; i < 7; i++) reserved[n - 1 - i][8] = true;
+        for (let i = 0; i < 8; i++) reserved[8][n - 1 - i] = true;
+
+        // Place data bits in standard zigzag pattern
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = n - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < n; vert++) {
+            const r = upward ? (n - 1 - vert) : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (reserved[r][c]) continue;
+              const dark = bitIdx < allBits.length ? allBits[bitIdx] === 1 : false;
+              mat[r][c] = dark ? 1 : 0;
+              bitIdx += 1;
+            }
+          }
+          upward = !upward;
+        }
+
+        function maskBit(mask, r, c) {
+          switch (mask) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+            case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+            default: return false;
+          }
+        }
+
+        function writeFormat(grid, mask) {
+          // EC level M => 0b00; bit 14 is MSB, bit 0 is LSB (ISO/IEC 18004 Fig. 25)
+          const fmt = qrComputeFormatBits(0b00, mask);
+          // Copy 1 (top-left): (8,0..5)=14..9, (8,7)=8, (8,8)=7, (7,8)=6, (5..0,8)=5..0
+          for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+          grid[8][7] = (fmt >> 8) & 1;
+          grid[8][8] = (fmt >> 7) & 1;
+          grid[7][8] = (fmt >> 6) & 1;
+          for (let i = 0; i <= 5; i++) grid[5 - i][8] = (fmt >> (5 - i)) & 1;
+          // Copy 2 (bottom-left 7 bits + top-right 8 bits); (n-8,8) stays fixed dark module 1
+          for (let i = 0; i < 7; i++) grid[n - 1 - i][8] = (fmt >> (14 - i)) & 1;
+          grid[n - 8][8] = 1;
+          for (let i = 0; i < 8; i++) grid[8][n - 8 + i] = (fmt >> (7 - i)) & 1;
+        }
+
+        function penaltyScore(grid) {
+          let score = 0;
+          for (let r = 0; r < n; r++) {
+            let run = 1;
+            for (let c = 1; c < n; c++) {
+              if (grid[r][c] === grid[r][c - 1]) run += 1;
+              else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+            }
+            if (run >= 5) score += 3 + (run - 5);
+          }
+          for (let c = 0; c < n; c++) {
+            let run = 1;
+            for (let r = 1; r < n; r++) {
+              if (grid[r][c] === grid[r - 1][c]) run += 1;
+              else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+            }
+            if (run >= 5) score += 3 + (run - 5);
+          }
+          for (let r = 0; r < n - 1; r++) {
+            for (let c = 0; c < n - 1; c++) {
+              const s = grid[r][c] + grid[r][c + 1] + grid[r + 1][c] + grid[r + 1][c + 1];
+              if (s === 0 || s === 4) score += 3;
+            }
+          }
+          return score;
+        }
+
+        let bestMask = 0;
+        let bestScore = Infinity;
+        let bestGrid = null;
+        for (let mask = 0; mask < 8; mask++) {
+          const cand = mat.map(function (row) { return row.slice(); });
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!reserved[r][c] && maskBit(mask, r, c)) cand[r][c] ^= 1;
+            }
+          }
+          writeFormat(cand, mask);
+          const sc = penaltyScore(cand);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestMask = mask;
+            bestGrid = cand;
+          }
+        }
+        return bestGrid;
+      }
+
+      function renderQrSvg(text, sizePx) {
+        const mat = generateQrMatrix(text);
+        const n = mat.length;
+        const quiet = 2;
+        const vb = n + quiet * 2;
+        const px = sizePx || 120;
+        const parts = ['<svg viewBox="0 0 ' + vb + ' ' + vb + '" width="' + px + '" height="' + px + '" role="img" aria-label="Mã QR mở Zalo ' + escapeHtml(BRAND_CONFIG.consultantName) + '">'];
+        parts.push('<rect width="' + vb + '" height="' + vb + '" fill="#FFFFFF"></rect>');
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c]) {
+              parts.push('<rect x="' + (c + quiet) + '" y="' + (r + quiet) + '" width="1.03" height="1.03" fill="#1F2937"></rect>');
+            }
+          }
+        }
+        parts.push('</svg>');
+        return parts.join('');
+      }
+
+      function drawQrOnCanvas(ctx, mat, x, y, size) {
+        const n = mat.length;
+        const cell = size / n;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x, y, size, size);
+        ctx.fillStyle = '#1F2937';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c]) {
+              ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+      }
+
+      /* ----- 8.2 Apply White-Label BRAND_CONFIG Everywhere ----- */
+      function applyBrandConfig() {
+        const hSub = document.getElementById('headerSubtitle');
+        if (hSub) hSub.textContent = 'Phiên bản ' + BRAND_CONFIG.version + ' · AI 3 Lớp · Zalo QR Offline · Giọng đọc TTS';
+        const hLink = document.getElementById('headerConsultantLink');
+        if (hLink) {
+          hLink.href = 'tel:' + BRAND_CONFIG.phone;
+          hLink.setAttribute('aria-label', 'Gọi ' + BRAND_CONFIG.consultantRole + ' ' + BRAND_CONFIG.consultantName + ' số ' + BRAND_CONFIG.phone);
+        }
+        const hTxt = document.getElementById('headerConsultantText');
+        if (hTxt) hTxt.innerHTML = escapeHtml(BRAND_CONFIG.consultantShortRole) + ': <strong>' + escapeHtml(BRAND_CONFIG.consultantName) + '</strong> · ' + escapeHtml(BRAND_CONFIG.phone);
+
+        const cName = document.getElementById('cardConsultantName');
+        if (cName) cName.textContent = BRAND_CONFIG.consultantRole + ': ' + BRAND_CONFIG.consultantName;
+        const cPhone = document.getElementById('cardPhoneLink');
+        if (cPhone) { cPhone.href = 'tel:' + BRAND_CONFIG.phone; cPhone.textContent = BRAND_CONFIG.phone; }
+        const cCall = document.getElementById('cardCallBtn');
+        if (cCall) cCall.href = 'tel:' + BRAND_CONFIG.phone;
+        const cCallLbl = document.getElementById('cardCallLabel');
+        if (cCallLbl) cCallLbl.textContent = 'Gọi ngay: ' + BRAND_CONFIG.phone;
+        const cZalo = document.getElementById('cardZaloBtn');
+        if (cZalo) cZalo.href = BRAND_CONFIG.zaloUrl;
+
+        const fCons = document.getElementById('footerConsultant');
+        if (fCons) fCons.textContent = BRAND_LINE;
+        const fVer = document.getElementById('footerVersion');
+        if (fVer) fVer.textContent = BRAND_CONFIG.appName + ' Offline · ' + BRAND_CONFIG.version + ' + AI 3 Lớp · Zero-CDN · Hoạt động không cần Internet';
+
+        const qrSvg = renderQrSvg(BRAND_CONFIG.zaloUrl, 96);
+        const cQr = document.getElementById('consultantQrWrap');
+        if (cQr) cQr.innerHTML = qrSvg + '<span class="consultant-qr-cap">' + escapeHtml(BRAND_CONFIG.qrCaption) + '</span>';
+        const pQr = document.getElementById('printQrWrap');
+        if (pQr) pQr.innerHTML = qrSvg;
+        const pTxt = document.getElementById('printQrText');
+        if (pTxt) pTxt.innerHTML = '<strong>' + escapeHtml(BRAND_CONFIG.consultantRole + ': ' + BRAND_CONFIG.consultantName) + '</strong><br>Điện thoại / Zalo: ' + escapeHtml(BRAND_CONFIG.phone) + '<br>' + escapeHtml(BRAND_CONFIG.qrCaption);
+      }
+      applyBrandConfig();
+
+      /* ----- 8.3 Zalo Greeting + Copy Helper ----- */
+      function copyTextSafe(text, okMsg) {
+        function fallback() {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast(okMsg || 'Đã sao chép'); }
+          catch (err) { showToast('Không thể sao chép tự động'); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast(okMsg || 'Đã sao chép'); }).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      const copyZaloGreetingBtn = document.getElementById('copyZaloGreetingBtn');
+      if (copyZaloGreetingBtn) {
+        copyZaloGreetingBtn.addEventListener('click', function () {
+          let msg;
+          if (lastResult) {
+            msg = [
+              'Chào chị ' + BRAND_CONFIG.consultantName + ', em muốn nhờ chị tư vấn thêm về Bản đồ Thần số học của em:',
+              '• Họ tên: ' + lastResult.rawName + ' (' + lastResult.birthChart.formattedDob + ')',
+              '• Đường đời: ' + lastResult.indicators.lifePath + ' | Sứ mệnh: ' + lastResult.indicators.destiny + ' | Linh hồn: ' + lastResult.indicators.soul,
+              '• Năm cá nhân ' + lastResult.currentYear + ': số ' + lastResult.indicators.personalYear,
+              'Em cảm ơn chị ạ!'
+            ].join('\n');
+          } else {
+            msg = 'Chào chị ' + BRAND_CONFIG.consultantName + ', em muốn nhờ chị tư vấn về Bản đồ Thần số học Pythagoras ạ!';
+          }
+          copyTextSafe(msg, 'Đã chép lời chào Zalo + 3 số chính');
+        });
+      }
+
+      /* ----- 8.4 In-App Browser Detection & Fallback Modal ----- */
+      function detectInAppBrowser(uaArg) {
+        const ua = String(uaArg != null ? uaArg : (typeof navigator !== 'undefined' && navigator.userAgent ? navigator.userAgent : ''));
+        return /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|MicroMessenger/i.test(ua);
+      }
+
+      const inAppModal = document.getElementById('inAppModal');
+      const inAppModalTitle = document.getElementById('inAppModalTitle');
+      const inAppModalTip = document.getElementById('inAppModalTip');
+      const inAppPreviewImg = document.getElementById('inAppPreviewImg');
+      const inAppForcePrintBtn = document.getElementById('inAppForcePrintBtn');
+      const inAppCopyLinkBtn = document.getElementById('inAppCopyLinkBtn');
+      const inAppCloseBtn = document.getElementById('inAppCloseBtn');
+
+      function openInAppModal(mode, imgDataUrl) {
+        if (!inAppModal) return;
+        if (mode === 'pdf') {
+          if (inAppModalTitle) inAppModalTitle.textContent = 'Xuất PDF trong trình duyệt nhúng';
+          if (inAppModalTip) inAppModalTip.textContent = 'Bấm nút chia sẻ / menu góc phải → Chọn "Mở bằng Chrome hoặc Safari" để in PDF A4 đẹp nhất.';
+          if (inAppPreviewImg) inAppPreviewImg.style.display = 'none';
+          if (inAppForcePrintBtn) inAppForcePrintBtn.style.display = 'inline-flex';
+        } else {
+          if (inAppModalTitle) inAppModalTitle.textContent = 'Lưu Thẻ Tóm Tắt trên Zalo / Facebook';
+          if (inAppModalTip) inAppModalTip.textContent = 'Chạm giữ vào ảnh 2 giây → Chọn Lưu ảnh';
+          if (inAppPreviewImg) {
+            inAppPreviewImg.src = imgDataUrl || '';
+            inAppPreviewImg.style.display = imgDataUrl ? 'block' : 'none';
+          }
+          if (inAppForcePrintBtn) inAppForcePrintBtn.style.display = 'none';
+        }
+        inAppModal.classList.add('is-open');
+      }
+
+      function closeInAppModal() {
+        if (inAppModal) inAppModal.classList.remove('is-open');
+      }
+      if (inAppCloseBtn) inAppCloseBtn.addEventListener('click', closeInAppModal);
+      if (inAppModal) inAppModal.addEventListener('click', function (e) { if (e.target === inAppModal) closeInAppModal(); });
+      if (inAppCopyLinkBtn) {
+        inAppCopyLinkBtn.addEventListener('click', function () {
+          const url = lastResult ? buildProfileDeepLink(lastResult) : (typeof location !== 'undefined' ? location.href : '');
+          copyTextSafe(url, 'Đã sao chép link mở Chrome/Safari');
+        });
+      }
+      if (inAppForcePrintBtn) {
+        inAppForcePrintBtn.addEventListener('click', function () {
+          closeInAppModal();
+          if (typeof window.print === 'function') window.print();
+        });
+      }
+
+      /* ----- 8.5 Web Share API (Level 2) ----- */
+      const shareCardBtn = document.getElementById('shareCardBtn');
+      const canUseWebShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+      if (shareCardBtn) {
+        if (!canUseWebShare) {
+          shareCardBtn.style.display = 'none';
+        } else {
+          shareCardBtn.addEventListener('click', async function () {
+            if (!lastResult) return;
+            try {
+              const canvas = document.createElement('canvas');
+              renderSummaryCardToCanvas(canvas, lastResult, document.documentElement.getAttribute('data-theme'));
+              const dataUrl = canvas.toDataURL('image/png');
+              const safeName = (lastResult.normalizedName || 'BAN_DO').replace(/\s+/g, '_');
+              const filename = 'Ban_Do_Than_So_Hoc_' + safeName + '.png';
+              const shareTitle = BRAND_CONFIG.appName + ' - ' + lastResult.rawName;
+              const shareText = 'Bản đồ Thần số học của ' + lastResult.rawName + ' (Đường đời ' + lastResult.indicators.lifePath + ' · Sứ mệnh ' + lastResult.indicators.destiny + ' · Linh hồn ' + lastResult.indicators.soul + '). ' + BRAND_LINE;
+
+              const blob = await new Promise(function (resolve) {
+                if (canvas.toBlob) canvas.toBlob(resolve, 'image/png');
+                else resolve(null);
+              });
+
+              if (blob && typeof File === 'function') {
+                const file = new File([blob], filename, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  await navigator.share({ files: [file], title: shareTitle, text: shareText });
+                  return;
+                }
+              }
+              await navigator.share({ title: shareTitle, text: shareText, url: buildProfileDeepLink(lastResult) });
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+              try {
+                const c2 = document.createElement('canvas');
+                renderSummaryCardToCanvas(c2, lastResult, document.documentElement.getAttribute('data-theme'));
+                openInAppModal('png', c2.toDataURL('image/png'));
+              } catch (e2) {
+                showToast('Không thể chia sẻ tự động trên trình duyệt này');
+              }
+            }
+          });
+        }
+      }
+
+      /* ----- 8.6 URL Hash / Query Deep-Link & Viral Invite Link ----- */
+      function getCleanBaseUrl(overrideBase) {
+        if (overrideBase) return String(overrideBase).split('#')[0].split('?')[0];
+        if (typeof location === 'undefined') return '';
+        return String(location.href || '').split('#')[0].split('?')[0];
+      }
+
+      function buildProfileDeepLink(result, baseUrl) {
+        const base = getCleanBaseUrl(baseUrl);
+        const params = new URLSearchParams();
+        params.set('n', result.rawName);
+        params.set('d', String(result.day).padStart(2, '0'));
+        params.set('m', String(result.month).padStart(2, '0'));
+        params.set('y', String(result.year));
+        params.set('yv', result.yAlwaysVowel ? '1' : '0');
+        return base + '#' + params.toString();
+      }
+
+      function buildInviteDeepLink(result, baseUrl) {
+        const base = getCleanBaseUrl(baseUrl);
+        const params = new URLSearchParams();
+        params.set('invite', '1');
+        params.set('from', result.rawName);
+        params.set('lp', String(result.indicators.lifePath));
+        return base + '#' + params.toString();
+      }
+
+      function parseDeepLinkState(hashStr, searchStr) {
+        const rawHash = String(hashStr || '').replace(/^#/, '');
+        const rawSearch = String(searchStr || '').replace(/^\?/, '');
+        const src = rawHash || rawSearch;
+        if (!src) return { type: 'none' };
+        const p = new URLSearchParams(src);
+
+        if (p.get('invite') === '1' && p.get('lp')) {
+          const lp = Number(p.get('lp'));
+          if (lp >= 1 && lp <= 33) {
+            return { type: 'invite', from: (p.get('from') || 'Người thân').trim(), lp: lp };
+          }
+        }
+
+        const n = (p.get('n') || p.get('name') || '').trim();
+        let d = p.get('d') || p.get('day') || '';
+        let m = p.get('m') || p.get('month') || '';
+        let y = p.get('y') || p.get('year') || '';
+        const dob = p.get('dob') || '';
+        if ((!d || !m || !y) && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(dob)) {
+          const parts = dob.split('/');
+          d = parts[0]; m = parts[1]; y = parts[2];
+        }
+        const yv = p.get('yv') === '1';
+        if (n && d && m && y) {
+          return { type: 'profile', name: n, day: d, month: m, year: y, yAlwaysVowel: yv };
+        }
+        return { type: 'none' };
+      }
+
+      const copyDeepLinkBtn = document.getElementById('copyDeepLinkBtn');
+      if (copyDeepLinkBtn) {
+        copyDeepLinkBtn.addEventListener('click', function () {
+          if (!lastResult) return;
+          const link = buildProfileDeepLink(lastResult);
+          copyTextSafe(link, 'Đã sao chép link bản đồ này');
+        });
+      }
+
+      const createInviteLinkBtn = document.getElementById('createInviteLinkBtn');
+      const inviteLinkOutput = document.getElementById('inviteLinkOutput');
+      if (createInviteLinkBtn) {
+        createInviteLinkBtn.addEventListener('click', function () {
+          if (!lastResult) return;
+          const link = buildInviteDeepLink(lastResult);
+          const msg = 'Mời bạn xem độ hợp Thần số học với ' + lastResult.rawName + ' (Đường đời ' + lastResult.indicators.lifePath + ') — chạm link nhập ngày sinh là xem ngay:\n' + link;
+          copyTextSafe(msg, 'Đã sao chép link mời xem độ hợp');
+          if (inviteLinkOutput) {
+            inviteLinkOutput.classList.add('is-visible');
+            inviteLinkOutput.innerHTML = '<strong>Đã tạo link mời!</strong> Dán gửi qua Zalo/Messenger cho người thân:<br><span style="font-family:var(--font-mono);font-size:0.8rem;">' + escapeHtml(link) + '</span>';
+          }
+        });
+      }
+
+      let activeInvite = null;
+      const inviteBanner = document.getElementById('inviteBanner');
+      const inviteBannerTitle = document.getElementById('inviteBannerTitle');
+      const invDay = document.getElementById('invDay');
+      const invMonth = document.getElementById('invMonth');
+      const invYear = document.getElementById('invYear');
+      const invCompareBtn = document.getElementById('invCompareBtn');
+      const invCloseBtn = document.getElementById('invCloseBtn');
+      const invResultWrap = document.getElementById('invResultWrap');
+
+      if (invCompareBtn) {
+        invCompareBtn.addEventListener('click', function () {
+          if (!activeInvite) return;
+          const dc = validateDate(invDay.value, invMonth.value, invYear.value);
+          if (!dc.valid) {
+            invResultWrap.innerHTML = '<p style="color:var(--error);margin:0;font-size:0.88rem;">' + escapeHtml(dc.error) + '</p>';
+            return;
+          }
+          const myLp = reduceNum(reduceNum(dc.day, false) + reduceNum(dc.month, false) + reduceNum(dc.year, false), true);
+          const comp = calculateCompatibility(activeInvite.lp, myLp);
+          const cls = comp.tierKey === 'natural' ? 'tier-natural' : (comp.tierKey === 'growth' ? 'tier-growth' : '');
+          invResultWrap.innerHTML = [
+            '<div class="compat-result ' + cls + '" style="margin-top:0;">',
+            '  <span class="compat-badge">Đường đời ' + activeInvite.lp + ' (' + escapeHtml(activeInvite.from) + ') × ' + myLp + ' (Bạn) · ' + escapeHtml(comp.tierLabel) + '</span>',
+            '  <p style="margin:4px 0 6px;font-size:0.9rem;color:var(--ink);">' + escapeHtml(comp.summary) + '</p>',
+            '  <p style="margin:0;font-size:0.86rem;color:var(--ink-soft);"><strong>Gợi ý giao tiếp:</strong> ' + escapeHtml(comp.advice) + '</p>',
+            '</div>'
+          ].join('');
+        });
+      }
+      if (invCloseBtn && inviteBanner) {
+        invCloseBtn.addEventListener('click', function () { inviteBanner.classList.remove('is-visible'); });
+      }
+
+      /* ----- 8.7 Multi-Modal Web Speech TTS (Vietnamese vi-VN) ----- */
+      let activeTtsBtn = null;
+
+      function setTtsBtnVisual(btn, speaking) {
+        if (!btn) return;
+        btn.classList.toggle('is-speaking', speaking);
+        btn.setAttribute('aria-pressed', speaking ? 'true' : 'false');
+        const labelEl = btn.querySelector('span');
+        const defaultLabel = btn.getAttribute('data-tts-label') || (labelEl ? labelEl.textContent : 'Nghe');
+        if (!btn.getAttribute('data-tts-label')) btn.setAttribute('data-tts-label', defaultLabel);
+        if (labelEl) labelEl.textContent = speaking ? 'Dừng đọc' : defaultLabel;
+      }
+
+      function ttsStop() {
+        try {
+          if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') {
+            window.speechSynthesis.cancel();
+          }
+        } catch (err) {}
+        if (activeTtsBtn) {
+          setTtsBtnVisual(activeTtsBtn, false);
+          activeTtsBtn = null;
+        }
+      }
+
+      function ttsPickViVoice() {
+        try {
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          return voices.find(function (v) { return /^vi(-|_)?VN$/i.test(v.lang); })
+            || voices.find(function (v) { return /^vi/i.test(v.lang); })
+            || null;
+        } catch (err) { return null; }
+      }
+
+      function ttsSpeak(text, btn) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return;
+        if (btn && activeTtsBtn === btn) {
+          ttsStop();
+          return;
+        }
+        ttsStop();
+        if (typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+          showToast('Trình duyệt này chưa hỗ trợ giọng đọc tiếng Việt');
+          return;
+        }
+        try {
+          const utter = new SpeechSynthesisUtterance(clean);
+          utter.lang = 'vi-VN';
+          utter.rate = 0.94;
+          utter.pitch = 1.0;
+          const viVoice = ttsPickViVoice();
+          if (viVoice) utter.voice = viVoice;
+          activeTtsBtn = btn || null;
+          if (activeTtsBtn) setTtsBtnVisual(activeTtsBtn, true);
+          utter.onend = function () { if (activeTtsBtn === btn) ttsStop(); };
+          utter.onerror = function () { if (activeTtsBtn === btn) ttsStop(); };
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          ttsStop();
+          showToast('Không thể phát giọng đọc lúc này');
+        }
+      }
+
+      const ttsSummaryBtn = document.getElementById('ttsSummaryBtn');
+      if (ttsSummaryBtn) {
+        ttsSummaryBtn.addEventListener('click', function () {
+          if (!lastResult) return;
+          const r = lastResult;
+          const lpD = NUMEROLOGY_DATA[String(r.indicators.lifePath)];
+          const script = 'Tóm tắt bản đồ Thần số học của ' + r.rawName + ', sinh ngày ' + r.birthChart.formattedDob + '. '
+            + 'Đường đời số ' + r.indicators.lifePath + ', ' + lpD.title + '. ' + lpD.strengths + ' '
+            + 'Sứ mệnh số ' + r.indicators.destiny + '. Linh hồn số ' + r.indicators.soul + '. '
+            + 'Nhân cách số ' + r.indicators.personality + '. Thái độ số ' + r.indicators.attitude + '. '
+            + 'Năm cá nhân ' + r.currentYear + ' là số ' + r.indicators.personalYear + '. ' + (NUMEROLOGY_DATA[String(r.indicators.personalYear)].personalYear || '');
+          ttsSpeak(script, ttsSummaryBtn);
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        const cardTts = e.target.closest ? e.target.closest('[data-tts-card]') : null;
+        if (cardTts) {
+          const card = cardTts.closest('.disclosure-card');
+          if (!card) return;
+          const title = (card.querySelector('.stat-name, .ext-title') || {}).textContent || '';
+          const body = (card.querySelector('.disclosure-body') || {}).textContent || '';
+          ttsSpeak(title + '. ' + body.replace(/Nghe luận giải|Dừng đọc/g, ''), cardTts);
+          return;
+        }
+        const aiTts = e.target.closest ? e.target.closest('[data-tts-ai]') : null;
+        if (aiTts) {
+          const msg = aiTts.closest('.ai-msg');
+          if (!msg) return;
+          const body = (msg.querySelector('.ai-msg-body') || {}).textContent || '';
+          ttsSpeak(body, aiTts);
+        }
+      });
+
+      window.addEventListener('pagehide', ttsStop);
+      window.addEventListener('beforeunload', ttsStop);
+      if (typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) ttsStop();
+        });
+      }
+
+      /* ----- 8.8 Birthday Reminder (30 Days) & Local Analytics ----- */
+      function isLeapYearNum(y) {
+        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      }
+
+      function findUpcomingBirthdays(historyList, refArg, windowDays) {
+        const maxDays = Number.isInteger(windowDays) ? windowDays : 30;
+        const ref = resolveRefDate(refArg);
+        const todayMidnight = new Date(ref.year, ref.month - 1, ref.day);
+        const seen = new Set();
+        const out = [];
+
+        (historyList || []).forEach(function (item) {
+          const bd = Number(item.day);
+          const bm = Number(item.month);
+          if (!bd || !bm || !item.rawName) return;
+          const key = normalizeVietnameseName(item.rawName) + '|' + bd + '/' + bm;
+          if (seen.has(key)) return;
+          seen.add(key);
+
+          let candYear = ref.year;
+          let candDay = (bm === 2 && bd === 29 && !isLeapYearNum(candYear)) ? 28 : bd;
+          let candDate = new Date(candYear, bm - 1, candDay);
+          if (candDate < todayMidnight) {
+            candYear += 1;
+            candDay = (bm === 2 && bd === 29 && !isLeapYearNum(candYear)) ? 28 : bd;
+            candDate = new Date(candYear, bm - 1, candDay);
+          }
+
+          const diffDays = Math.round((candDate - todayMidnight) / 86400000);
+          if (diffDays >= 0 && diffDays <= maxDays) {
+            const upcomingPy = reduceNum(reduceNum(bd, false) + reduceNum(bm, false) + reduceNum(candYear, false), false);
+            const nextStr = String(bd).padStart(2, '0') + '/' + String(bm).padStart(2, '0') + '/' + candYear;
+            const pyTheme = (NUMEROLOGY_DATA[String(upcomingPy)] && NUMEROLOGY_DATA[String(upcomingPy)].personalYear) || '';
+            const wish = 'Chúc mừng sinh nhật ' + item.rawName + '! Nhân dịp bước sang chu kỳ Năm cá nhân số ' + upcomingPy + ' (' + nextStr + '), chúc anh/chị thật nhiều sức khỏe, bình an và thuận lợi. Gợi ý năm mới: ' + pyTheme + ' — ' + BRAND_LINE;
+            out.push({
+              rawName: item.rawName,
+              day: bd,
+              month: bm,
+              nextBirthdayStr: nextStr,
+              daysUntil: diffDays,
+              upcomingPersonalYear: upcomingPy,
+              greetingText: wish
+            });
+          }
+        });
+
+        out.sort(function (a, b) { return a.daysUntil - b.daysUntil; });
+        return out;
+      }
+
+      function renderBirthdayReminders(historyList) {
+        const box = document.getElementById('birthdayReminderWrap');
+        if (!box) return;
+        const upcoming = findUpcomingBirthdays(historyList || loadHistory(), null, 30);
+        if (!upcoming.length) {
+          box.classList.remove('is-visible');
+          box.innerHTML = '';
+          return;
+        }
+        box.classList.add('is-visible');
+        box.innerHTML = '<h3>Sinh nhật sắp tới trong 30 ngày (' + upcoming.length + ')</h3>' + upcoming.map(function (u, idx) {
+          const whenLabel = u.daysUntil === 0 ? 'Hôm nay!' : ('Còn ' + u.daysUntil + ' ngày');
+          return [
+            '<div class="bday-item">',
+            '  <div class="bday-meta">',
+            '    <div class="bday-name">' + escapeHtml(u.rawName) + ' · ' + escapeHtml(u.nextBirthdayStr) + ' <span class="info-pill" style="margin-left:4px;">' + whenLabel + '</span></div>',
+            '    <div class="bday-sub">Sắp bước sang <strong>Năm cá nhân số ' + u.upcomingPersonalYear + '</strong></div>',
+            '  </div>',
+            '  <button type="button" class="btn btn-gold btn-sm" data-bday-wish="' + idx + '">Chép lời chúc SN</button>',
+            '</div>'
+          ].join('');
+        }).join('');
+
+        box.querySelectorAll('[data-bday-wish]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = upcoming[Number(btn.getAttribute('data-bday-wish'))];
+            if (item) copyTextSafe(item.greetingText, 'Đã chép lời chúc sinh nhật cho ' + item.rawName);
+          });
+        });
+      }
+
+      // Render upcoming birthdays on initial load
+      renderBirthdayReminders(loadHistory());
+
+      // Auto-load Deep-Link or Compatibility Invite on startup
+      (function handleStartupDeepLink() {
+        if (typeof location === 'undefined') return;
+        const state = parseDeepLinkState(location.hash, location.search);
+        if (state.type === 'invite' && inviteBanner) {
+          activeInvite = state;
+          if (inviteBannerTitle) inviteBannerTitle.textContent = 'So sánh độ hợp với ' + state.from + ' — Đường đời ' + state.lp;
+          inviteBanner.classList.add('is-visible');
+          if (invDay && invDay.focus) setTimeout(function () { invDay.focus(); }, 200);
+        } else if (state.type === 'profile') {
+          els.fullName.value = state.name;
+          els.day.value = String(state.day).padStart(2, '0');
+          els.month.value = String(state.month).padStart(2, '0');
+          els.year.value = String(state.year);
+          els.yToggle.checked = Boolean(state.yAlwaysVowel);
+          updateNormalizedPreview();
+          if (executeCalculation({ save: true, scroll: false })) {
+            showToast('Đã mở sẵn bản đồ từ đường dẫn chia sẻ');
+          }
+        }
+      })();
+
+
       // Expose pure engine for automated verification
       window.NumerologyEngine = {
         PYTHAGORAS_MAP: PYTHAGORAS_MAP,
@@ -5006,7 +6150,16 @@
         renderSummaryCardToCanvas: renderSummaryCardToCanvas,
         buildAiSystemContext: buildAiSystemContext,
         generateOfflineAiAnswer: generateOfflineAiAnswer,
-        askNumerologyAi: askNumerologyAi
+        askNumerologyAi: askNumerologyAi,
+        BRAND_CONFIG: BRAND_CONFIG,
+        generateQrMatrix: generateQrMatrix,
+        renderQrSvg: renderQrSvg,
+        detectInAppBrowser: detectInAppBrowser,
+        buildProfileDeepLink: buildProfileDeepLink,
+        buildInviteDeepLink: buildInviteDeepLink,
+        parseDeepLinkState: parseDeepLinkState,
+        findUpcomingBirthdays: findUpcomingBirthdays,
+        tts: { speak: ttsSpeak, stop: ttsStop }
       };
 
       // Safe Service Worker registration

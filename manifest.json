@@ -1,7 +1,7 @@
 {
-  "name": "Bản Đồ Thần Số Học Pythagoras V2.1 + AI 3 Lớp",
+  "name": "Bản Đồ Thần Số Học Pythagoras V2.2 (Offline + AI 3 Lớp)",
   "short_name": "Thần Số Học",
-  "description": "Bản đồ cuộc đời Thần số học Pythagoras V2.1: 3 chế độ chống lóa, cỡ chữ A-/A/A+, Mở từng lớp, Thẻ tóm tắt PNG Canvas và Trợ Lý AI 3 lớp (Offline 100%).",
+  "description": "Bản đồ cuộc đời Thần số học Pythagoras V2.2: BRAND_CONFIG, Zalo & QR offline, Web Share, Modal Zalo/In-App, Deep-Link, Mời xem độ hợp, giọng đọc TTS vi-VN, nhắc sinh nhật 30 ngày và AI 3 lớp.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
