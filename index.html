@@ -147,6 +147,41 @@
 
     .status-pill.is-offline .status-dot { background: #E2B649; }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .consultant-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(184, 134, 11, 0.18);
+      border: 1px solid rgba(231, 201, 115, 0.65);
+      color: #FDF7E6;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .consultant-badge:hover {
+      background: rgba(184, 134, 11, 0.30);
+      border-color: #E7C973;
+    }
+
+    .consultant-badge:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(231, 201, 115, 0.45);
+    }
+
     /* Main Layout */
     .container {
       max-width: 1040px;
@@ -769,6 +804,51 @@
       background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm);
     }
 
+    /* Consultant Contact Card */
+    .consultant-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FBF6E9 100%);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      break-inside: avoid;
+    }
+    .consultant-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .consultant-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+    }
+    .consultant-name {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .consultant-phone {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .consultant-phone a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .consultant-phone a:hover { text-decoration: underline; }
+    .footer-consultant {
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
     /* Footer */
     .app-footer {
       max-width: 1040px; margin: 0 auto;
@@ -784,6 +864,8 @@
       body { background: #FFFFFF !important; color: #1F2933 !important; padding: 0 !important; font-size: 9.8pt; line-height: 1.38; }
       .no-print { display: none !important; }
       .app-header { background: #2C3E50 !important; margin: 0 0 10px 0 !important; padding: 11px 16px !important; border-radius: 8px; }
+      .consultant-badge { background: rgba(184, 134, 11, 0.25) !important; border-color: #E7C973 !important; color: #FFFFFF !important; min-height: 0 !important; padding: 4px 10px !important; font-size: 8.5pt !important; }
+      .consultant-card { padding: 10px 14px !important; border: 1px solid #C8B273 !important; }
       .container { max-width: none !important; margin: 0 !important; padding: 0 !important; gap: 10px !important; }
       .tab-panel { display: flex !important; gap: 10px !important; margin-top: 10px; }
       .print-only-title {
@@ -816,9 +898,17 @@
           <p>Phiên bản V2.0 · Bản Đồ Cuộc Đời Toàn Diện · Chạy Offline 100%</p>
         </div>
       </div>
-      <div id="networkStatus" class="status-pill no-print" role="status" aria-live="polite">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="networkStatusText">Sẵn sàng offline</span>
+      <div class="header-actions">
+        <a href="tel:0375150507" class="consultant-badge" aria-label="Gọi Tư Vấn Viên Hoàng Thị Hồng số 0375150507">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Tư Vấn Viên: <strong>HOÀNG THỊ HỒNG</strong> · 0375150507</span>
+        </a>
+        <div id="networkStatus" class="status-pill no-print" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="networkStatusText">Sẵn sàng offline</span>
+        </div>
       </div>
     </div>
   </header>
@@ -1344,10 +1434,28 @@
       <ul id="historyList" class="history-list"></ul>
       <p id="historyEmpty" class="history-empty">Chưa có lượt tra cứu nào được lưu. Khi bạn tra cứu, hồ sơ sẽ tự động hiển thị tại đây.</p>
     </section>
+    <!-- Consultant Contact Card -->
+    <section class="card consultant-card" aria-label="Thông tin Tư Vấn Viên">
+      <div class="consultant-info">
+        <span class="consultant-kicker">Đồng hành &amp; Giải đáp chuyên sâu</span>
+        <h2 class="consultant-name">Tư Vấn Viên: HOÀNG THỊ HỒNG</h2>
+        <p class="consultant-phone">Điện thoại / Zalo: <a href="tel:0375150507">0375150507</a></p>
+      </div>
+      <div class="btn-row no-print">
+        <a href="tel:0375150507" class="btn btn-gold btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Gọi ngay: 0375150507
+        </a>
+        <button type="button" id="copyPhoneBtn" class="btn btn-secondary btn-sm">Sao chép SĐT</button>
+      </div>
+    </section>
   </main>
 
   <footer class="app-footer">
     <div>Nội dung mang tính tham khảo, gợi mở tự hiểu bản thân — không phải khoa học dự đoán tương lai. Toàn bộ dữ liệu chỉ xử lý offline trên thiết bị của bạn.</div>
+    <div class="footer-consultant">Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507</div>
     <div class="footer-version">Bản Đồ Thần Số Học Pythagoras Offline · V2.0 · Zero-CDN · Hoạt động không cần Internet</div>
   </footer>
 
@@ -3364,7 +3472,9 @@
           '4 Chặng đỉnh cao: ' + r.pinnacles.join(' - ') + ' (mốc tuổi: ' + r.stageEndAges.join(', ') + ')',
           '4 Thử thách: ' + r.challenges.join(' - '),
           '5 Năm cá nhân (' + r.personalYears.map(function (x) { return x.year + ':' + x.number; }).join(', ') + ')',
-          '6 Tháng cá nhân: ' + r.personalMonths.map(function (x) { return x.month + '/' + x.year + ':' + x.number; }).join(', ')
+          '6 Tháng cá nhân: ' + r.personalMonths.map(function (x) { return x.month + '/' + x.year + ':' + x.number; }).join(', '),
+          '—',
+          'Tư Vấn Viên: HOÀNG THỊ HỒNG - 0375150507'
         ].join('\n');
 
         function fallbackCopy() {
@@ -3385,6 +3495,27 @@
       });
 
       els.printBtn.addEventListener('click', function () { window.print(); });
+
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      if (copyPhoneBtn) {
+        copyPhoneBtn.addEventListener('click', function () {
+          const phone = '0375150507';
+          function fallbackCopyPhone() {
+            const ta = document.createElement('textarea');
+            ta.value = phone; ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('Đã sao chép SĐT: ' + phone); }
+            catch (err) { showToast('Không thể sao chép tự động'); }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(phone).then(function () { showToast('Đã sao chép SĐT: ' + phone); }).catch(fallbackCopyPhone);
+          } else {
+            fallbackCopyPhone();
+          }
+        });
+      }
 
       function updateNetworkPill() {
         const isOnline = navigator.onLine !== false;
